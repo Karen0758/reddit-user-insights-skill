@@ -18,6 +18,8 @@ git clone https://github.com/Karen0758/reddit-user-insights-skill.git ~/.codex/s
 
 Agent 应先明确用户、研究时间、目标社区和检索词，再开始采集。报告保存在任务目录，包含 HTML、CSV、JSON 和请求记录。示例见 [创作者扶持研究说明](examples/creator-support.md)和 [HTML 报告源码](examples/sample-report/report.html)（下载后用浏览器打开）。
 
+第二个公开示例：[个人 AI Agent 用户洞察](examples/personal-agent/report.html)（25 条人工审核讨论、关键评论原链接和覆盖边界），以及[研究简报](examples/personal-agent/research-brief.md)。
+
 ## 可选数据源
 
 - **Arctic Shift：** 免费第三方历史归档，默认采集。可用性和覆盖率不保证，评论可能不完整、数据可能滞后。查询失败不是零结果。
