@@ -4,13 +4,19 @@
 
 ## 快速开始
 
-将整个 `reddit-topic-research` 文件夹复制到 Codex 的 `~/.codex/skills/`，打开新的 Codex 会话。Python 3.10+，基础采集不需要额外 Python 包或 API Key。
+使用 Git 将仓库安装到 Codex skills 目录，然后打开新的 Codex 会话。Python 3.10+，基础采集不需要额外 Python 包或 API Key。
+
+```sh
+git clone https://github.com/Karen0758/reddit-user-insights-skill.git ~/.codex/skills/reddit-topic-research
+```
+
+如果该目录已存在，请先备份或自行更新，不要覆盖现有内容。
 
 向 Agent 说：
 
 > 使用 Reddit 用户洞察 Skill，研究创作者如何看待平台扶持和福利：哪些帮助了他们，哪些不符合预期？请区分平台、用户原话、反面观点、来源与证据不足，并给出 Reddit 原帖链接。
 
-Agent 应先明确用户、研究时间、目标社区和检索词，再开始采集。报告保存在任务目录，包含 HTML、CSV、JSON 和请求记录。示例见 [创作者扶持研究示例](examples/creator-support.md)。
+Agent 应先明确用户、研究时间、目标社区和检索词，再开始采集。报告保存在任务目录，包含 HTML、CSV、JSON 和请求记录。示例见 [创作者扶持研究说明](examples/creator-support.md)和 [HTML 报告源码](examples/sample-report/report.html)（下载后用浏览器打开）。
 
 ## 可选数据源
 
@@ -25,7 +31,7 @@ export SCRAPECREATORS_API_KEY='填入自己的key'
 # 或 export REDDAPI_KEY='填入自己的key'
 ```
 
-Agent 随后可执行：
+环境变量只对设置它的终端会话及其子进程有效；请在同一终端运行命令，或在启动 Agent 的环境中配置。Agent 随后可执行：
 
 ```sh
 python3 scripts/extra_search.py --source outputs/reddit/data.json --out outputs/reddit-expanded --provider scrapecreators --query 'creator support program' --allow-paid-request
