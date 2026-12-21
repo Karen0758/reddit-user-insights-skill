@@ -294,6 +294,115 @@ def _resolve(rows, ref):
     raise ValueError("叙事引用不在证据中：" + ref)
 
 
+def _text_width(text, size):
+    width = 0
+    for char in text:
+        width += size if ord(char) > 127 else size * 0.58
+    return width
+
+
+def _hit(a, b, gap=8):
+    return not (a[2] + gap < b[0] or b[2] + gap < a[0] or a[3] + gap < b[1] or b[3] + gap < a[1])
+
+
+def layout_priority(problems, median, compact=False):
+    """Open quadrant geometry. Y is post count. X is the solvability judgment."""
+    width, height = (400, 680) if compact else (1000, 540)
+    font = 13 if compact else 15
+    x0, y0, x1, y1 = (58, 48, width - 14, height - 46) if compact else (86, 36, width - 24, height - 52)
+    counts = [item["posts"] for item in problems] or [0]
+    top = max(counts) + 0.85
+    bottom = -0.15
+
+    def sy(value):
+        return y1 - (value - bottom) / (top - bottom) * (y1 - y0)
+
+    center_x = (x0 + x1) / 2
+    median_y = sy(median)
+    occupied = []
+    marks = []
+    phrases = {
+        ("难解", True): "高频难解 · 核心技术深水区",
+        ("可解", True): "高频可解 · P0 必做",
+        ("难解", False): "低频难解 · 人工兜底或暂缓",
+        ("可解", False): "低频高危 · 信任与安全底线",
+    }
+    for side, high in phrases:
+        text = phrases[(side, high)]
+        size = 12 if compact else 13
+        lines = text.split(" · ") if compact else [text]
+        tw = max(_text_width(line, size) for line in lines)
+        th = size * len(lines) + 4
+        if side == "难解" and high:
+            box = (x0 + 8, y0 + 6, x0 + 8 + tw, y0 + 6 + th)
+            anchor, tx = "start", box[0]
+        elif side == "可解" and high:
+            box = (x1 - 8 - tw, y0 + 6, x1 - 8, y0 + 6 + th)
+            anchor, tx = "end", box[2]
+        elif side == "难解":
+            box = (x0 + 8, y1 - 6 - th, x0 + 8 + tw, y1 - 6)
+            anchor, tx = "start", box[0]
+        else:
+            box = (x1 - 8 - tw, y1 - 6 - th, x1 - 8, y1 - 6)
+            anchor, tx = "end", box[2]
+        marks.append({"lines": lines, "x": tx, "y": box[1] + size, "anchor": anchor, "size": size, "box": box})
+        occupied.append(box)
+    occupied.append((x0, median_y - 11, x1, median_y + 11))
+    occupied.append((center_x - 16, y0, center_x + 16, y1))
+    points = []
+    ordered = sorted(problems, key=lambda item: (-item["posts"], item["id"]))
+    for item in ordered:
+        hard = item["solvability"] == "难解"
+        span = x1 - x0
+        cx = x0 + (0.28 if hard else 0.72) * span
+        cy = sy(item["posts"])
+        radius = min(20, 7 + item["comments"] * 1.2)
+        label = item.get("short") or item["title"]
+        caption = label + " · " + str(item["posts"])
+        tw, th = _text_width(caption, font), font + 4
+        above = (cx - tw / 2, cy - radius - 8 - th)
+        below = (cx - tw / 2, cy + radius + 8)
+        outside = (cx - radius - 8 - tw, cy - th / 2) if hard else (cx + radius + 8, cy - th / 2)
+        inside = (cx + radius + 8, cy - th / 2) if hard else (cx - radius - 8 - tw, cy - th / 2)
+        offsets = [above, below, outside, inside] if compact else [outside, above, below, inside]
+        chosen = None
+        for base_x, base_y in offsets:
+            for nudge in (0, -20, 20, -40, 40, -60, 60):
+                box = (base_x, base_y + nudge, base_x + tw, base_y + nudge + th)
+                dot = (cx - radius, cy - radius, cx + radius, cy + radius)
+                if box[0] < 4 or box[1] < 2 or box[2] > width - 4 or box[3] > height - 4:
+                    continue
+                if any(_hit(box, other, 6) for other in occupied) or _hit(box, dot, 3):
+                    continue
+                chosen = box
+                break
+            if chosen:
+                break
+        if not chosen:
+            chosen = (max(4, min(cx - tw / 2, width - tw - 4)), max(2, cy + radius + 8), 0, 0)
+            chosen = (chosen[0], chosen[1], chosen[0] + tw, chosen[1] + th)
+        occupied.append(chosen)
+        occupied.append((cx - radius, cy - radius, cx + radius, cy + radius))
+        points.append({
+            "id": item["id"], "title": item["title"], "short": label, "caption": caption,
+            "x": round(cx, 1), "y": round(cy, 1), "r": round(radius, 1),
+            "label_x": round(chosen[0], 1), "label_y": round(chosen[3] - 3, 1),
+            "label_box": tuple(round(v, 1) for v in chosen),
+            "posts": item["posts"], "comments": item["comments"],
+            "solvability": item["solvability"], "severity": item["severity"],
+            "mechanism": item["mechanism"], "impact": item["impact"],
+            "quadrant": item["quadrant"], "priority": item["priority"],
+        })
+    return {
+        "width": width, "height": height, "font": font,
+        "x0": x0, "y0": y0, "x1": x1, "y1": y1,
+        "center_x": center_x, "median_y": median_y, "median": median,
+        "top": top, "sy": None,
+        "ticks": [(count, sy(count)) for count in range(0, int(max(counts)) + 1)],
+        "points": points, "marks": marks,
+    }
+
+
 def assign_quadrant(high_coverage, solvability, severity):
     """Within-sample rule. high_coverage is computed; the other two are judgments."""
     if high_coverage and solvability == "可解":
@@ -355,7 +464,8 @@ def _build_study(narrative, rows):
         high = posts >= median
         quadrant, priority = assign_quadrant(high, item["solvability"], item["severity"])
         problems.append({
-            "id": item["id"], "title": item["title"], "mechanism": item["mechanism"],
+            "id": item["id"], "title": item["title"], "short": item.get("short") or item["title"],
+            "mechanism": item["mechanism"],
             "severity": item["severity"], "solvability": item["solvability"],
             "impact": item.get("impact") or "", "posts": posts, "comments": comments,
             "high_coverage": high, "quadrant": quadrant, "priority": priority,

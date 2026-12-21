@@ -59,18 +59,11 @@ dd{margin:0}
 @media(min-width:800px){
   .tag,.sheet td:nth-child(2),.sheet td:nth-child(3),.sheet th:nth-child(2),.sheet th:nth-child(3){white-space:nowrap}
 }
-.quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
-.cell{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;min-height:168px;display:flex;flex-direction:column;gap:8px}
-.cell.p0{background:#f7f8ef}
-.cell.deep{background:#f6f3e4}
-.cell.floor{background:#f8f4ea}
-.cell.defer{background:#f6f6f2}
-.cell header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.cell header b{font-family:YangtaoSong,"Songti SC",serif;font-size:22px;font-weight:400}
-.cell header span{font-size:12px;color:var(--muted)}
-.cell button{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink)}
-.cell button:hover{border-color:var(--green)}
-.cell button small{display:block;color:var(--muted);font-size:12px}
+.plot{position:relative}
+.plot-narrow{display:none}
+.quad-tip{position:absolute;z-index:3;max-width:280px;padding:10px 12px;background:#263B2B;color:#FCFBF5;border-radius:12px;font-size:13px;line-height:1.5;pointer-events:none;white-space:pre-line}
+.plot a:focus{outline:none}
+.plot a:focus circle{stroke:#263B2B;stroke-width:2.5}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 .hbar{font:inherit;color:inherit;background:transparent;border:0;text-align:left;width:100%;display:grid;grid-template-columns:minmax(120px,1.2fr) 1fr auto;gap:10px;align-items:center;padding:6px 2px;cursor:pointer}
 .hbar:hover{background:#f7f6ef}
@@ -116,7 +109,9 @@ footer{color:var(--muted);font-size:13px;margin-top:20px}
 }
 @media(max-width:700px){
   main{padding:16px 14px 48px}
-  .decisions,.cards-3,.cards-2,.pair,.words,.quad,.kpis{grid-template-columns:1fr}
+  .decisions,.cards-3,.cards-2,.pair,.words,.kpis{grid-template-columns:1fr}
+  .plot-wide{display:none}
+  .plot-narrow{display:block}
   .kpis{grid-template-columns:1fr 1fr}
   .mascot{width:64px;height:64px}
   h1{font-size:32px}
@@ -142,7 +137,47 @@ footer{color:var(--muted);font-size:13px;margin-top:20px}
 <section id="problems"><div class="section-kicker"><span class="en">3</span><h2>问题诊断</h2></div>
 <p class="muted">提及规模只数这条问题挂上的审核帖和引用评论。严重性是用研判断。</p>
 <table class="sheet"><thead><tr><th>问题</th><th>样本提及</th><th>严重性</th><th>对任务的破坏</th><th>具体机制</th></tr></thead><tbody><tr><td><button type="button" data-filter-problem="verify">执行结果无法核对</button></td><td>5 帖 · 6 条引用</td><td>高</td><td><span class="tag">静默失败</span></td><td>写入返回成功但没有落地，文档悄悄过时，缺件被报成全部完成。人只好继续抽查，或不敢部署会修改的代理。</td></tr><tr><td><button type="button" data-filter-problem="money">付款和对外发送没有模型外的边界</button></td><td>4 帖 · 6 条引用</td><td>高</td><td><span class="tag">迫使人工兜底</span></td><td>买错规格、重复下单或把承诺发出去。能继续用的人把最后一下点击留在自己手里。</td></tr><tr><td><button type="button" data-filter-problem="memory">错误记忆删不掉，出处会消失</button></td><td>4 帖 · 3 条引用</td><td>高</td><td><span class="tag">静默失败</span></td><td>错误来源被折进用户自己的记忆后，再删网站也找不到该撤回的结论。旧的失败教训还会套到条件已经变了的新任务上。</td></tr><tr><td><button type="button" data-filter-problem="permission">权限不随参数和终稿收紧</button></td><td>1 帖 · 2 条引用</td><td>高</td><td><span class="tag">迫使人工兜底</span></td><td>整段会话放开之后，内部发送和对外发送共用一个工具名。readOnlyHint 只是服务端自己的声明。</td></tr><tr><td><button type="button" data-filter-problem="increment">相对已有工具缺少可验收的增量</button></td><td>2 帖 · 3 条引用</td><td>中</td><td><span class="tag">直接弃用</span></td><td>定时脚本、已经在用的 Claude，或干脆不把收件箱交出去，就被说成够用。全能清单本身不构成切换理由。</td></tr></tbody></table></section>
-<section id="quadrant"><div class="section-kicker"><span class="en">4</span><h2>优先级</h2></div><div class="quad"><article class="cell p0"><header><b>高频可解</b><span>P0 必做</span></header><button type="button" data-filter-problem="verify">执行结果无法核对<small>5 帖 · 静默失败 · 严重性高 · 可解</small></button><button type="button" data-filter-problem="money">付款和对外发送没有模型外的边界<small>4 帖 · 迫使人工兜底 · 严重性高 · 可解</small></button></article><article class="cell deep"><header><b>高频难解</b><span>核心技术深水区</span></header><button type="button" data-filter-problem="memory">错误记忆删不掉，出处会消失<small>4 帖 · 静默失败 · 严重性高 · 难解</small></button></article><article class="cell floor"><header><b>低频高危</b><span>信任与安全底线</span></header><button type="button" data-filter-problem="permission">权限不随参数和终稿收紧<small>1 帖 · 迫使人工兜底 · 严重性高 · 可解</small></button></article><article class="cell defer"><header><b>低频难解</b><span>人工兜底或暂缓</span></header><button type="button" data-filter-problem="increment">相对已有工具缺少可验收的增量<small>2 帖 · 直接弃用 · 严重性中 · 难解</small></button></article></div><p class="caliber">高频指这个问题涉及的审核帖数不低于本报告问题集的中位数（4）。严重性和可解决性是用研判断：可解表示引用里已经写出可操作的做法，不是说产品已经做成。</p></section>
+<section id="quadrant"><div class="section-kicker"><span class="en">4</span><h2>优先级</h2></div><div class="plot"><svg class="plot-wide" viewBox="0 0 1000 540" role="img" aria-label="优先级坐标。横轴分开难解和可解，纵轴是审核帖数，虚线是中位数。"><line x1="531.0" y1="36" x2="531.0" y2="488" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/><line x1="86" y1="175.4" x2="976" y2="175.4" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/><text x="531.0" y="16" text-anchor="middle" font-size="12" fill="#3E5340">提及帖数</text><text x="308.5" y="524" text-anchor="middle" font-size="13" fill="#3E5340">难解</text><text x="753.5" y="524" text-anchor="middle" font-size="13" fill="#3E5340">可解</text><text x="523.0" y="480.7" text-anchor="end" font-size="11" fill="#80802D">0</text><text x="523.0" y="405.4" text-anchor="end" font-size="11" fill="#80802D">1</text><text x="523.0" y="330.0" text-anchor="end" font-size="11" fill="#80802D">2</text><text x="523.0" y="254.7" text-anchor="end" font-size="11" fill="#80802D">3</text><text x="523.0" y="179.4" text-anchor="end" font-size="11" fill="#80802D">4</text><text x="523.0" y="104.0" text-anchor="end" font-size="11" fill="#80802D">5</text><text x="94" y="55" text-anchor="start" font-size="13" fill="#80802D" fill-opacity="0.55"><tspan x="94" dy="0">高频难解 · 核心技术深水区</tspan></text><text x="968" y="55" text-anchor="end" font-size="13" fill="#80802D" fill-opacity="0.55"><tspan x="968" dy="0">高频可解 · P0 必做</tspan></text><text x="94" y="478" text-anchor="start" font-size="13" fill="#80802D" fill-opacity="0.55"><tspan x="94" dy="0">低频难解 · 人工兜底或暂缓</tspan></text><text x="968" y="478" text-anchor="end" font-size="13" fill="#80802D" fill-opacity="0.55"><tspan x="968" dy="0">低频高危 · 信任与安全底线</tspan></text><a href="#evidence" data-filter-problem="verify" data-tip="执行结果无法核对
+5 帖 · 6 条引用
+严重性高 · 静默失败
+高频可解 · P0 必做
+写入返回成功但没有落地，文档悄悄过时，缺件被报成全部完成。人只好继续抽查，或不敢部署会修改的代理。" tabindex="0" aria-label="执行结果无法核对，5帖"><circle cx="726.8" cy="100.0" r="14.2" fill="#547D39" stroke="#263B2B" stroke-width="1.2"/></a><text x="749.0" y="106.5" font-size="15" fill="#263B2B">无法核对 · 5</text><a href="#evidence" data-filter-problem="memory" data-tip="错误记忆删不掉，出处会消失
+4 帖 · 3 条引用
+严重性高 · 静默失败
+高频难解 · 核心技术深水区
+错误来源被折进用户自己的记忆后，再删网站也找不到该撤回的结论。旧的失败教训还会套到条件已经变了的新任务上。" tabindex="0" aria-label="错误记忆删不掉，出处会消失，4帖"><circle cx="335.2" cy="175.4" r="10.6" fill="#80802D" stroke="#263B2B" stroke-width="1.2"/></a><text x="200.5" y="141.9" font-size="15" fill="#263B2B">记忆删不掉 · 4</text><a href="#evidence" data-filter-problem="money" data-tip="付款和对外发送没有模型外的边界
+4 帖 · 6 条引用
+严重性高 · 迫使人工兜底
+高频可解 · P0 必做
+买错规格、重复下单或把承诺发出去。能继续用的人把最后一下点击留在自己手里。" tabindex="0" aria-label="付款和对外发送没有模型外的边界，4帖"><circle cx="726.8" cy="175.4" r="14.2" fill="#547D39" stroke="#263B2B" stroke-width="1.2"/></a><text x="749.0" y="141.9" font-size="15" fill="#263B2B">付款边界 · 4</text><a href="#evidence" data-filter-problem="increment" data-tip="相对已有工具缺少可验收的增量
+2 帖 · 3 条引用
+严重性中 · 直接弃用
+低频难解 · 人工兜底或暂缓
+定时脚本、已经在用的 Claude，或干脆不把收件箱交出去，就被说成够用。全能清单本身不构成切换理由。" tabindex="0" aria-label="相对已有工具缺少可验收的增量，2帖"><circle cx="335.2" cy="326.0" r="10.6" fill="#263B2B" stroke="#263B2B" stroke-width="1.2"/></a><text x="215.5" y="332.5" font-size="15" fill="#263B2B">缺少增量 · 2</text><a href="#evidence" data-filter-problem="permission" data-tip="权限不随参数和终稿收紧
+1 帖 · 2 条引用
+严重性高 · 迫使人工兜底
+低频高危 · 信任与安全底线
+整段会话放开之后，内部发送和对外发送共用一个工具名。readOnlyHint 只是服务端自己的声明。" tabindex="0" aria-label="权限不随参数和终稿收紧，1帖"><circle cx="726.8" cy="401.4" r="9.4" fill="#EFC103" stroke="#263B2B" stroke-width="1.2"/></a><text x="744.2" y="407.9" font-size="15" fill="#263B2B">权限过粗 · 1</text></svg><svg class="plot-narrow" viewBox="0 0 400 680" role="img" aria-label="优先级坐标。横轴分开难解和可解，纵轴是审核帖数，虚线是中位数。"><line x1="222.0" y1="48" x2="222.0" y2="634" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/><line x1="58" y1="228.7" x2="386" y2="228.7" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/><text x="222.0" y="16" text-anchor="middle" font-size="12" fill="#3E5340">提及帖数</text><text x="140.0" y="664" text-anchor="middle" font-size="13" fill="#3E5340">难解</text><text x="304.0" y="664" text-anchor="middle" font-size="13" fill="#3E5340">可解</text><text x="214.0" y="623.4" text-anchor="end" font-size="11" fill="#80802D">0</text><text x="214.0" y="525.7" text-anchor="end" font-size="11" fill="#80802D">1</text><text x="214.0" y="428.0" text-anchor="end" font-size="11" fill="#80802D">2</text><text x="214.0" y="330.3" text-anchor="end" font-size="11" fill="#80802D">3</text><text x="214.0" y="232.7" text-anchor="end" font-size="11" fill="#80802D">4</text><text x="214.0" y="135.0" text-anchor="end" font-size="11" fill="#80802D">5</text><text x="66" y="66" text-anchor="start" font-size="12" fill="#80802D" fill-opacity="0.55"><tspan x="66" dy="0">高频难解</tspan><tspan x="66" dy="14">核心技术深水区</tspan></text><text x="378" y="66" text-anchor="end" font-size="12" fill="#80802D" fill-opacity="0.55"><tspan x="378" dy="0">高频可解</tspan><tspan x="378" dy="14">P0 必做</tspan></text><text x="66" y="612" text-anchor="start" font-size="12" fill="#80802D" fill-opacity="0.55"><tspan x="66" dy="0">低频难解</tspan><tspan x="66" dy="14">人工兜底或暂缓</tspan></text><text x="378" y="612" text-anchor="end" font-size="12" fill="#80802D" fill-opacity="0.55"><tspan x="378" dy="0">低频高危</tspan><tspan x="378" dy="14">信任与安全底线</tspan></text><a href="#evidence" data-filter-problem="verify" data-tip="执行结果无法核对
+5 帖 · 6 条引用
+严重性高 · 静默失败
+高频可解 · P0 必做
+写入返回成功但没有落地，文档悄悄过时，缺件被报成全部完成。人只好继续抽查，或不敢部署会修改的代理。" tabindex="0" aria-label="执行结果无法核对，5帖"><circle cx="294.2" cy="131.0" r="14.2" fill="#547D39" stroke="#263B2B" stroke-width="1.2"/></a><text x="250.3" y="105.8" font-size="13" fill="#263B2B">无法核对 · 5</text><a href="#evidence" data-filter-problem="memory" data-tip="错误记忆删不掉，出处会消失
+4 帖 · 3 条引用
+严重性高 · 静默失败
+高频难解 · 核心技术深水区
+错误来源被折进用户自己的记忆后，再删网站也找不到该撤回的结论。旧的失败教训还会套到条件已经变了的新任务上。" tabindex="0" aria-label="错误记忆删不掉，出处会消失，4帖"><circle cx="149.8" cy="228.7" r="10.6" fill="#80802D" stroke="#263B2B" stroke-width="1.2"/></a><text x="30.6" y="194.2" font-size="13" fill="#263B2B">记忆删不掉 · 4</text><a href="#evidence" data-filter-problem="money" data-tip="付款和对外发送没有模型外的边界
+4 帖 · 6 条引用
+严重性高 · 迫使人工兜底
+高频可解 · P0 必做
+买错规格、重复下单或把承诺发出去。能继续用的人把最后一下点击留在自己手里。" tabindex="0" aria-label="付款和对外发送没有模型外的边界，4帖"><circle cx="294.2" cy="228.7" r="14.2" fill="#547D39" stroke="#263B2B" stroke-width="1.2"/></a><text x="250.3" y="203.5" font-size="13" fill="#263B2B">付款边界 · 4</text><a href="#evidence" data-filter-problem="increment" data-tip="相对已有工具缺少可验收的增量
+2 帖 · 3 条引用
+严重性中 · 直接弃用
+低频难解 · 人工兜底或暂缓
+定时脚本、已经在用的 Claude，或干脆不把收件箱交出去，就被说成够用。全能清单本身不构成切换理由。" tabindex="0" aria-label="相对已有工具缺少可验收的增量，2帖"><circle cx="149.8" cy="424.0" r="10.6" fill="#263B2B" stroke="#263B2B" stroke-width="1.2"/></a><text x="106.0" y="402.4" font-size="13" fill="#263B2B">缺少增量 · 2</text><a href="#evidence" data-filter-problem="permission" data-tip="权限不随参数和终稿收紧
+1 帖 · 2 条引用
+严重性高 · 迫使人工兜底
+低频高危 · 信任与安全底线
+整段会话放开之后，内部发送和对外发送共用一个工具名。readOnlyHint 只是服务端自己的声明。" tabindex="0" aria-label="权限不随参数和终稿收紧，1帖"><circle cx="294.2" cy="521.7" r="9.4" fill="#EFC103" stroke="#263B2B" stroke-width="1.2"/></a><text x="250.3" y="501.3" font-size="13" fill="#263B2B">权限过粗 · 1</text></svg><div id="quad-tip" class="quad-tip" hidden></div></div><p class="caliber">纵轴是这个问题涉及的审核帖数，横虚线是中位数 4。横轴分开难解和可解。点的大小是引用条数。严重性仍是用研判断。悬停或键盘聚焦可看机制，点击会筛到证据。</p></section>
 <section id="solutions"><div class="section-kicker"><span class="en">5</span><h2>用户愿意接受的做法</h2></div>
 <div class="cards-2"><article class="card"><h3>写后回读、幂等和预期清单</h3><p>核对的是系统里的结果和应当到达的清单，不是代理自己说的成功。</p><p class="links">对应 verify · <a href="https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/" target="_blank" rel="noopener">renattoman</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/" target="_blank" rel="noopener">renovateg</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/" target="_blank" rel="noopener">Resident-Log-4754</a> </p></article><article class="card"><h3>审批门绑定终稿</h3><p>金额、收款方和措辞有变，旧的批准作废。确认内容由支付或发送系统生成。</p><p class="links">对应 money、permission · <a href="https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/" target="_blank" rel="noopener">Resident-Log-4754</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/" target="_blank" rel="noopener">Key-Huckleberry-9774</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/" target="_blank" rel="noopener">Gold_Condition_1521</a> </p></article><article class="card"><h3>限额放在模型外面</h3><p>单次虚拟卡、商户锁定，或人自己按下付款。上限不写在提示词里。</p><p class="links">对应 money · <a href="https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/" target="_blank" rel="noopener">Ok-Listen-2162</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/" target="_blank" rel="noopener">compzaa</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/" target="_blank" rel="noopener">SpecificOk6037</a> </p></article><article class="card"><h3>记忆带来源，删除要留得住追溯</h3><p>事实、推断和过期教训分开。失败教训带上条件和工具版本，而不是变成永久禁令。</p><p class="links">对应 memory · <a href="https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/" target="_blank" rel="noopener">AgentYurt</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/" target="_blank" rel="noopener">Unique-Budget-5839</a> <a href="https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u5xylai7pgh/" target="_blank" rel="noopener">Upper-Ad-9668</a> </p></article><article class="card"><h3>先做一个能验收的任务</h3><p>用真实任务的回归集判断值不值得换，而不是比较功能表。</p><p class="links">对应 increment · <a href="https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/" target="_blank" rel="noopener">iKawnMirror</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/" target="_blank" rel="noopener">Kamesh1ly</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/" target="_blank" rel="noopener">NiceHealthyCat</a> </p></article></div></section>
 <section id="commercial"><div class="section-kicker"><span class="en">6</span><h2>产品形态与商业化</h2></div><div class="cards-3"><article class="card"><h3>订阅、API 与自带 Key</h3><p class="kicker">样本里的说法</p><p>有人在问个人自用和给客户搭建时，订阅和 API、独立 Key、预算上限怎么选。另一帖在问 Claude、ChatGPT、Gemini 哪份订阅值得为编程和本机事务付费。帖子没有给出成交价。</p><p class="kicker">策略推导</p><p>收费点更可能是可验收任务上的额度、Key 和预算控制。样本不足以比较价位或估算付费人数。</p><p class="links"><a href="https://www.reddit.com/r/AI_Agents/comments/1yjv765/" target="_blank" rel="noopener">1yjv765</a> <a href="https://www.reddit.com/r/ClaudeAI/comments/1yn28ls/" target="_blank" rel="noopener">1yn28ls</a> </p></article><article class="card"><h3>自己的机器，还是别人的云</h3><p class="kicker">样本里的说法</p><p>有帖主张助手读到邮件、日历和聊天之后，软件应跑在用户自己的机器上。另有人寻找本地开源替代，并拒绝把收件箱和个人信息交给云端代理。本地产品帖本身是自荐，其中的 TEE 和零留存说法未经验证。</p><p class="kicker">策略推导</p><p>数据控制是一部分人留下的条件。样本没有说明他们愿为此多付多少。</p><p class="links"><a href="https://www.reddit.com/r/AI_Agents/comments/1yjr8qq/" target="_blank" rel="noopener">1yjr8qq</a> <a href="https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/" target="_blank" rel="noopener">1yigzyv</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1ymak7t/" target="_blank" rel="noopener">1ymak7t</a> </p></article><article class="card"><h3>基础循环会被免费功能追上</h3><p class="kicker">样本里的说法</p><p>一位作者复盘自己的本地代理框架，并披露在和自己的开源项目比较：十天后 Google 免费提供了其中一部分能力。他准备留下的是一组真实任务的回归集。</p><p class="kicker">策略推导</p><p>通用的代理循环不适合当成收费主体。用户自己的任务样本，才是换模型时还用得上的东西。这是策略推导，不是收入预测。</p><p class="links"><a href="https://www.reddit.com/r/AI_Agents/comments/1ymudjv/" target="_blank" rel="noopener">1ymudjv</a> <a href="https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/" target="_blank" rel="noopener">Kamesh1ly</a> </p></article></div></section>
@@ -976,5 +1011,23 @@ document.querySelectorAll('a[href^="#post-"],a[href^="#comment-"]').forEach(link
     apply();
   });
 });
+const plot=document.querySelector('.plot'), tip=document.getElementById('quad-tip');
+if(plot&&tip){
+  document.querySelectorAll('.plot [data-filter-problem]').forEach(node=>{
+    const show=()=>{
+      tip.hidden=false;
+      tip.textContent=node.getAttribute('data-tip')||'';
+      const host=plot.getBoundingClientRect(), rect=node.getBoundingClientRect();
+      let left=rect.right-host.left+10, top=rect.top-host.top-8;
+      if(left+240>host.width) left=Math.max(8, rect.left-host.left-248);
+      if(top+110>host.height) top=Math.max(8, host.height-120);
+      tip.style.left=left+'px'; tip.style.top=top+'px';
+    };
+    node.addEventListener('pointerenter', show);
+    node.addEventListener('focus', show);
+    node.addEventListener('pointerleave', ()=>{tip.hidden=true});
+    node.addEventListener('blur', ()=>{tip.hidden=true});
+  });
+}
 apply();
 </script></body></html>

@@ -11915,6 +11915,7 @@
     {
       "id": "verify",
       "title": "执行结果无法核对",
+      "short": "无法核对",
       "mechanism": "静默失败",
       "severity": "高",
       "solvability": "可解",
@@ -12053,6 +12054,7 @@
     {
       "id": "money",
       "title": "付款和对外发送没有模型外的边界",
+      "short": "付款边界",
       "mechanism": "迫使人工兜底",
       "severity": "高",
       "solvability": "可解",
@@ -12180,6 +12182,7 @@
     {
       "id": "memory",
       "title": "错误记忆删不掉，出处会消失",
+      "short": "记忆删不掉",
       "mechanism": "静默失败",
       "severity": "高",
       "solvability": "难解",
@@ -12274,6 +12277,7 @@
     {
       "id": "permission",
       "title": "权限不随参数和终稿收紧",
+      "short": "权限过粗",
       "mechanism": "迫使人工兜底",
       "severity": "高",
       "solvability": "可解",
@@ -12324,6 +12328,7 @@
     {
       "id": "increment",
       "title": "相对已有工具缺少可验收的增量",
+      "short": "缺少增量",
       "mechanism": "直接弃用",
       "severity": "中",
       "solvability": "难解",
@@ -12709,6 +12714,7 @@
         {
           "id": "verify",
           "title": "执行结果无法核对",
+          "short": "无法核对",
           "mechanism": "静默失败",
           "severity": "高",
           "solvability": "可解",
@@ -12847,6 +12853,7 @@
         {
           "id": "money",
           "title": "付款和对外发送没有模型外的边界",
+          "short": "付款边界",
           "mechanism": "迫使人工兜底",
           "severity": "高",
           "solvability": "可解",
@@ -12980,6 +12987,7 @@
         {
           "id": "memory",
           "title": "错误记忆删不掉，出处会消失",
+          "short": "记忆删不掉",
           "mechanism": "静默失败",
           "severity": "高",
           "solvability": "难解",
@@ -13080,6 +13088,7 @@
         {
           "id": "permission",
           "title": "权限不随参数和终稿收紧",
+          "short": "权限过粗",
           "mechanism": "迫使人工兜底",
           "severity": "高",
           "solvability": "可解",
@@ -13136,6 +13145,7 @@
         {
           "id": "increment",
           "title": "相对已有工具缺少可验收的增量",
+          "short": "缺少增量",
           "mechanism": "直接弃用",
           "severity": "中",
           "solvability": "难解",

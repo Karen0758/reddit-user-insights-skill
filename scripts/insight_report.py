@@ -12,6 +12,7 @@ from insight_model import (
     document_from_curated,
     document_from_research,
     esc,
+    layout_priority,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -76,18 +77,11 @@ dd{margin:0}
 @media(min-width:800px){
   .tag,.sheet td:nth-child(2),.sheet td:nth-child(3),.sheet th:nth-child(2),.sheet th:nth-child(3){white-space:nowrap}
 }
-.quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
-.cell{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;min-height:168px;display:flex;flex-direction:column;gap:8px}
-.cell.p0{background:#f7f8ef}
-.cell.deep{background:#f6f3e4}
-.cell.floor{background:#f8f4ea}
-.cell.defer{background:#f6f6f2}
-.cell header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.cell header b{font-family:YangtaoSong,"Songti SC",serif;font-size:22px;font-weight:400}
-.cell header span{font-size:12px;color:var(--muted)}
-.cell button{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink)}
-.cell button:hover{border-color:var(--green)}
-.cell button small{display:block;color:var(--muted);font-size:12px}
+.plot{position:relative}
+.plot-narrow{display:none}
+.quad-tip{position:absolute;z-index:3;max-width:280px;padding:10px 12px;background:#263B2B;color:#FCFBF5;border-radius:12px;font-size:13px;line-height:1.5;pointer-events:none;white-space:pre-line}
+.plot a:focus{outline:none}
+.plot a:focus circle{stroke:#263B2B;stroke-width:2.5}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 .hbar{font:inherit;color:inherit;background:transparent;border:0;text-align:left;width:100%;display:grid;grid-template-columns:minmax(120px,1.2fr) 1fr auto;gap:10px;align-items:center;padding:6px 2px;cursor:pointer}
 .hbar:hover{background:#f7f6ef}
@@ -133,7 +127,9 @@ footer{color:var(--muted);font-size:13px;margin-top:20px}
 }
 @media(max-width:700px){
   main{padding:16px 14px 48px}
-  .decisions,.cards-3,.cards-2,.pair,.words,.quad,.kpis{grid-template-columns:1fr}
+  .decisions,.cards-3,.cards-2,.pair,.words,.kpis{grid-template-columns:1fr}
+  .plot-wide{display:none}
+  .plot-narrow{display:block}
   .kpis{grid-template-columns:1fr 1fr}
   .mascot{width:64px;height:64px}
   h1{font-size:32px}
@@ -196,6 +192,24 @@ document.querySelectorAll('a[href^="#post-"],a[href^="#comment-"]').forEach(link
     apply();
   });
 });
+const plot=document.querySelector('.plot'), tip=document.getElementById('quad-tip');
+if(plot&&tip){
+  document.querySelectorAll('.plot [data-filter-problem]').forEach(node=>{
+    const show=()=>{
+      tip.hidden=false;
+      tip.textContent=node.getAttribute('data-tip')||'';
+      const host=plot.getBoundingClientRect(), rect=node.getBoundingClientRect();
+      let left=rect.right-host.left+10, top=rect.top-host.top-8;
+      if(left+240>host.width) left=Math.max(8, rect.left-host.left-248);
+      if(top+110>host.height) top=Math.max(8, host.height-120);
+      tip.style.left=left+'px'; tip.style.top=top+'px';
+    };
+    node.addEventListener('pointerenter', show);
+    node.addEventListener('focus', show);
+    node.addEventListener('pointerleave', ()=>{tip.hidden=true});
+    node.addEventListener('blur', ()=>{tip.hidden=true});
+  });
+}
 apply();
 """
 
@@ -456,6 +470,37 @@ def _head(index, title):
     return '<div class="section-kicker"><span class="en">' + esc(index) + "</span><h2>" + esc(title) + "</h2></div>"
 
 
+def _priority_svg(problems, median, compact):
+    layout = layout_priority(problems, median, compact=compact)
+    colors = {"高频可解": "#547D39", "高频难解": "#80802D", "低频高危": "#EFC103", "低频难解": "#263B2B"}
+    x0, y0, x1, y1 = layout["x0"], layout["y0"], layout["x1"], layout["y1"]
+    cx, my = layout["center_x"], layout["median_y"]
+    parts = [
+        '<line x1="' + str(round(cx, 1)) + '" y1="' + str(y0) + '" x2="' + str(round(cx, 1)) + '" y2="' + str(y1) + '" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/>',
+        '<line x1="' + str(x0) + '" y1="' + str(round(my, 1)) + '" x2="' + str(x1) + '" y2="' + str(round(my, 1)) + '" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/>',
+        '<text x="' + str(round(cx, 1)) + '" y="16" text-anchor="middle" font-size="12" fill="#3E5340">提及帖数</text>',
+        '<text x="' + str(round((x0 + cx) / 2, 1)) + '" y="' + str(layout["height"] - 16) + '" text-anchor="middle" font-size="13" fill="#3E5340">难解</text>',
+        '<text x="' + str(round((cx + x1) / 2, 1)) + '" y="' + str(layout["height"] - 16) + '" text-anchor="middle" font-size="13" fill="#3E5340">可解</text>',
+    ]
+    for count, tick_y in layout["ticks"]:
+        parts.append('<text x="' + str(round(cx - 8, 1)) + '" y="' + str(round(tick_y + 4, 1)) + '" text-anchor="end" font-size="11" fill="#80802D">' + str(count) + "</text>")
+    for mark in layout["marks"]:
+        lines = []
+        for index, line in enumerate(mark["lines"]):
+            lines.append('<tspan x="' + str(round(mark["x"], 1)) + '" dy="' + ("0" if index == 0 else str(mark["size"] + 2)) + '">' + esc(line) + "</tspan>")
+        parts.append('<text x="' + str(round(mark["x"], 1)) + '" y="' + str(round(mark["y"], 1)) + '" text-anchor="' + mark["anchor"] + '" font-size="' + str(mark["size"]) + '" fill="#80802D" fill-opacity="0.55">' + "".join(lines) + "</text>")
+    for point in layout["points"]:
+        tip = point["title"] + "\n" + str(point["posts"]) + " 帖 · " + str(point["comments"]) + " 条引用\n严重性" + point["severity"] + " · " + point["mechanism"] + "\n" + point["quadrant"] + " · " + point["priority"] + "\n" + point["impact"]
+        parts.append(
+            '<a href="#evidence" data-filter-problem="' + esc(point["id"]) + '" data-tip="' + esc(tip) + '" tabindex="0" aria-label="' + esc(point["title"] + "，" + str(point["posts"]) + "帖") + '">'
+            + '<circle cx="' + str(point["x"]) + '" cy="' + str(point["y"]) + '" r="' + str(point["r"]) + '" fill="' + colors.get(point["quadrant"], "#547D39") + '" stroke="#263B2B" stroke-width="1.2"/>'
+            + "</a>"
+            + '<text x="' + str(point["label_x"]) + '" y="' + str(point["label_y"]) + '" font-size="' + str(layout["font"]) + '" fill="#263B2B">' + esc(point["caption"]) + "</text>"
+        )
+    klass = "plot-narrow" if compact else "plot-wide"
+    return '<svg class="' + klass + '" viewBox="0 0 ' + str(layout["width"]) + " " + str(layout["height"]) + '" role="img" aria-label="优先级坐标。横轴分开难解和可解，纵轴是审核帖数，虚线是中位数。">' + "".join(parts) + "</svg>"
+
+
 def _stance_options(charts):
     labels = []
     for group in (charts["stances"]["posts"], charts["stances"]["comments"]):
@@ -498,17 +543,11 @@ def render_html(doc, companions):
         '<table class="sheet"><thead><tr><th>问题</th><th>样本提及</th><th>严重性</th><th>对任务的破坏</th><th>具体机制</th></tr></thead><tbody>'
         + "".join(problem_rows) + "</tbody></table>"
     ) if problem_rows else '<p class="muted">没有人工问题编码。</p>'
-    cells = []
-    for item in doc.get("quadrants") or []:
-        klass = {"高频可解": "p0", "高频难解": "deep", "低频高危": "floor", "低频难解": "defer"}.get(item["label"], "")
-        buttons = "".join(
-            '<button type="button" data-filter-problem="' + esc(problem["id"]) + '">' + esc(problem["title"])
-            + "<small>" + str(problem["posts"]) + " 帖 · " + esc(problem["mechanism"]) + " · 严重性" + esc(problem["severity"])
-            + " · " + esc(problem["solvability"]) + "</small></button>"
-            for problem in item["problems"]
-        ) or '<p class="muted">本样本没有落入这一格。</p>'
-        cells.append('<article class="cell ' + klass + '"><header><b>' + esc(item["label"]) + "</b><span>" + esc(item["priority"]) + "</span></header>" + buttons + "</article>")
-    quadrant = ('<section id="quadrant">' + _head("4", "优先级") + '<div class="quad">' + "".join(cells) + "</div><p class=\"caliber\">高频指这个问题涉及的审核帖数不低于本报告问题集的中位数（" + esc(doc.get("coverage_median")) + "）。严重性和可解决性是用研判断：可解表示引用里已经写出可操作的做法，不是说产品已经做成。</p></section>") if cells else ""
+    study_problems = doc.get("problems") or []
+    quadrant = ""
+    if study_problems:
+        chart = '<div class="plot">' + _priority_svg(study_problems, doc.get("coverage_median") or 0, False) + _priority_svg(study_problems, doc.get("coverage_median") or 0, True) + '<div id="quad-tip" class="quad-tip" hidden></div></div>'
+        quadrant = '<section id="quadrant">' + _head("4", "优先级") + chart + '<p class="caliber">纵轴是这个问题涉及的审核帖数，横虚线是中位数 ' + esc(doc.get("coverage_median")) + '。横轴分开难解和可解。点的大小是引用条数。严重性仍是用研判断。悬停或键盘聚焦可看机制，点击会筛到证据。</p></section>'
     solutions = "".join(
         '<article class="card"><h3>' + esc(item["title"]) + '</h3><p>' + esc(item["mechanism"]) + '</p><p class="links">对应 ' + "、".join(esc(pid) for pid in item["problem_ids"]) + " · " + _ev_links(item["evidence"]) + "</p></article>"
         for item in doc.get("solutions") or []

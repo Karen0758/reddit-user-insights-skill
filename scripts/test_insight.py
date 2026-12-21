@@ -104,6 +104,28 @@ class CuratedDocument(unittest.TestCase):
             self.assertTrue(item["observed"])
             self.assertTrue(item["inference"])
             self.assertTrue(item["evidence"])
+        for compact in (False, True):
+            layout = model.layout_priority(self.doc["problems"], self.doc["coverage_median"], compact=compact)
+            boxes = [point["label_box"] for point in layout["points"]] + [mark["box"] for mark in layout["marks"]]
+            for index, box in enumerate(boxes):
+                self.assertGreaterEqual(box[0], 0)
+                self.assertGreaterEqual(box[1], 0)
+                self.assertLessEqual(box[2], layout["width"])
+                self.assertLessEqual(box[3], layout["height"])
+                for other in boxes[index + 1:]:
+                    self.assertFalse(model._hit(box, other, 2), (compact, box, other))
+            band = (layout["x0"], layout["median_y"] - 6, layout["x1"], layout["median_y"] + 6)
+            spine = (layout["center_x"] - 10, layout["y0"], layout["center_x"] + 10, layout["y1"])
+            for box in (point["label_box"] for point in layout["points"]):
+                self.assertFalse(model._hit(box, band, 0), (compact, box))
+                self.assertFalse(model._hit(box, spine, 0), (compact, box))
+            ordered = sorted(layout["points"], key=lambda point: point["posts"])
+            self.assertLess(ordered[-1]["y"], ordered[0]["y"])
+            for point in layout["points"]:
+                if point["solvability"] == "难解":
+                    self.assertLess(point["x"], layout["center_x"])
+                else:
+                    self.assertGreater(point["x"], layout["center_x"])
 
     def test_word_counts_are_recomputed_from_saved_text(self):
         texts = [(r["title"] + "\n" + r["text"]) if r["kind"] == "post" else r["text"] for r in self.doc["rows"]]
@@ -133,6 +155,9 @@ class Render(unittest.TestCase):
                 self.assertIn(needle, html)
             self.assertNotIn('data-count="0"', html)
             self.assertNotIn("可以带着走的阅读", html)
+            self.assertNotIn('class="quad"', html)
+            self.assertIn("plot-wide", html)
+            self.assertIn("无法核对", html)
             self.assertNotIn("cdn.", html.lower())
             self.assertNotIn("/Users/", html)
             self.assertNotIn("sample-report", html)
