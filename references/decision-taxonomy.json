@@ -1,0 +1,306 @@
+{
+  "materials": {
+    "题库与备考": [
+      "question bank",
+      "quiz bank",
+      "exam prep",
+      "flashcard",
+      "题库"
+    ],
+    "电子书与阅读": [
+      "e-book",
+      "ebook",
+      "kindle",
+      "epub"
+    ],
+    "日记与个人记录": [
+      "personal journal",
+      "personal diary",
+      "my diary",
+      "journaling my life"
+    ],
+    "论文与学术文献": [
+      "research paper",
+      "academic paper",
+      "literature review",
+      "arxiv",
+      "论文"
+    ],
+    "调研与业务报告": [
+      "company research",
+      "research this company",
+      "research brief",
+      "citations for a brief",
+      "newsletter",
+      "marketing",
+      "consulting"
+    ],
+    "开发文档与代码": [
+      "codebase",
+      "coding",
+      "repo",
+      "pull request",
+      "CLAUDE.md",
+      "AGENTS.md",
+      "source code",
+      "git",
+      "developer"
+    ],
+    "项目决策与对话记录": [
+      "decision",
+      "conversation",
+      "chat history",
+      "transcript",
+      "project state",
+      "handoff note"
+    ]
+  },
+  "jobs": {
+    "检索已有资料": [
+      "retriev",
+      "search",
+      "recall",
+      "look up",
+      "lookup",
+      "RAG"
+    ],
+    "自动整理与生成洞察": [
+      "summariz",
+      "summaris",
+      "synthesi",
+      "insight",
+      "distill",
+      "extract",
+      "newsletter",
+      "analytics"
+    ],
+    "多个 Agent 共用上下文": [
+      "shared memory",
+      "share memory",
+      "shared context",
+      "share context",
+      "common context",
+      "same memory",
+      "same context",
+      "between agents",
+      "across agents",
+      "cross-agent",
+      "cross agent"
+    ],
+    "跨工具续接任务": [
+      "handoff",
+      "hand off",
+      "hand-off",
+      "switch",
+      "bridge",
+      "transfer",
+      "portable",
+      "portability"
+    ],
+    "并行任务协作": [
+      "parallel",
+      "worktree",
+      "orchestrat",
+      "simultaneous",
+      "coordina"
+    ],
+    "保留长期偏好与决策": [
+      "preference",
+      "long-term",
+      "long term",
+      "persistent memory",
+      "persist",
+      "decisions"
+    ],
+    "把任务交给另一个 Agent": [
+      "handoff",
+      "hand off",
+      "hand-off",
+      "delegat",
+      "agent-to-agent"
+    ]
+  },
+  "solutions": {
+    "Markdown 与项目指令文件": [
+      "markdown",
+      "CLAUDE.md",
+      "AGENTS.md",
+      "handoff.md",
+      ".md",
+      "plain files",
+      "text file"
+    ],
+    "Obsidian／笔记库": [
+      "obsidian",
+      "vault",
+      "logseq",
+      "notion"
+    ],
+    "MCP 共享记忆服务": [
+      "MCP"
+    ],
+    "Git／仓库版本记录": [
+      "git ",
+      "git-",
+      "github",
+      "commit",
+      "git notes"
+    ],
+    "向量检索／RAG": [
+      "RAG",
+      "vector",
+      "embedding",
+      "retrieval-augmented"
+    ],
+    "结构化数据库／状态存储": [
+      "sqlite",
+      "postgres",
+      "supabase",
+      "database",
+      "redis",
+      "event log",
+      "state store"
+    ],
+    "消息队列／任务契约": [
+      "message bus",
+      "queue",
+      "acknowledg",
+      "ack ",
+      "heartbeat",
+      "task schema",
+      "message board",
+      "inbox"
+    ],
+    "人工复制粘贴／交接文件": [
+      "copy-past",
+      "copy past",
+      "paste",
+      "handoff file",
+      "handoff document",
+      "handoff note"
+    ],
+    "现成记忆产品": [
+      "mem0",
+      "zep",
+      "letta",
+      "supermemory",
+      "memhole",
+      "openmachine",
+      "memnest"
+    ]
+  },
+  "boundaries": {
+    "本地部署／数据自主": [
+      "local-first",
+      "local first",
+      "self-host",
+      "on my machine",
+      "on your pc",
+      "local memory",
+      "data ownership",
+      "user-owned"
+    ],
+    "权限范围与私密隔离": [
+      "privacy",
+      "private context",
+      "private branch",
+      "read-only",
+      "read only",
+      "permission",
+      "access control",
+      "allowlist",
+      "private/shared"
+    ],
+    "只开放指定文件": [
+      "only one file accessible",
+      "only access to a single file",
+      "access only to one file",
+      "grant access to a single file",
+      "only file the agent can access"
+    ],
+    "区分 AI 与人写的笔记": [
+      "human.written.{0,45}(note|memory)",
+      "(note|memory).{0,45}human.written",
+      "AI.generated.{0,45}(note|memory)",
+      "(human|manual).{0,40}(agent|AI).{0,40}(note|memory).{0,40}(separat|distinguish)"
+    ],
+    "写入来源与审核": [
+      "provenance",
+      "attribution",
+      "who wrote",
+      "which agent",
+      "review.*memory",
+      "approve.*memory",
+      "memory.*approve"
+    ]
+  },
+  "pain": {
+    "每次换工具都要重讲背景": [
+      "re-explain",
+      "re explain",
+      "start.*zero",
+      "starts cold",
+      "starting from scratch",
+      "context.*lost",
+      "losing context"
+    ],
+    "交接丢失决策或失败记录": [
+      "missing.*context",
+      "missing.*decision",
+      "drops.*detail",
+      "dead end",
+      "failed approach",
+      "lose.*state",
+      "lose.*context",
+      "losing.*context"
+    ],
+    "交接发出但任务没启动": [
+      "silent",
+      "never acted",
+      "never.*start",
+      "no ack",
+      "not started",
+      "dropped handoff"
+    ],
+    "共享内容过期或互相矛盾": [
+      "stale",
+      "outdated",
+      "contradict",
+      "obsolete",
+      "split brain",
+      "supersed",
+      "wrong state",
+      "authoritative"
+    ],
+    "重复读取导致成本上升": [
+      "token",
+      "cost",
+      "expensive",
+      "bloat",
+      "usage",
+      "context window"
+    ],
+    "多个 Agent 冲突或覆盖文件": [
+      "overwrit",
+      "conflict",
+      "same file",
+      "stepping on",
+      "merge.*mess"
+    ],
+    "共享权限过宽或私密泄露": [
+      "leak",
+      "private context",
+      "permission bug",
+      "too many permissions",
+      "write access",
+      "authorization"
+    ],
+    "AI 写入错误记忆": [
+      "wrong assumption",
+      "wrong.*memor",
+      "junk",
+      "memory.*pollut",
+      "false.*memor"
+    ]
+  }
+}
