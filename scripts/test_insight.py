@@ -126,6 +126,13 @@ class CuratedDocument(unittest.TestCase):
                     self.assertLess(point["x"], layout["center_x"])
                 else:
                     self.assertGreater(point["x"], layout["center_x"])
+        self.assertEqual([stage["id"] for stage in self.doc["delegation"]], ["release", "check", "gate", "line"])
+        self.assertEqual([item["stage"] for item in self.doc["segments"]], ["gate", "check", "line"])
+        linked = {(item["id"], pid) for item in self.doc["solutions"] for pid in item["problem_ids"]}
+        self.assertIn(("gate", "money"), linked)
+        self.assertIn(("gate", "permission"), linked)
+        self.assertTrue(all(len(item["claim"]) < 40 for item in self.doc["decisions"]))
+        self.assertEqual([item["lean"] for item in self.doc["commercial_notes"]], ["left", "both", "right"])
 
     def test_word_counts_are_recomputed_from_saved_text(self):
         texts = [(r["title"] + "\n" + r["text"]) if r["kind"] == "post" else r["text"] for r in self.doc["rows"]]
@@ -158,6 +165,11 @@ class Render(unittest.TestCase):
             self.assertNotIn('class="quad"', html)
             self.assertIn("plot-wide", html)
             self.assertIn("无法核对", html)
+            self.assertIn("完全放手", html)
+            self.assertIn("map-line", html)
+            self.assertIn("days-chart", html)
+            self.assertIn('class="callout"', html)
+            self.assertIn("本地自控", html)
             self.assertNotIn("cdn.", html.lower())
             self.assertNotIn("/Users/", html)
             self.assertNotIn("sample-report", html)

@@ -77,6 +77,17 @@ dd{margin:0}
 @media(min-width:800px){
   .tag,.sheet td:nth-child(2),.sheet td:nth-child(3),.sheet th:nth-child(2),.sheet th:nth-child(3){white-space:nowrap}
 }
+.spec-narrow,.map-narrow{display:none}
+.spectrum,.relation{margin:0 0 14px}
+.axis{margin:0 0 18px}
+.axis-top{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.axis-track{position:relative;height:2px;margin:10px 0 8px;background:#d5d8c8}
+.axis-track i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#547D39}
+.slim p{margin:4px 0}
+.map-line{fill:none}
+.map-node.dim{opacity:.38}
+.hot-list{display:none;margin:8px 0 0;padding-left:18px}
+.days-chart{margin-top:12px}
 .plot{position:relative}
 .plot-narrow{display:none}
 .quad-tip{position:absolute;z-index:3;max-width:280px;padding:10px 12px;background:#263B2B;color:#FCFBF5;border-radius:12px;font-size:13px;line-height:1.5;pointer-events:none;white-space:pre-line}
@@ -128,8 +139,8 @@ footer{color:var(--muted);font-size:13px;margin-top:20px}
 @media(max-width:700px){
   main{padding:16px 14px 48px}
   .decisions,.cards-3,.cards-2,.pair,.words,.kpis{grid-template-columns:1fr}
-  .plot-wide{display:none}
-  .plot-narrow{display:block}
+  .plot-wide,.spec-wide,.map-wide,.callout{display:none}
+  .plot-narrow,.spec-narrow,.map-narrow,.hot-list{display:block}
   .kpis{grid-template-columns:1fr 1fr}
   .mascot{width:64px;height:64px}
   h1{font-size:32px}
@@ -145,6 +156,11 @@ function wantedProblem(card){
   if(!want) return true;
   return (card.dataset.problems||'').split(/\s+/).includes(want);
 }
+function wantedSolution(card){
+  const want=$('solution')?$('solution').value:'';
+  if(!want) return true;
+  return (card.dataset.solutions||'').split(/\s+/).includes(want);
+}
 function apply(){
   const query=($('q').value||'').trim().toLowerCase();
   let n=0;
@@ -154,6 +170,7 @@ function apply(){
       &&(!$('kind').value||card.dataset.kind===$('kind').value)
       &&(!$('sub').value||card.dataset.sub===$('sub').value)
       &&wantedProblem(card)
+      &&wantedSolution(card)
       &&(!$('commercial').checked||card.dataset.commercial==='1')
       &&(!query||(card.dataset.search||'').includes(query));
     card.hidden=!ok;
@@ -161,18 +178,19 @@ function apply(){
   });
   $('shown').textContent='显示 '+n+' / '+cards.length+' 条';
 }
-['q','theme','stance','kind','sub','commercial','problem'].forEach(id=>{
+['q','theme','stance','kind','sub','commercial','problem','solution'].forEach(id=>{
   const node=$(id); if(!node) return;
   node.addEventListener('input',apply);
   node.addEventListener('change',apply);
 });
-document.querySelectorAll('[data-filter-theme],[data-filter-stance],[data-filter-sub],[data-filter-problem]').forEach(node=>{
+document.querySelectorAll('[data-filter-theme],[data-filter-stance],[data-filter-sub],[data-filter-problem],[data-filter-solution]').forEach(node=>{
   node.addEventListener('click',()=>{
     if(node.dataset.filterTheme){$('theme').value=node.dataset.filterTheme}
     if(node.dataset.filterStance){$('stance').value=node.dataset.filterStance}
     if(node.dataset.filterKind){$('kind').value=node.dataset.filterKind}
     if(node.dataset.filterSub){$('sub').value=node.dataset.filterSub}
-    if(node.dataset.filterProblem && $('problem')){$('problem').value=node.dataset.filterProblem}
+    if(node.dataset.filterProblem && $('problem')){$('problem').value=node.dataset.filterProblem; if($('solution')) $('solution').value=''}
+    if(node.dataset.filterSolution && $('solution')){$('solution').value=node.dataset.filterSolution; if($('problem')) $('problem').value=''}
     apply();
     const box=$('evidence');
     if(box){box.focus()}
@@ -181,6 +199,7 @@ document.querySelectorAll('[data-filter-theme],[data-filter-stance],[data-filter
 if($('reset')) $('reset').addEventListener('click',()=>{
   $('q').value='';$('theme').value='';$('stance').value='';$('kind').value='';$('sub').value='';
   if($('problem')) $('problem').value='';
+  if($('solution')) $('solution').value='';
   $('commercial').checked=false;
   apply();
 });
@@ -188,9 +207,30 @@ document.querySelectorAll('a[href^="#post-"],a[href^="#comment-"]').forEach(link
   link.addEventListener('click',()=>{
     $('q').value='';$('theme').value='';$('stance').value='';$('kind').value='';$('sub').value='';
     if($('problem')) $('problem').value='';
+    if($('solution')) $('solution').value='';
     $('commercial').checked=false;
     apply();
   });
+});
+function paintMap(problem, solution){
+  const active=problem||solution;
+  document.querySelectorAll('.map-line').forEach(line=>{
+    const hit=(problem&&line.dataset.problem===problem)||(solution&&line.dataset.solution===solution);
+    line.setAttribute('stroke', hit?'#547D39':(active?'#E4E6D8':'#BDD27E'));
+    line.setAttribute('stroke-width', hit?'2.6':'1.5');
+  });
+  document.querySelectorAll('.map-node').forEach(node=>{
+    const links=(node.dataset.links||'').split(/\s+/).filter(Boolean);
+    const hit=(problem&&(node.dataset.filterProblem===problem||links.includes(problem)))||(solution&&(node.dataset.filterSolution===solution||links.includes(solution)));
+    node.classList.toggle('dim', !!active&&!hit);
+  });
+}
+document.querySelectorAll('.map-node').forEach(node=>{
+  const enter=()=>paintMap(node.dataset.filterProblem||'', node.dataset.filterSolution||'');
+  node.addEventListener('pointerenter', enter);
+  node.addEventListener('focus', enter);
+  node.addEventListener('pointerleave', ()=>paintMap('',''));
+  node.addEventListener('blur', ()=>paintMap('',''));
 });
 const plot=document.querySelector('.plot'), tip=document.getElementById('quad-tip');
 if(plot&&tip){
@@ -284,10 +324,11 @@ def _cloud_svg(terms):
     return '<svg class="cloud" viewBox="0 0 640 300" role="img" aria-label="高频词位置图，具体次数见旁边的列表">' + "".join(nodes) + "</svg>"
 
 
-def _bubble_svg(bubbles):
+def _bubble_svg(bubbles, labels=None):
+    labels = labels or {}
     if not bubbles:
         return "<p>没有帖子互动数据。</p>"
-    width, height = 720, 460
+    width, height = 720, 500
     scores = [b["score"] or 0 for b in bubbles]
     comments = [b["num_comments"] or 0 for b in bubbles]
     xmin, xmax = min(scores), max(scores)
@@ -301,7 +342,7 @@ def _bubble_svg(bubbles):
 
     def sy(value):
         span = (ymax - ymin) or 1
-        return height - 58 - (value - ymin) / span * (height - 110)
+        return height - 72 - (value - ymin) / span * (height - 150)
 
     def radius(value):
         span = (umax - umin) or 1
@@ -311,25 +352,56 @@ def _bubble_svg(bubbles):
     for index, name in enumerate(sorted({b["subreddit"] for b in bubbles})):
         colors[name] = community_color(name, index)
     circles = []
+    placed = []
+    ranked = sorted(bubbles, key=lambda item: (-(item["num_comments"] or 0), item["id"]))
+    hot_ids = {item["id"] for item in ranked[:3]}
+    hot_notes = []
     for bubble in sorted(bubbles, key=lambda item: item["num_comments"] or 0):
         value = bubble["usable_comments"] if isinstance(bubble["usable_comments"], (int, float)) else (bubble["num_comments"] or 0)
+        cx, cy, rad = round(sx(bubble["score"] or 0), 1), round(sy(bubble["num_comments"] or 0), 1), round(radius(value), 1)
         tip = bubble["title"] + " · r/" + bubble["subreddit"] + " · score " + str(bubble["score"]) + " · 归档评论 " + str(bubble["num_comments"])
         if bubble["usable_comments"] is not None:
             tip += " · 可读评论 " + str(bubble["usable_comments"])
         if bubble["commercial"]:
             tip += " · 含自荐或利益相关"
         circles.append(
-            '<a href="#' + esc(bubble["id"]) + '"><circle cx="' + str(round(sx(bubble["score"] or 0), 1)) + '" cy="' + str(round(sy(bubble["num_comments"] or 0), 1))
-            + '" r="' + str(round(radius(value), 1)) + '" fill="' + colors[bubble["subreddit"]] + '" fill-opacity="0.88" stroke="#263B2B" stroke-width="1">'
+            '<a href="#' + esc(bubble["id"]) + '"><circle cx="' + str(cx) + '" cy="' + str(cy) + '" r="' + str(rad) + '" fill="' + colors[bubble["subreddit"]] + '" fill-opacity="0.88" stroke="#263B2B" stroke-width="1">'
             + "<title>" + esc(tip) + "</title></circle></a>"
         )
+        if bubble["id"] in hot_ids:
+            caption = labels.get(bubble["post_id"]) or _callout(bubble.get("note") or bubble["title"])
+            tw = max(36, len(caption) * 13)
+            candidates = [
+                (cx - rad - 12 - tw, cy + 4),
+                (cx + rad + 12, cy + 4),
+                (cx - tw / 2, cy + rad + 18),
+                (cx - tw / 2, cy - rad - 8),
+            ]
+            chosen = None
+            for lx, ly in candidates:
+                box = (lx, ly - 14, lx + tw, ly + 4)
+                dot = (cx - rad - 4, cy - rad - 4, cx + rad + 4, cy + rad + 4)
+                if box[0] < 78 or box[2] > width - 12 or box[1] < 18 or box[3] > height - 56:
+                    continue
+                blocked = [dot] + placed
+                if any(not (box[2] < other[0] - 2 or other[2] < box[0] - 2 or box[3] < other[1] - 2 or other[3] < box[1] - 2) for other in blocked):
+                    continue
+                chosen = (lx, ly, box)
+                break
+            if chosen:
+                placed.append(chosen[2])
+                end_x = chosen[0] + (tw if chosen[0] < cx else 0)
+                circles.append('<line class="callout" x1="' + str(cx) + '" y1="' + str(cy) + '" x2="' + str(round(end_x, 1)) + '" y2="' + str(round(chosen[1] - 4, 1)) + '" stroke="#80802D" stroke-width="1"/>')
+                circles.append('<text class="callout" x="' + str(round(chosen[0], 1)) + '" y="' + str(round(chosen[1], 1)) + '" font-size="13" fill="#263B2B">' + esc(caption) + "</text>")
+            hot_notes.append(caption + " · " + str(bubble["num_comments"]) + " 条归档评论")
     axis = (
         '<line x1="70" y1="' + str(height - 46) + '" x2="' + str(width - 24) + '" y2="' + str(height - 46) + '" stroke="#80802D"/>'
         + '<line x1="70" y1="28" x2="70" y2="' + str(height - 46) + '" stroke="#80802D"/>'
         + '<text x="' + str(width - 150) + '" y="' + str(height - 22) + '" font-size="13">归档 score</text>'
         + '<text x="16" y="24" font-size="13">评论数</text>'
     )
-    return '<svg viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="每条审核帖的归档 score 与归档评论数，圆面积对应可读评论数">' + axis + "".join(circles) + "</svg>"
+    hot = '<ol class="hot-list">' + "".join("<li>" + esc(note) + "</li>" for note in hot_notes) + "</ol>"
+    return '<svg viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="每条审核帖的归档 score 与归档评论数，圆面积对应可读评论数。讨论最多的三帖有引导标注。">' + axis + "".join(circles) + "</svg>" + hot
 
 
 def _legend(bubbles):
@@ -375,7 +447,7 @@ def _evidence_card(row):
     return (
         '<article class="evidence" id="' + esc(row["id"]) + '" data-evidence data-kind="' + esc(row["kind"])
         + '" data-theme="' + esc(row["theme"]) + '" data-stance="' + esc(row["stance"]) + '" data-sub="' + esc(row["subreddit"])
-        + '" data-commercial="' + ("1" if row.get("commercial") else "0") + '" data-problems="' + esc(" ".join(row.get("problem_ids") or [])) + '" data-search="' + esc(search) + '">'
+        + '" data-commercial="' + ("1" if row.get("commercial") else "0") + '" data-problems="' + esc(" ".join(row.get("problem_ids") or [])) + '" data-solutions="' + esc(" ".join(row.get("solution_ids") or [])) + '" data-search="' + esc(search) + '">'
         + '<div class="meta">' + "".join(bits) + "</div>"
         + "<h3><a href=\"" + esc(row["url"]) + '" target="_blank" rel="noopener">' + esc(title) + "</a></h3>"
         + '<p class="muted">' + esc(" · ".join(meta)) + "</p>" + note + commercial
@@ -501,6 +573,132 @@ def _priority_svg(problems, median, compact):
     return '<svg class="' + klass + '" viewBox="0 0 ' + str(layout["width"]) + " " + str(layout["height"]) + '" role="img" aria-label="优先级坐标。横轴分开难解和可解，纵轴是审核帖数，虚线是中位数。">' + "".join(parts) + "</svg>"
 
 
+def _spectrum_svg(stages, segments, compact=False):
+    if not stages:
+        return ""
+    width, height = (360, 460) if compact else (960, 156)
+    count = len(stages)
+    if compact:
+        xs = [36] * count
+        ys = [36 + index * ((height - 72) / max(count - 1, 1)) for index in range(count)]
+    else:
+        ys = [78] * count
+        xs = [70 + index * ((width - 140) / max(count - 1, 1)) for index in range(count)]
+    by_stage = {}
+    for segment in segments:
+        by_stage.setdefault(segment.get("stage") or "", []).append(segment["name"])
+    parts = []
+    if compact:
+        parts.append('<line x1="36" y1="' + str(ys[0]) + '" x2="36" y2="' + str(ys[-1]) + '" stroke="#80802D" stroke-width="1.4"/>')
+    else:
+        parts.append('<line x1="' + str(xs[0]) + '" y1="78" x2="' + str(xs[-1]) + '" y2="78" stroke="#80802D" stroke-width="1.4"/>')
+    for index, stage in enumerate(stages):
+        x, y = xs[index], ys[index]
+        names = by_stage.get(stage["id"], [])
+        parts.append('<circle cx="' + str(round(x, 1)) + '" cy="' + str(round(y, 1)) + '" r="7" fill="' + ("#EFC103" if names else "#FCFBF5") + '" stroke="#547D39" stroke-width="2"/>')
+        if compact:
+            parts.append('<text x="56" y="' + str(round(y - 6, 1)) + '" font-size="15" fill="#263B2B">' + esc(stage["name"]) + "</text>")
+            parts.append('<text x="56" y="' + str(round(y + 14, 1)) + '" font-size="12" fill="#3E5340">' + esc(stage.get("tasks") or "") + "</text>")
+            if names:
+                parts.append('<text x="56" y="' + str(round(y + 32, 1)) + '" font-size="12" fill="#547D39">' + esc("、".join(names)) + "</text>")
+        else:
+            if names:
+                parts.append('<text x="' + str(round(x, 1)) + '" y="28" text-anchor="middle" font-size="13" fill="#547D39">' + esc("、".join(names)) + "</text>")
+            parts.append('<text x="' + str(round(x, 1)) + '" y="62" text-anchor="middle" font-size="16" fill="#263B2B">' + esc(stage["name"]) + "</text>")
+            parts.append('<text x="' + str(round(x, 1)) + '" y="112" text-anchor="middle" font-size="12" fill="#3E5340">' + esc(stage.get("tasks") or "") + "</text>")
+    klass = "spec-narrow" if compact else "spec-wide"
+    return '<svg class="' + klass + '" viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="任务放手梯度，从完全放手到明确红线">' + "".join(parts) + "</svg>"
+
+
+def _map_svg(problems, solutions, compact=False):
+    if not problems or not solutions:
+        return ""
+    width, height = (400, 640) if compact else (960, 390)
+    rows = max(len(problems), len(solutions))
+    top, gap = 12, (height - 24) / rows
+    left_w = 168 if compact else 300
+    right_x = 232 if compact else 640
+    right_w = 156 if compact else 300
+    left_edge = left_w + 8
+    max_posts = max(item["posts"] for item in problems) or 1
+    parts = []
+    centers_l = []
+    centers_r = []
+    for index, item in enumerate(problems):
+        y = top + index * gap
+        cy = y + gap / 2
+        centers_l.append(cy)
+        bar = max(8, int(118 * item["posts"] / max_posts)) if not compact else max(6, int(70 * item["posts"] / max_posts))
+        label = item.get("short") or item["title"]
+        parts.append(
+            '<a class="map-node" href="#evidence" data-filter-problem="' + esc(item["id"]) + '" data-links="' + esc(" ".join(sol["id"] for sol in solutions if item["id"] in sol["problem_ids"])) + '" data-tip="' + esc(item["impact"]) + '" tabindex="0">'
+            + '<rect x="8" y="' + str(round(y + 8, 1)) + '" width="' + str(left_w) + '" height="' + str(round(gap - 16, 1)) + '" fill="#FCFBF5" fill-opacity="0.01"/>'
+            + '<text x="12" y="' + str(round(cy - 6, 1)) + '" font-size="14" fill="#263B2B">' + esc(label) + "</text>"
+            + '<rect x="12" y="' + str(round(cy + 4, 1)) + '" width="' + str(bar) + '" height="5" fill="#547D39"/>'
+            + '<text x="' + str(16 + bar) + '" y="' + str(round(cy + 10, 1)) + '" font-size="11" fill="#3E5340">' + str(item["posts"]) + " 帖 · " + esc(item["mechanism"]) + "</text></a>"
+        )
+    for index, item in enumerate(solutions):
+        y = top + index * gap
+        cy = y + gap / 2
+        centers_r.append((item, cy))
+        parts.append(
+            '<a class="map-node" href="#evidence" data-filter-solution="' + esc(item["id"]) + '" data-links="' + esc(" ".join(item["problem_ids"])) + '" data-tip="' + esc(item["mechanism"]) + '" tabindex="0">'
+            + '<text x="' + str(right_x) + '" y="' + str(round(cy + 4, 1)) + '" font-size="14" fill="#263B2B">' + esc(item.get("short") or item["title"]) + "</text></a>"
+        )
+    lines = []
+    lookup = {item["id"]: centers_l[index] for index, item in enumerate(problems)}
+    for item, cy in centers_r:
+        for problem_id in item["problem_ids"]:
+            if problem_id not in lookup:
+                continue
+            y_left = lookup[problem_id]
+            bend = 36 + abs(y_left - cy) * 0.15
+            path = 'M ' + str(left_edge) + ' ' + str(round(y_left, 1)) + ' C ' + str(left_edge + bend) + ' ' + str(round(y_left, 1)) + ', ' + str(right_x - bend) + ' ' + str(round(cy, 1)) + ', ' + str(right_x - 8) + ' ' + str(round(cy, 1))
+            lines.append('<path class="map-line" data-problem="' + esc(problem_id) + '" data-solution="' + esc(item["id"]) + '" d="' + path + '" fill="none" stroke="#BDD27E" stroke-width="1.6"/>')
+    klass = "map-narrow" if compact else "map-wide"
+    return '<svg class="' + klass + '" viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="问题与做法的对应关系">' + "".join(lines) + "".join(parts) + "</svg>"
+
+
+def _day_svg(days):
+    if not days:
+        return ""
+    width, height = 360, 128
+    peak = max(day["posts"] for day in days) or 1
+    gap = (width - 24) / len(days)
+    bars = []
+    for index, day in enumerate(days):
+        bar_h = 8 + (day["posts"] / peak) * 72
+        x = 16 + index * gap
+        y = 96 - bar_h
+        color = "#EFC103" if day["posts"] == peak else "#547D39"
+        bars.append('<rect x="' + str(round(x, 1)) + '" y="' + str(round(y, 1)) + '" width="' + str(round(gap * 0.62, 1)) + '" height="' + str(round(bar_h, 1)) + '" fill="' + color + '"/>')
+        bars.append('<text x="' + str(round(x + gap * 0.31, 1)) + '" y="112" text-anchor="middle" font-size="11" fill="#3E5340">' + esc(day["date"][5:]) + "</text>")
+        bars.append('<text x="' + str(round(x + gap * 0.31, 1)) + '" y="' + str(round(y - 4, 1)) + '" text-anchor="middle" font-size="11" fill="#263B2B">' + str(day["posts"]) + "</text>")
+    return '<svg class="days-chart" viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="审核帖按日期的分布，最高的一天用杨桃黄标出">' + "".join(bars) + "</svg>"
+
+
+def _tradeoff(item):
+    if not item.get("left") or not item.get("right"):
+        return '<article class="card"><h3>' + esc(item["title"]) + "</h3><p>" + esc(item["observed"]) + "</p><p>" + esc(item["inference"]) + "</p></article>"
+    spot = {"left": "12%", "right": "82%", "both": "47%"}.get(item.get("lean") or "", "")
+    mark = '<i style="left:' + spot + '"></i>' if spot else ""
+    return (
+        '<div class="axis"><div class="axis-top"><b>' + esc(item["left"]) + "</b><b>" + esc(item["right"]) + "</b></div>"
+        + '<div class="axis-track">' + mark + "</div>"
+        + '<p><span class="kicker">样本</span> ' + esc(item["observed"]) + "</p>"
+        + '<p><span class="kicker">推导</span> ' + esc(item["inference"]) + "</p></div>"
+    )
+
+
+def _callout(text):
+    text = (text or "").strip()
+    for sep in ("；", "。", "，"):
+        if sep in text:
+            text = text.split(sep)[0]
+            break
+    return text[:16]
+
+
 def _stance_options(charts):
     labels = []
     for group in (charts["stances"]["posts"], charts["stances"]["comments"]):
@@ -522,47 +720,32 @@ def render_html(doc, companions):
         for item in doc["kpis"]
     )
     decisions = "".join(
-        '<article class="card decision"><span class="en">' + str(index) + "</span><h3>" + esc(item["title"]) + "</h3><p>" + esc(item["claim"]) + "</p><p class=\"links\">" + _ev_links(item["evidence"]) + "</p></article>"
+        '<article class="card decision"><span class="en">' + str(index) + "</span><h3>" + esc(item["title"]) + "</h3><p>" + esc(item["claim"]) + "</p><p class=\"links\">" + _ev_links(item["evidence"][:2]) + "</p></article>"
         for index, item in enumerate(doc.get("decisions") or [], 1)
     )
+    spectrum = ""
+    if doc.get("delegation"):
+        spectrum = '<div class="spectrum">' + _spectrum_svg(doc["delegation"], doc.get("segments") or [], False) + _spectrum_svg(doc["delegation"], doc.get("segments") or [], True) + "</div>"
     segments = "".join(
-        '<article class="card"><h3>' + esc(item["name"]) + "</h3><dl><dt>情境</dt><dd>" + esc(item["situation"])
-        + "</dd><dt>要完成的事</dt><dd>" + esc(item["job"]) + "</dd><dt>现在的办法</dt><dd>" + esc(item["alternative"])
-        + '</dd></dl><p class="links">' + _ev_links(item["evidence"]) + "</p></article>"
+        '<article class="card slim"><h3>' + esc(item["name"]) + "</h3><p><b>卡点</b> " + esc(item.get("stuck") or item.get("job") or "") + "</p><p><b>现状</b> " + esc(item.get("now") or item.get("alternative") or "") + "</p></article>"
         for item in doc.get("segments") or []
     ) or '<p class="muted">这一节需要人工标出的用户和任务。候选底稿不推断身份。</p>'
-    problem_rows = []
-    for item in doc.get("problems") or []:
-        problem_rows.append(
-            "<tr><td><button type=\"button\" data-filter-problem=\"" + esc(item["id"]) + "\">" + esc(item["title"]) + "</button></td>"
-            + "<td>" + str(item["posts"]) + " 帖 · " + str(item["comments"]) + " 条引用</td>"
-            + "<td>" + esc(item["severity"]) + "</td><td><span class=\"tag\">" + esc(item["mechanism"]) + "</span></td>"
-            + "<td>" + esc(item["impact"]) + "</td></tr>"
-        )
-    problems = (
-        '<table class="sheet"><thead><tr><th>问题</th><th>样本提及</th><th>严重性</th><th>对任务的破坏</th><th>具体机制</th></tr></thead><tbody>'
-        + "".join(problem_rows) + "</tbody></table>"
-    ) if problem_rows else '<p class="muted">没有人工问题编码。</p>'
     study_problems = doc.get("problems") or []
+    study_solutions = doc.get("solutions") or []
+    relation = ""
+    if study_problems and study_solutions:
+        relation = '<div class="relation">' + _map_svg(study_problems, study_solutions, False) + _map_svg(study_problems, study_solutions, True) + "</div>"
     quadrant = ""
     if study_problems:
         chart = '<div class="plot">' + _priority_svg(study_problems, doc.get("coverage_median") or 0, False) + _priority_svg(study_problems, doc.get("coverage_median") or 0, True) + '<div id="quad-tip" class="quad-tip" hidden></div></div>'
         quadrant = '<section id="quadrant">' + _head("4", "优先级") + chart + '<p class="caliber">纵轴是这个问题涉及的审核帖数，横虚线是中位数 ' + esc(doc.get("coverage_median")) + '。横轴分开难解和可解。点的大小是引用条数。严重性仍是用研判断。悬停或键盘聚焦可看机制，点击会筛到证据。</p></section>'
-    solutions = "".join(
-        '<article class="card"><h3>' + esc(item["title"]) + '</h3><p>' + esc(item["mechanism"]) + '</p><p class="links">对应 ' + "、".join(esc(pid) for pid in item["problem_ids"]) + " · " + _ev_links(item["evidence"]) + "</p></article>"
-        for item in doc.get("solutions") or []
-    ) or '<p class="muted">方案只从正面经验、条件性采用和反证里归纳。候选底稿不写。</p>'
-    notes = "".join(
-        '<article class="card"><h3>' + esc(item["title"]) + '</h3><p class="kicker">样本里的说法</p><p>' + esc(item["observed"])
-        + '</p><p class="kicker">策略推导</p><p>' + esc(item["inference"]) + '</p><p class="links">' + _ev_links(item["evidence"]) + "</p></article>"
-        for item in doc.get("commercial_notes") or []
-    )
-    commercial = ('<div class="cards-3">' + notes + "</div>") if notes else '<p class="muted">样本里没有足够的成本、部署或付费讨论时，这里留空。</p>'
+    notes = "".join(_tradeoff(item) for item in doc.get("commercial_notes") or [])
+    commercial = notes or '<p class="muted">样本里没有足够的成本、部署或付费讨论时，这里留空。</p>'
     theme_bars = _bars([{"label": item["label"], "count": item["posts"]} for item in charts["themes"] if item["posts"]], "label", "count", mode="theme")
     comment_bars = _bars([item for item in charts["stances"]["comments"] if item["count"]], "label", "count", mode="stance", kind="comment", alt=True)
     post_asking = next((item["count"] for item in charts["stances"]["posts"] if item["label"] == "提问求证"), 0)
     post_total = sum(item["count"] for item in charts["stances"]["posts"])
-    days = "".join('<span class="chip"><b>' + esc(day["date"][5:]) + "</b> " + str(day["posts"]) + "</span>" for day in charts["days"])
+    days = _day_svg(charts["days"])
     word_items = [term for term in charts["words"]["terms"] if term["count"] >= 2][:16]
     ranks = "".join(
         "<li><span>" + esc(term["term"]) + (" <i class=\"badge\">检索词</i>" if term["query_term"] else "") + "</span><b>" + str(term["count"]) + "</b></li>"
@@ -579,7 +762,7 @@ def render_html(doc, companions):
 <p class="en">Field Notes</p><h1>""" + esc(doc["title"]) + """</h1>
 <p class="question">""" + esc(doc["question"]) + """</p></div>
 <div class="mast-side"><div class="meta"><span>""" + esc(doc["mode_label"]) + """</span><span>""" + esc(doc.get("sample_window") or doc["window_label"]) + """</span><span>""" + esc(doc["generated"]) + """</span></div>
-<nav aria-label="报告章节"><ul class="nav"><li><a href="#summary">结论</a></li><li><a href="#segments">对象</a></li><li><a href="#problems">问题</a></li><li><a href="#quadrant">优先级</a></li><li><a href="#solutions">方案</a></li><li><a href="#commercial">形态</a></li><li><a href="#discourse">分布</a></li><li><a href="#evidence">证据</a></li></ul></nav>
+<nav aria-label="报告章节"><ul class="nav"><li><a href="#summary">结论</a></li><li><a href="#segments">对象</a></li><li><a href="#problems">问题</a></li><li><a href="#quadrant">优先级</a></li><li><a href="#commercial">形态</a></li><li><a href="#discourse">分布</a></li><li><a href="#evidence">证据</a></li></ul></nav>
 </div></header>
 <p class="scope">""" + esc(doc.get("scope_line") or doc.get("lead_note") or "") + """</p>
 <section id="summary">""" + _head("1", "研究结论") + """
@@ -588,37 +771,38 @@ def render_html(doc, companions):
 <div class="kpis">""" + kpis + """</div>
 <p class="caliber">""" + esc(doc.get("lead_note") or "") + """</p>
 </section>
-<section id="segments">""" + _head("2", "服务对象与核心任务") + """
+<section id="segments">""" + _head("2", "服务对象与核心任务") + spectrum + """
 <div class="cards-3">""" + segments + """</div></section>
-<section id="problems">""" + _head("3", "问题诊断") + """
-<p class="muted">提及规模只数这条问题挂上的审核帖和引用评论。严重性是用研判断。</p>
-""" + problems + """</section>
+<section id="problems">""" + _head("3", "问题与做法") + """
+<p class="muted">条的长短是审核帖数。悬停看机制，点击筛证据。</p>
+""" + (relation or '<p class="muted">没有成对的问题和做法。</p>') + """</section>
 """ + quadrant + """
-<section id="solutions">""" + _head("5", "用户愿意接受的做法") + """
-<div class="cards-2">""" + solutions + """</div></section>
-<section id="commercial">""" + _head("6", "产品形态与商业化") + commercial + """</section>
-<section id="discourse">""" + _head("7", "话语分布与互动") + """
+<section id="commercial">""" + _head("5", "产品形态与商业化") + """
+<p class="muted">轴上的圆点只表示样本更常停在哪一侧，不是比例。</p>
+""" + commercial + """</section>
+<section id="discourse">""" + _head("6", "话语分布与互动") + """
 <p class="muted">""" + str(post_total) + """ 条帖里 """ + str(post_asking) + """ 条以提问开口。下面只画有计数的评论立场。</p>
 <div class="pair"><div class="panel"><h3>主题 · 审核帖</h3>""" + theme_bars + """</div>
 <div class="panel"><h3>引用评论的言语行为</h3>""" + comment_bars + """</div></div>
 <div class="pair" style="margin-top:12px"><div class="panel"><h3>社区 × 主题</h3><p class="muted">格子是审核帖数。</p>""" + _matrix(charts["matrix"]) + """<div class="days">""" + days + """</div></div>
-<div class="panel"><h3>互动</h3><div class="legend">""" + _legend(charts["bubbles"]) + """</div><p class="muted">横轴归档 score，纵轴归档评论数，面积是可读评论数。</p>""" + _bubble_svg(charts["bubbles"]) + """</div></div>
+<div class="panel"><h3>互动</h3><div class="legend">""" + _legend(charts["bubbles"]) + """</div><p class="muted">横轴归档 score，纵轴归档评论数，面积是可读评论数。</p>""" + _bubble_svg(charts["bubbles"], doc.get("heat_labels") or {}) + """</div></div>
 </section>
-<section id="words">""" + _head("8", "高频表达") + """
+<section id="words">""" + _head("7", "高频表达") + """
 <p class="muted">英文按词切分，不合并单复数。ai、agent、agents 标成检索词。计入 """ + str(charts["words"]["total_tokens"]) + """ 词。</p>
 <div class="words"><div class="panel"><ol class="ranks">""" + ranks + """</ol></div><div>""" + _cloud_svg(charts["words"]["terms"]) + """</div></div></section>
-<section id="evidence" tabindex="-1">""" + _head("9", "证据") + """
+<section id="evidence" tabindex="-1">""" + _head("8", "证据") + """
 <div class="controls"><input id="q" type="search" placeholder="搜索标题、原文、作者" aria-label="搜索证据">
 <select id="kind" aria-label="证据类型"><option value="">帖子和评论</option><option value="post">原帖</option><option value="comment">原评论</option></select>
 <select id="theme" aria-label="主题">""" + _options(theme_names, "全部主题") + """</select>
 <select id="stance" aria-label="立场">""" + _options(stance_names, "全部立场") + """</select>
 <select id="sub" aria-label="社区">""" + _options(sub_names, "全部社区") + """</select>
 <select id="problem" aria-label="问题">""" + _options_pairs(problem_select) + """</select>
+<select id="solution" aria-label="做法"><option value="">全部做法</option>""" + "".join('<option value="' + esc(item["id"]) + '">' + esc(item.get("short") or item["title"]) + "</option>" for item in study_solutions) + """</select>
 <label><input id="commercial" type="checkbox"> 自荐或利益相关</label>
 <button type="button" class="reset" id="reset">清除</button></div>
 <p id="shown" aria-live="polite">显示 """ + str(len(doc["rows"])) + """ / """ + str(len(doc["rows"])) + """ 条</p>
 <div id="cards">""" + cards + """</div></section>
-<section id="method">""" + _head("10", "方法与边界") + """
+<section id="method">""" + _head("9", "方法与边界") + """
 <p>""" + esc(doc["word_rules"]) + """</p>
 <p>""" + esc(doc["coding_method"]) + """</p>
 <p>""" + esc(doc["author_policy"]) + """</p>

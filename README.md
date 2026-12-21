@@ -22,7 +22,7 @@ Agent 应先明确用户、研究时间、目标社区和检索词，再开始�
 
 ![报告首页](examples/personal-agent/preview/desktop-hero.png)
 
-优先级、话语分布和手机首页见 [desktop-quadrant.png](examples/personal-agent/preview/desktop-quadrant.png)、[desktop-discourse.png](examples/personal-agent/preview/desktop-discourse.png)、[mobile-hero.png](examples/personal-agent/preview/mobile-hero.png)。
+放手梯度、问题与做法、优先级和话语分布见 [desktop-segments.png](examples/personal-agent/preview/desktop-segments.png)、[desktop-problems.png](examples/personal-agent/preview/desktop-problems.png)、[desktop-quadrant.png](examples/personal-agent/preview/desktop-quadrant.png)、[desktop-discourse.png](examples/personal-agent/preview/desktop-discourse.png)。手机首页见 [mobile-hero.png](examples/personal-agent/preview/mobile-hero.png)。
 
 重新生成本地报告：
 

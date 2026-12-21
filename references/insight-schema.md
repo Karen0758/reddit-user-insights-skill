@@ -7,7 +7,10 @@
 - `problems`：`mechanism` 只能是阻断上手、静默失败、迫使人工兜底、直接弃用。`severity` 为高/中/低，`solvability` 为可解/难解，两者都是用研判断。帖数和引用数按 `evidence_refs` 重算。
 - 优先级：涉及审核帖数不低于这批问题的中位数，记为高频。高频且可解、高频且难解、低频且严重性为高、其余低频，分别落入四格。
 - `solutions`：做法，并用 `problem_ids` 指回问题。
-- `commercial`：`observed` 只写样本里的说法，`inference` 才写策略推导。不写市场规模和价格。
+- `delegation.stages` 是放手梯度。用户分层用 `stage` 挂到某一阶，并写短的 `stuck` 和 `now`。
+- `solutions` 用 `problem_ids` 连到问题。页面按这条关系画线。
+- `commercial`：`observed` 只写样本里的说法，`inference` 才写策略推导。`left` / `right` 是权衡两端，`lean` 只能是 left、right 或 both，表示样本更常停在哪一侧，不是比例。不写市场规模和价格。
+- `heat_labels` 只给讨论最多的帖一个短标注，帖数仍按归档评论数重算。
 
 
 报告分两条路径，数字都要从源数据重算。

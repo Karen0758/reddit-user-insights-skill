@@ -271,6 +271,7 @@ def _chart_bundle(rows, evidence_scan, topic_comparison):
             "url": r["url"],
             "commercial": bool(r["commercial"]),
             "theme": r["theme"],
+            "note": r.get("note") or "",
         }
         for r in posts
     ]
@@ -437,6 +438,16 @@ def _mark_problem_rows(rows, problems):
             by_ref[ref]["problem_ids"].append(problem["id"])
 
 
+def _mark_solution_rows(rows, solutions):
+    by_ref = {row["ref"]: row for row in rows}
+    for row in rows:
+        row["solution_ids"] = []
+    for item in solutions:
+        for ref in item.get("refs") or []:
+            if ref in by_ref:
+                by_ref[ref]["solution_ids"].append(item["id"])
+
+
 def _build_study(narrative, rows):
     decisions = []
     for item in narrative.get("decisions") or narrative.get("findings") or []:
@@ -447,7 +458,9 @@ def _build_study(narrative, rows):
         evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "用户分层")
         segments.append({
             "name": item["name"], "situation": item.get("situation") or "", "job": item.get("job") or "",
-            "alternative": item.get("alternative") or "", "posts": posts, "comments": comments, "evidence": evidence,
+            "alternative": item.get("alternative") or "", "stage": item.get("stage") or "",
+            "stuck": item.get("stuck") or "", "now": item.get("now") or "",
+            "posts": posts, "comments": comments, "evidence": evidence,
         })
     raw = list(narrative.get("problems") or [])
     coverages = []
@@ -473,28 +486,39 @@ def _build_study(narrative, rows):
         })
     solutions = []
     ids = {item["id"] for item in problems}
-    for item in narrative.get("solutions") or []:
+    for index, item in enumerate(narrative.get("solutions") or [], 1):
         for problem_id in item.get("problem_ids") or []:
             _require(problem_id in ids, "方案没有对应问题：" + str(problem_id))
         evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "方案")
         solutions.append({
-            "title": item["title"], "mechanism": item.get("mechanism") or "",
-            "problem_ids": list(item.get("problem_ids") or []), "posts": posts, "comments": comments, "evidence": evidence,
+            "id": item.get("id") or ("s" + str(index)), "title": item["title"], "short": item.get("short") or item["title"],
+            "mechanism": item.get("mechanism") or "",
+            "problem_ids": list(item.get("problem_ids") or []), "refs": list(item.get("evidence_refs") or []),
+            "posts": posts, "comments": comments, "evidence": evidence,
         })
     commercial_notes = []
     for item in narrative.get("commercial") or []:
         evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "商业化")
         commercial_notes.append({
             "title": item["title"], "observed": item.get("observed") or "", "inference": item.get("inference") or "",
+            "left": item.get("left") or "", "right": item.get("right") or "", "lean": item.get("lean") or "",
             "posts": posts, "comments": comments, "evidence": evidence,
         })
     quadrants = []
     for label, priority in QUADRANTS:
         quadrants.append({"label": label, "priority": priority, "problems": [item for item in problems if item["quadrant"] == label]})
     _mark_problem_rows(rows, problems)
+    _mark_solution_rows(rows, solutions)
+    stages = list((narrative.get("delegation") or {}).get("stages") or [])
+    known = {stage.get("id") for stage in stages}
+    for segment in segments:
+        if segment["stage"]:
+            _require(segment["stage"] in known, "用户分层指向了不存在的放手阶段：" + segment["stage"])
     return {
         "decisions": decisions, "segments": segments, "problems": problems, "solutions": solutions,
         "commercial_notes": commercial_notes, "quadrants": quadrants, "coverage_median": median,
+        "delegation": stages,
+        "heat_labels": dict(narrative.get("heat_labels") or {}),
     }
 
 
@@ -726,12 +750,15 @@ def document_from_research(payload):
     }
     for row in rows:
         row["problem_ids"] = []
+        row["solution_ids"] = []
     doc["decisions"] = [{"title": item["title"], "claim": item["claim"], "evidence": item["evidence"], "posts": 0, "comments": 0} for item in doc["findings"]]
     doc["segments"] = []
     doc["problems"] = []
     doc["solutions"] = []
     doc["commercial_notes"] = []
     doc["quadrants"] = []
+    doc["delegation"] = []
+    doc["heat_labels"] = {}
     doc["coverage_median"] = 0
     doc["scope_line"] = "这是关键词候选底稿。主题和立场来自规则，还不是已确认的用户问题。"
     return doc
