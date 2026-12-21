@@ -27,8 +27,8 @@ def report(out,posts,comments,baseline,meta):
   write_csv(out/(name+'.csv'),rows)
  payload=dict(posts=posts,comments=comments,baseline=baseline,meta=meta)
  (out/'data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
- template=Path(__file__).with_name('report.html').read_text()
- (out/'report.html').write_text(template.replace('__DATA__',json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')))
+ from insight_report import emit_research_report
+ emit_research_report(payload, out)
 def run():
  a=argparse.ArgumentParser();a.add_argument('--config',required=True);a.add_argument('--out',required=True);a.add_argument('--cache',required=True);a.add_argument('--offline',action='store_true');a.add_argument('--refresh',action='store_true');args=a.parse_args()
  cfg=json.loads(Path(args.config).read_text());start=stamp(cfg['start']);end=min(stamp(cfg['end'],True),int(datetime.now(TZ).timestamp()))

@@ -14,11 +14,25 @@ git clone https://github.com/Karen0758/reddit-user-insights-skill.git ~/.codex/s
 
 向 Agent 说：
 
-> 使用 Reddit 用户洞察 Skill，研究创作者如何看待平台扶持和福利：哪些帮助了他们，哪些不符合预期？请区分平台、用户原话、反面观点、来源与证据不足，并给出 Reddit 原帖链接。
+> 使用 Reddit 用户洞察 Skill，研究个人 AI Agent 的日常代办：用户愿意交出什么任务，信任、权限、记忆和失败处理需要什么条件？请区分原帖和评论、自荐、反证、来源与证据不足，并给出 Reddit 原文链接。
 
-Agent 应先明确用户、研究时间、目标社区和检索词，再开始采集。报告保存在任务目录，包含 HTML、CSV、JSON 和请求记录。示例见 [创作者扶持研究说明](examples/creator-support.md)和 [HTML 报告源码](examples/sample-report/report.html)（下载后用浏览器打开）。
+Agent 应先明确用户、研究时间、目标社区和检索词，再开始采集。报告保存在任务目录，包含 HTML、CSV、JSON 和请求记录。默认 HTML 是归档候选底稿，关键词命中还不是已确认需求。
 
-第二个公开示例：[个人 AI Agent 用户洞察](examples/personal-agent/report.html)（25 条人工审核讨论、关键评论原链接和覆盖边界），以及[研究简报](examples/personal-agent/research-brief.md)。
+公开旗舰案例只有一个：[个人 AI Agent 用户洞察](examples/personal-agent/report.html)。它由生成器从 [证据](examples/personal-agent/evidence.json)、[编码](examples/personal-agent/coding.json) 和 [叙事](examples/personal-agent/narrative.json) 重算，研究简报见 [research-brief.md](examples/personal-agent/research-brief.md)，选型说明见 [flagship-choice.md](examples/flagship-choice.md)。
+
+![报告首页](examples/personal-agent/preview/desktop-hero.png)
+
+话语分布、词频和手机首页见 [desktop-discourse.png](examples/personal-agent/preview/desktop-discourse.png)、[desktop-words.png](examples/personal-agent/preview/desktop-words.png)、[mobile-hero.png](examples/personal-agent/preview/mobile-hero.png)。
+
+重新生成本地报告：
+
+```sh
+python3 scripts/insight_report.py \
+  --source examples/personal-agent/evidence.json \
+  --coding examples/personal-agent/coding.json \
+  --narrative examples/personal-agent/narrative.json \
+  --out examples/personal-agent
+```
 
 ## 可选数据源
 

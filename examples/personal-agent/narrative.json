@@ -1,0 +1,146 @@
+{
+  "title": "个人 AI Agent：用户愿意交出哪些日常任务？",
+  "eyebrow": "Field Notes",
+  "question": "在日常事务里，用户愿意让个人 AI Agent 代办什么？从聊天到真正代办，信任、权限、记忆和失败处理需要满足什么条件？",
+  "lead": "用户愿意先交出边界清楚、可复核的小任务。讨论里反复出现的阻碍，是静默失败、记忆不可控、跨应用接入麻烦，以及金钱和对外发送缺少可验证的边界。",
+  "lead_note": "这是阅读 25 条人工审核讨论和 29 条引用评论后的定性归纳，不是需求频率或市场规模。",
+  "findings": [
+    {
+      "title": "先交出边界清楚、结果可复核的行政任务",
+      "claim": "投诉信改写、重复行政、文档抽取和会议记录转待办，被描述成已经能省时间的工作。说话人同时把对外发送和改动记录留在人工审核之后。",
+      "counter": "省时间和“发送前仍要人看”出现在同一类说法里，不能读成无人值守已经成立。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+        "post:1ym2z7l"
+      ]
+    },
+    {
+      "title": "不确定有没有做完，比写得像不像人更妨碍放手",
+      "claim": "引用里在意的是可核对的执行痕迹：跨工具核对、静默过时的文档、写后回读、按预期清单计数。有人因为不信任，只让 Agent 读取或给出判断，不让它修改。",
+      "counter": "有评论者明确说自己从未部署过能够修改任何东西的 Agent。这是拒绝，不是边缘案例里的小抱怨。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+        "post:1yjr2yk"
+      ]
+    },
+    {
+      "title": "钱和对外发送被划成硬边界",
+      "claim": "愿意交给 Agent 的是比较和填购物车。付款被要求留在人这边，或放到模型碰不到的限额上：单次虚拟卡、商户锁定，以及由支付系统而不是 Agent 渲染的收款方、金额和账户差异。",
+      "counter": "有人的线就是完全不付款。楼主披露与支付产品有关的帖，不能当成中立的采用证据。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+        "post:1ym9a6l"
+      ]
+    },
+    {
+      "title": "记忆既被希望记住，也被要求能删改和追溯",
+      "claim": "接入邮箱和日历被说成比模型排名更影响日常；同时有人要求失败教训带条件、日期和工具版本，并担心错误来源删不掉、推断写进用户自己的记忆。",
+      "counter": "五款记忆工具的删除实验是发帖者的单次自测，本报告不把它当成可复现的基准。工具一多，维护本身也会成为放弃理由。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9l52/claude_or_chatgpt/19u7mgl8bp7ut/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u6ikki1ud29/",
+        "post:1yirvji"
+      ]
+    },
+    {
+      "title": "权限被要求绑在任务和参数上，而不是整段会话",
+      "claim": "评论把同一工具名的不同参数看成不同权限：短时授权、按可逆性分层、不把 readOnlyHint 当成强制，审批要绑住最终措辞。",
+      "counter": "readOnlyHint 被明确说成服务端的自我声明。披露正在做授权产品的评论，其方案描述仍只是提议。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+        "post:1ykmgq7"
+      ]
+    },
+    {
+      "title": "少而能验收，比铺开一整套助手更常被建议",
+      "claim": "建议集中在先做一个结果可以判断的任务、保留真实任务回归集，而不是为了更长的功能表换工具。",
+      "counter": "也有人认为定时脚本已经够用，或不愿把收件箱和身份信息交给云端 Agent。增量价值被直接质疑。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+        "post:1ylmkrx"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "task": "重复行政与沟通草稿",
+      "scene": "投诉信、邮件、文档抽取、会议记录转待办、研究摘要",
+      "willingness": "有评论描述已经用在投诉信和重复行政上，并认为省时间。",
+      "friction": "对外发送或改动记录前仍希望人工复核。",
+      "condition": "先产出草稿；发送前并列原文和改动。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/"
+      ]
+    },
+    {
+      "task": "预约、跟进和账户里的材料",
+      "scene": "牙医预约、供应商文件、邮箱和日历",
+      "willingness": "有人希望少做手工搬运，并让助手直接看到邮件和日历。",
+      "friction": "失败不重试、漏掉“没发生的事”、账户没接上时仍要来回粘贴。",
+      "condition": "对未完成项报警；预期清单由人维护；接不上账户就不要承诺代办。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9l52/claude_or_chatgpt/19u7mgl8bp7ut/"
+      ]
+    },
+    {
+      "task": "购物研究与付款",
+      "scene": "比价、填购物车、代付",
+      "willingness": "比较选项和填购物车被说成可以交给 Agent。",
+      "friction": "买错规格、重复扣款、网页文本里的提示注入，以及责任在谁。",
+      "condition": "付款留人；若试点代付，限额放在卡或银行侧，确认页由支付系统生成。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/"
+      ]
+    },
+    {
+      "task": "可纠正的长期记忆",
+      "scene": "偏好、失败教训、跨会话事实",
+      "willingness": "少重复、能引用过去，被当作助手值得留下的理由。",
+      "friction": "错误来源删不掉，派生结论继续保留，推断和事实混在一起。",
+      "condition": "保存来源、时间和推导；允许查看、纠正和删除；猜测单独标出。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u5xylai7pgh/"
+      ]
+    },
+    {
+      "task": "从一个可验收任务开始，而不是一组 Agent",
+      "scene": "个人搭建、多助手传话、第二大脑",
+      "willingness": "有人想分工，但建议者让他们先做一件能判断结果的事。",
+      "friction": "设置时间、集成维护、人变成传话筒，以及已有工具已经覆盖。",
+      "condition": "一个任务、一组真实回归例子、写操作和对外发送分开授权。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u6ikki1ud29/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/"
+      ]
+    }
+  ]
+}

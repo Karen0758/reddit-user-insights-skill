@@ -1,5 +1,11 @@
 # 个人 AI Agent：用户愿意交出哪些日常任务？
 
+可视化报告由 `scripts/insight_report.py` 从本目录的 `evidence.json`、`coding.json` 和 `narrative.json` 生成，打开 `report.html`。下面的定性结论与报告一致；帖数、评论数和覆盖以 `evidence.json` 为准。重新生成：
+
+```sh
+python3 scripts/insight_report.py --source examples/personal-agent/evidence.json --coding examples/personal-agent/coding.json --narrative examples/personal-agent/narrative.json --out examples/personal-agent
+```
+
 **研究问题：** 在日常事务里，用户愿意让个人 AI Agent 代办什么？从“问它问题”到“让它行动”，信任、权限、记忆和失败处理需要满足什么条件？
 
 **一句话结论：** 用户愿意先交出边界清楚、可复核的小任务；真正阻碍他们放开权限的，是 Agent 静默失败、记忆不可控、跨应用接入麻烦，以及涉及金钱和对外发送时缺少可验证的边界。
