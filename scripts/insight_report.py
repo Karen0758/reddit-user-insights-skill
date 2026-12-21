@@ -17,101 +17,126 @@ from insight_model import (
 ROOT = Path(__file__).resolve().parent
 ASSET = ROOT / "assets" / "yangtao-cat.png"
 TEMPLATE_STYLE = r"""
-@font-face{font-family:YangtaoSong;src:local("香萃刻宋"),local("Xiangcui Kesong");font-display:swap}
-@font-face{font-family:Mountains;src:local("Mountains of Christmas"),local("MountainsofChristmas");font-display:swap}
-:root{--paper:#FCFBF5;--yellow:#EFC103;--green:#547D39;--leaf:#BDD27E;--pulp:#FEFDB9;--ink:#263B2B;--outline:#80802D;--line:#E3E6D4;--muted:#3E5340;--card:#FFFEFB}
+@font-face{font-family:YangtaoSong;src:local("Xiangcui Kesong"),local("香萃刻宋"),local("香萃刻宋（目前最新版）");font-weight:400;font-display:swap}
+@font-face{font-family:Mountains;src:url("assets/fonts/mountainsofchristmas-700.woff2") format("woff2"),local("Mountains of Christmas"),local("MountainsofChristmas");font-weight:700;font-style:normal;font-display:swap}
+:root{--paper:#FCFBF5;--yellow:#EFC103;--green:#547D39;--leaf:#BDD27E;--pulp:#FEFDB9;--ink:#263B2B;--outline:#80802D;--line:#dfe4d9;--muted:#3E5340;--card:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
 a{color:var(--green)}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.skip{position:absolute;left:12px;top:-40px;background:var(--yellow);color:var(--ink);padding:8px 12px;z-index:5}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:5}
 .skip:focus{top:12px}
-main{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
-.en{font-family:Mountains,Georgia,"Times New Roman",serif;letter-spacing:.04em;color:var(--green)}
-h1,h2,h3{font-family:YangtaoSong,"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC",serif;font-weight:400;line-height:1.25}
-h1{font-size:clamp(34px,5vw,58px);margin:6px 0 12px}
-h2{font-size:clamp(26px,3vw,36px);margin:0}
+main{max-width:1320px;margin:0 auto;padding:28px 28px 80px}
+.en{font-family:Mountains,Georgia,"Times New Roman",serif;font-weight:700;color:var(--green);letter-spacing:.01em}
+h1,h2,h3{font-family:YangtaoSong,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;font-weight:400;line-height:1.22}
+h1{font-size:clamp(36px,3.6vw,52px);margin:0 0 8px}
+h2{font-size:clamp(28px,2.4vw,36px);margin:0}
 h3{font-size:22px;margin:0 0 8px}
 p{margin:8px 0}
-.mast{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;padding-bottom:18px;border-bottom:6px solid var(--yellow)}
-.mascot{width:92px;height:92px;object-fit:contain;mix-blend-mode:multiply}
-.question{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--green);background:var(--pulp)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.meta span,.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:13px}
-.nav{display:flex;flex-wrap:wrap;gap:8px 14px;margin:18px 0;padding:0;list-style:none}
-.nav a{text-decoration:none}
-.hero{display:grid;grid-template-columns:1.5fr .9fr;gap:18px;margin:8px 0 22px}
-.lead{font-size:clamp(20px,2.4vw,28px);line-height:1.45;margin:0}
-.side{background-color:var(--pulp);background-image:radial-gradient(rgba(128,128,45,.45) 1.1px,transparent 1.2px);background-size:16px 16px}
-.side .inner{margin:16px;background:var(--paper);padding:14px 16px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
-.kpi{background:var(--card);border:1px solid var(--line);padding:14px 16px;min-height:124px}
-.kpi b{display:block;font-size:34px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-.03em}
-.kpi span{display:block}
-.kpi small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:6px}
-section{margin:36px 0}
-.section-kicker{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.idx{font-family:Mountains,Georgia,serif;width:46px;height:46px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:22px;flex:none}
-.muted{color:var(--muted)}
-.findings{display:grid;gap:16px}
-.finding{background:var(--card);border:1px solid var(--line);padding:18px}
-.claim{font-size:18px}
-.counter{background:var(--pulp);padding:10px 12px;margin-top:8px}
-blockquote{margin:12px 0;padding:8px 0 8px 14px;border-left:3px solid var(--green)}
-blockquote p{margin:0}
-blockquote footer{color:var(--muted);font-size:13px;margin-top:6px}
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{background:var(--card);border:1px solid var(--line);padding:16px}
-.hbar,.cellbtn,.reset{font:inherit;color:inherit;background:transparent;border:0;text-align:left;width:100%}
-button.hbar,button.cellbtn,button.reset{cursor:pointer}
-.hbar{display:grid;grid-template-columns:minmax(108px,1.1fr) 1fr auto;gap:10px;align-items:center;padding:7px 4px}
-button.hbar:hover,button.cellbtn:hover,button.reset:hover{background:#F4F1DE}
-svg a:focus circle{stroke-width:3px}
-.track{height:10px;background:#EEF0E4;border-radius:0}
-.track i{display:block;height:100%;background:var(--green)}
+.mast{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 20px;align-items:center;padding:16px 22px;border:1px solid #e4e2c8;border-radius:18px;background:linear-gradient(105deg,#fff6cc 0%,#fcfbf5 52%,#f4f7ec 100%)}
+.mascot{width:84px;height:84px;object-fit:contain;mix-blend-mode:multiply}
+.question{margin:0;max-width:68ch;color:var(--muted);font-size:15px}
+.mast-side{grid-column:1 / -1;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span,.pill,.chip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0;padding:0;list-style:none}
+.nav a{color:var(--ink);text-decoration:none;font-size:13px}
+.nav a:hover{color:var(--green)}
+.scope{margin:14px 2px 0;color:var(--muted);font-size:13px}
+section{margin:34px 0}
+.section-kicker{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.section-kicker .en{font-size:22px;min-width:2.2ch}
+.judgment{font-size:clamp(22px,2.2vw,30px);line-height:1.4;margin:0 0 14px;max-width:48em}
+.decisions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card,.kpi,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.card,.panel{padding:16px 18px}
+.decision .en{font-size:26px;display:block;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{padding:14px 14px 12px}
+.kpi b{display:block;font-size:30px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.kpi span{display:block;margin-top:6px;font-size:13px}
+.caliber{color:var(--muted);font-size:13px;margin:10px 2px 0}
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+dl{margin:0}
+dt{font-size:12px;color:var(--muted);margin-top:8px}
+dd{margin:0}
+.links{margin-top:10px;font-size:13px}
+.links a{margin-right:8px}
+.kicker{font-size:12px;letter-spacing:.04em;color:var(--green);margin:10px 0 0}
+.sheet{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sheet th,.sheet td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+.sheet tr:last-child td{border-bottom:0}
+.sheet th{font-size:12px;color:var(--muted);font-weight:650;background:#f7f6ef}
+.sheet button{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:left;cursor:pointer}
+.sheet button:hover{color:var(--green)}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:#f4f1de}
+@media(min-width:800px){
+  .tag,.sheet td:nth-child(2),.sheet td:nth-child(3),.sheet th:nth-child(2),.sheet th:nth-child(3){white-space:nowrap}
+}
+.quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.cell{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;min-height:168px;display:flex;flex-direction:column;gap:8px}
+.cell.p0{background:#f7f8ef}
+.cell.deep{background:#f6f3e4}
+.cell.floor{background:#f8f4ea}
+.cell.defer{background:#f6f6f2}
+.cell header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cell header b{font-family:YangtaoSong,"Songti SC",serif;font-size:22px;font-weight:400}
+.cell header span{font-size:12px;color:var(--muted)}
+.cell button{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.cell button:hover{border-color:var(--green)}
+.cell button small{display:block;color:var(--muted);font-size:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.hbar{font:inherit;color:inherit;background:transparent;border:0;text-align:left;width:100%;display:grid;grid-template-columns:minmax(120px,1.2fr) 1fr auto;gap:10px;align-items:center;padding:6px 2px;cursor:pointer}
+.hbar:hover{background:#f7f6ef}
+.track{height:8px;background:#eef0e6;border-radius:99px}
+.track i{display:block;height:100%;background:var(--green);border-radius:99px}
 .track.alt i{background:var(--outline)}
-.hbar b,.cellbtn{font-variant-numeric:tabular-nums;font-weight:650}
+.hbar b{font-variant-numeric:tabular-nums}
 .matrix{width:100%;border-collapse:collapse;font-size:14px}
 .matrix th,.matrix td{border-bottom:1px solid var(--line);padding:0;text-align:center}
 .matrix th:first-child,.matrix td:first-child{text-align:left}
-.cellbtn{padding:10px 8px}
-.words{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}
-ol.ranks{margin:0;padding:0;list-style:none}
-ol.ranks li{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.badge{font-size:12px;background:var(--pulp);padding:1px 6px}
+.cellbtn{font:inherit;color:inherit;background:transparent;border:0;width:100%;padding:10px 8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.cellbtn:hover{background:#f7f6ef}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.days .chip b{font-weight:650}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+ol.ranks{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
+ol.ranks li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;break-inside:avoid}
+.badge{font-size:11px;background:var(--pulp);border-radius:999px;padding:0 6px}
 svg{width:100%;height:auto;display:block}
 svg text{fill:var(--ink);font-family:"Source Han Sans SC","Noto Sans SC","WenQuanYi Micro Hei",sans-serif}
-.cloud{background:var(--card);border:1px solid var(--line)}
-.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:13px;margin:8px 0}
-.swatch{width:10px;height:10px;display:inline-block;margin-right:6px;vertical-align:middle;border:1px solid var(--outline)}
-.tasks{display:grid;gap:12px}
-.task{background:var(--card);border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:180px 1fr;gap:8px 18px}
-.task h3{grid-column:1/-1}
-.flag{background:#F6E2C2;color:var(--ink);border-radius:999px;padding:2px 8px;font-size:12px}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-input,select,button.reset{font:inherit;border:1px solid var(--outline);background:var(--card);color:var(--ink);padding:8px 10px;border-radius:0;width:auto}
-input{min-width:min(100%,240px);flex:1}
-.evidence{background:var(--card);border:1px solid var(--line);padding:16px;margin:10px 0}
-.evidence h3{font-size:20px}
+.cloud{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:280px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin:0 0 8px}
+.swatch{width:9px;height:9px;display:inline-block;margin-right:5px;border-radius:99px;vertical-align:middle}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+input,select,button.reset{font:inherit;border:1px solid var(--outline);background:#fff;color:var(--ink);padding:8px 10px;border-radius:10px}
+input{min-width:min(100%,220px);flex:1}
+button.reset{cursor:pointer}
+.evidence{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.evidence h3{font-size:18px}
 .evidence h3 a{color:inherit;text-decoration:none}
 .evidence h3 a:hover{text-decoration:underline}
 .body{white-space:pre-wrap}
 details summary{cursor:pointer;color:var(--green)}
-table.plain{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
-table.plain th,table.plain td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-table.plain th{font-weight:650}
-footer{color:var(--muted);font-size:13px;margin-top:28px}
+blockquote{margin:8px 0;padding:2px 0 2px 12px;border-left:3px solid var(--green)}
+blockquote p{margin:0}
+.muted{color:var(--muted)}
+.flag{background:#f6e2c2;border-radius:999px;padding:1px 8px;font-size:12px}
+footer{color:var(--muted);font-size:13px;margin-top:20px}
 [hidden]{display:none !important}
-@media(max-width:800px){
-  .hero,.split,.words,.quotes,.task{grid-template-columns:1fr}
+@media(max-width:980px){
+  .mast,.decisions,.cards-3,.cards-2,.pair,.words,.kpis{grid-template-columns:1fr 1fr}
+  .mast{grid-template-columns:72px 1fr}
+}
+@media(max-width:700px){
+  main{padding:16px 14px 48px}
+  .decisions,.cards-3,.cards-2,.pair,.words,.quad,.kpis{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
-  .finding{padding:14px}
-  .mast{grid-template-columns:64px 1fr}
   .mascot{width:64px;height:64px}
-  main{padding:18px 14px 48px}
+  h1{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -119,7 +144,11 @@ footer{color:var(--muted);font-size:13px;margin-top:28px}
 TEMPLATE_SCRIPT = r"""
 const cards=[...document.querySelectorAll('[data-evidence]')];
 const $=id=>document.getElementById(id);
-const fields=['q','theme','stance','kind','sub','commercial'];
+function wantedProblem(card){
+  const want=$('problem')?$('problem').value:'';
+  if(!want) return true;
+  return (card.dataset.problems||'').split(/\s+/).includes(want);
+}
 function apply(){
   const query=($('q').value||'').trim().toLowerCase();
   let n=0;
@@ -128,6 +157,7 @@ function apply(){
       &&(!$('stance').value||card.dataset.stance===$('stance').value)
       &&(!$('kind').value||card.dataset.kind===$('kind').value)
       &&(!$('sub').value||card.dataset.sub===$('sub').value)
+      &&wantedProblem(card)
       &&(!$('commercial').checked||card.dataset.commercial==='1')
       &&(!query||(card.dataset.search||'').includes(query));
     card.hidden=!ok;
@@ -135,37 +165,39 @@ function apply(){
   });
   $('shown').textContent='显示 '+n+' / '+cards.length+' 条';
 }
-fields.forEach(id=>{
-  const node=$(id);
-  if(!node)return;
+['q','theme','stance','kind','sub','commercial','problem'].forEach(id=>{
+  const node=$(id); if(!node) return;
   node.addEventListener('input',apply);
   node.addEventListener('change',apply);
 });
-document.querySelectorAll('[data-filter-theme],[data-filter-stance],[data-filter-sub]').forEach(node=>{
+document.querySelectorAll('[data-filter-theme],[data-filter-stance],[data-filter-sub],[data-filter-problem]').forEach(node=>{
   node.addEventListener('click',()=>{
     if(node.dataset.filterTheme){$('theme').value=node.dataset.filterTheme}
     if(node.dataset.filterStance){$('stance').value=node.dataset.filterStance}
     if(node.dataset.filterKind){$('kind').value=node.dataset.filterKind}
     if(node.dataset.filterSub){$('sub').value=node.dataset.filterSub}
+    if(node.dataset.filterProblem && $('problem')){$('problem').value=node.dataset.filterProblem}
     apply();
     const box=$('evidence');
-    box.scrollIntoView();
-    box.focus();
+    if(box){box.focus()}
   });
 });
-$('reset').addEventListener('click',()=>{
-  $('q').value='';$('theme').value='';$('stance').value='';$('kind').value='';$('sub').value='';$('commercial').checked=false;
+if($('reset')) $('reset').addEventListener('click',()=>{
+  $('q').value='';$('theme').value='';$('stance').value='';$('kind').value='';$('sub').value='';
+  if($('problem')) $('problem').value='';
+  $('commercial').checked=false;
   apply();
 });
 document.querySelectorAll('a[href^="#post-"],a[href^="#comment-"]').forEach(link=>{
   link.addEventListener('click',()=>{
-    $('q').value='';$('theme').value='';$('stance').value='';$('kind').value='';$('sub').value='';$('commercial').checked=false;
+    $('q').value='';$('theme').value='';$('stance').value='';$('kind').value='';$('sub').value='';
+    if($('problem')) $('problem').value='';
+    $('commercial').checked=false;
     apply();
   });
 });
 apply();
 """
-
 
 def _json(data):
     return json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
@@ -179,6 +211,7 @@ def _options(values, label):
 
 
 def _bars(items, label_key, count_key, mode=None, kind="", alt=False):
+    items = [item for item in items if item[count_key]]
     counts = [item[count_key] for item in items] or [1]
     maximum = max(counts) or 1
     rows = []
@@ -186,12 +219,13 @@ def _bars(items, label_key, count_key, mode=None, kind="", alt=False):
         width = 0 if not item[count_key] else max(4, round(item[count_key] / maximum * 100))
         label = esc(item[label_key])
         bar = "<span>" + label + "</span>" + '<span class="track' + (" alt" if alt else "") + '"><i style="width:' + str(width) + '%"></i></span><b>' + str(item[count_key]) + "</b>"
+        count_attr = ' data-count="' + str(item[count_key]) + '"'
         if mode == "theme":
-            opener = '<button type="button" class="hbar" data-filter-theme="' + label + '">'
+            opener = '<button type="button" class="hbar"' + count_attr + ' data-filter-theme="' + label + '">'
         elif mode == "stance":
-            opener = '<button type="button" class="hbar" data-filter-stance="' + label + '" data-filter-kind="' + esc(kind) + '">'
+            opener = '<button type="button" class="hbar"' + count_attr + ' data-filter-stance="' + label + '" data-filter-kind="' + esc(kind) + '">'
         elif mode == "sub":
-            opener = '<button type="button" class="hbar" data-filter-sub="' + label + '" data-filter-kind="post">'
+            opener = '<button type="button" class="hbar"' + count_attr + ' data-filter-sub="' + label + '" data-filter-kind="post">'
         else:
             rows.append('<div class="hbar">' + bar + "</div>")
             continue
@@ -216,7 +250,7 @@ def _matrix(chart):
 
 
 def _cloud_svg(terms):
-    placed = cloud_layout(terms)
+    placed = cloud_layout([term for term in terms if term["count"] >= 2][:14], limit=14, width=640, height=300)
     if not placed:
         return "<p>保存文本里没有达到展示阈值的词。</p>"
     nodes = []
@@ -233,7 +267,7 @@ def _cloud_svg(terms):
             mark + '<text x="' + str(item["x"]) + '" y="' + str(item["y"]) + '" font-size="' + str(item["size"])
             + '" fill="' + fill + '" font-weight="' + weight + '">' + esc(item["term"]) + "<title>" + esc(label) + "</title></text>"
         )
-    return '<svg class="cloud" viewBox="0 0 680 430" role="img" aria-label="高频词位置图，具体次数见旁边的列表">' + "".join(nodes) + "</svg>"
+    return '<svg class="cloud" viewBox="0 0 640 300" role="img" aria-label="高频词位置图，具体次数见旁边的列表">' + "".join(nodes) + "</svg>"
 
 
 def _bubble_svg(bubbles):
@@ -327,7 +361,7 @@ def _evidence_card(row):
     return (
         '<article class="evidence" id="' + esc(row["id"]) + '" data-evidence data-kind="' + esc(row["kind"])
         + '" data-theme="' + esc(row["theme"]) + '" data-stance="' + esc(row["stance"]) + '" data-sub="' + esc(row["subreddit"])
-        + '" data-commercial="' + ("1" if row.get("commercial") else "0") + '" data-search="' + esc(search) + '">'
+        + '" data-commercial="' + ("1" if row.get("commercial") else "0") + '" data-problems="' + esc(" ".join(row.get("problem_ids") or [])) + '" data-search="' + esc(search) + '">'
         + '<div class="meta">' + "".join(bits) + "</div>"
         + "<h3><a href=\"" + esc(row["url"]) + '" target="_blank" rel="noopener">' + esc(title) + "</a></h3>"
         + '<p class="muted">' + esc(" · ".join(meta)) + "</p>" + note + commercial
@@ -411,91 +445,153 @@ def _coverage(doc):
     return "".join(blocks)
 
 
+def _ev_links(evidence):
+    return "".join(
+        '<a href="' + esc(item["url"]) + '" target="_blank" rel="noopener">' + esc(item["label"]) + "</a> "
+        for item in evidence[:4]
+    )
+
+
+def _head(index, title):
+    return '<div class="section-kicker"><span class="en">' + esc(index) + "</span><h2>" + esc(title) + "</h2></div>"
+
+
+def _stance_options(charts):
+    labels = []
+    for group in (charts["stances"]["posts"], charts["stances"]["comments"]):
+        for item in group:
+            if item["count"] and item["label"] not in labels:
+                labels.append(item["label"])
+    return labels
+
+
 def render_html(doc, companions):
     charts = doc["charts"]
-    theme_names = [item["label"] for item in charts["themes"]]
-    sub_names = [item["name"] for item in charts["communities"]]
-    hero_limits = "".join("<li>" + esc(item) + "</li>" for item in [
-        "重点样本是人工挑选的技术社区讨论，不能代表普通消费者。",
-        "评论树里的可读正文没有全部入库。主题、立场和词频只统计已保存文本，以及带来永久链接的引用评论。",
-        "自荐、单次自测和自报数字保留原标记，不写成已核实事实。",
-    ])
-    limitations = "".join("<li>" + esc(item) + "</li>" for item in doc["limitations"])
-    findings = "".join(_finding(item) for item in doc["findings"]) or "<p>没有人工发现。</p>"
-    tasks = "".join(_task(item) for item in doc["opportunities"]) or "<p>自动采集底稿不填写任务假设。确认场景之后，用叙事文件补上，并给每行挂上原文。</p>"
-    cards = "".join(_evidence_card(row) for row in doc["rows"])
-    companion_links = " · ".join('<a href="' + esc(name) + '">' + esc(name) + "</a>" for name in companions)
-    cat = '<img class="mascot" src="assets/yangtao-cat.png" alt="杨桃猫">'
-    noscript = "".join("<li>" + esc(item["label"]) + "：" + esc(item["value"]) + "</li>" for item in doc["kpis"])
+    theme_names = [item["label"] for item in charts["themes"] if item["posts"] or item["comments"]]
+    sub_names = [item["name"] for item in charts["communities"] if item["posts"]]
+    stance_names = _stance_options(charts)
+    problem_options = [(item["id"], item["title"]) for item in doc.get("problems") or []]
     kpis = "".join(
-        '<article class="kpi" data-kpi="' + esc(item["key"]) + '" data-value="' + esc(item["value"]) + '"><b>'
-        + esc(item["value"]) + "</b><span>" + esc(item["label"]) + "</span><small>" + esc(item["note"]) + "</small></article>"
+        '<article class="kpi" data-kpi="' + esc(item["key"]) + '" data-value="' + esc(item["value"]) + '" title="' + esc(item["note"]) + '"><b>'
+        + esc(item["value"]) + "</b><span>" + esc(item["label"]) + "</span></article>"
         for item in doc["kpis"]
     )
-    stance_posts = _bars(charts["stances"]["posts"], "label", "count", mode="stance", kind="post")
-    stance_comments = _bars(charts["stances"]["comments"], "label", "count", mode="stance", kind="comment", alt=True)
-    theme_bars = _bars(
-        [{"label": item["label"], "count": item["posts"]} for item in charts["themes"]],
-        "label", "count", mode="theme",
+    decisions = "".join(
+        '<article class="card decision"><span class="en">' + str(index) + "</span><h3>" + esc(item["title"]) + "</h3><p>" + esc(item["claim"]) + "</p><p class=\"links\">" + _ev_links(item["evidence"]) + "</p></article>"
+        for index, item in enumerate(doc.get("decisions") or [], 1)
     )
+    segments = "".join(
+        '<article class="card"><h3>' + esc(item["name"]) + "</h3><dl><dt>情境</dt><dd>" + esc(item["situation"])
+        + "</dd><dt>要完成的事</dt><dd>" + esc(item["job"]) + "</dd><dt>现在的办法</dt><dd>" + esc(item["alternative"])
+        + '</dd></dl><p class="links">' + _ev_links(item["evidence"]) + "</p></article>"
+        for item in doc.get("segments") or []
+    ) or '<p class="muted">这一节需要人工标出的用户和任务。候选底稿不推断身份。</p>'
+    problem_rows = []
+    for item in doc.get("problems") or []:
+        problem_rows.append(
+            "<tr><td><button type=\"button\" data-filter-problem=\"" + esc(item["id"]) + "\">" + esc(item["title"]) + "</button></td>"
+            + "<td>" + str(item["posts"]) + " 帖 · " + str(item["comments"]) + " 条引用</td>"
+            + "<td>" + esc(item["severity"]) + "</td><td><span class=\"tag\">" + esc(item["mechanism"]) + "</span></td>"
+            + "<td>" + esc(item["impact"]) + "</td></tr>"
+        )
+    problems = (
+        '<table class="sheet"><thead><tr><th>问题</th><th>样本提及</th><th>严重性</th><th>对任务的破坏</th><th>具体机制</th></tr></thead><tbody>'
+        + "".join(problem_rows) + "</tbody></table>"
+    ) if problem_rows else '<p class="muted">没有人工问题编码。</p>'
+    cells = []
+    for item in doc.get("quadrants") or []:
+        klass = {"高频可解": "p0", "高频难解": "deep", "低频高危": "floor", "低频难解": "defer"}.get(item["label"], "")
+        buttons = "".join(
+            '<button type="button" data-filter-problem="' + esc(problem["id"]) + '">' + esc(problem["title"])
+            + "<small>" + str(problem["posts"]) + " 帖 · " + esc(problem["mechanism"]) + " · 严重性" + esc(problem["severity"])
+            + " · " + esc(problem["solvability"]) + "</small></button>"
+            for problem in item["problems"]
+        ) or '<p class="muted">本样本没有落入这一格。</p>'
+        cells.append('<article class="cell ' + klass + '"><header><b>' + esc(item["label"]) + "</b><span>" + esc(item["priority"]) + "</span></header>" + buttons + "</article>")
+    quadrant = ('<section id="quadrant">' + _head("4", "优先级") + '<div class="quad">' + "".join(cells) + "</div><p class=\"caliber\">高频指这个问题涉及的审核帖数不低于本报告问题集的中位数（" + esc(doc.get("coverage_median")) + "）。严重性和可解决性是用研判断：可解表示引用里已经写出可操作的做法，不是说产品已经做成。</p></section>") if cells else ""
+    solutions = "".join(
+        '<article class="card"><h3>' + esc(item["title"]) + '</h3><p>' + esc(item["mechanism"]) + '</p><p class="links">对应 ' + "、".join(esc(pid) for pid in item["problem_ids"]) + " · " + _ev_links(item["evidence"]) + "</p></article>"
+        for item in doc.get("solutions") or []
+    ) or '<p class="muted">方案只从正面经验、条件性采用和反证里归纳。候选底稿不写。</p>'
+    notes = "".join(
+        '<article class="card"><h3>' + esc(item["title"]) + '</h3><p class="kicker">样本里的说法</p><p>' + esc(item["observed"])
+        + '</p><p class="kicker">策略推导</p><p>' + esc(item["inference"]) + '</p><p class="links">' + _ev_links(item["evidence"]) + "</p></article>"
+        for item in doc.get("commercial_notes") or []
+    )
+    commercial = ('<div class="cards-3">' + notes + "</div>") if notes else '<p class="muted">样本里没有足够的成本、部署或付费讨论时，这里留空。</p>'
+    theme_bars = _bars([{"label": item["label"], "count": item["posts"]} for item in charts["themes"] if item["posts"]], "label", "count", mode="theme")
+    comment_bars = _bars([item for item in charts["stances"]["comments"] if item["count"]], "label", "count", mode="stance", kind="comment", alt=True)
+    post_asking = next((item["count"] for item in charts["stances"]["posts"] if item["label"] == "提问求证"), 0)
+    post_total = sum(item["count"] for item in charts["stances"]["posts"])
+    days = "".join('<span class="chip"><b>' + esc(day["date"][5:]) + "</b> " + str(day["posts"]) + "</span>" for day in charts["days"])
+    word_items = [term for term in charts["words"]["terms"] if term["count"] >= 2][:16]
+    ranks = "".join(
+        "<li><span>" + esc(term["term"]) + (" <i class=\"badge\">检索词</i>" if term["query_term"] else "") + "</span><b>" + str(term["count"]) + "</b></li>"
+        for term in word_items
+    )
+    cards = "".join(_evidence_card(row) for row in doc["rows"])
+    limitations = "".join("<li>" + esc(item) + "</li>" for item in doc["limitations"])
+    companion_links = " · ".join('<a href="' + esc(name) + '">' + esc(name) + "</a>" for name in companions)
+    problem_select = "".join('<option value="' + esc(pid) + '">' + esc(title) + "</option>" for pid, title in problem_options)
     return """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>""" + esc(doc["title"]) + """</title><style>""" + TEMPLATE_STYLE + """</style></head><body>
 <a class="skip" href="#evidence">跳到证据</a><main>
-<header class="mast"><""" + "div" + ">" + cat + """</div><div>
-<p class="en">""" + esc(doc["eyebrow"]) + """</p><h1>""" + esc(doc["title"]) + """</h1>
-<p class="question">""" + esc(doc["question"]) + """</p>
-<div class="meta"><span>""" + esc(doc["mode_label"]) + """</span><span>""" + esc(doc.get("sample_window") or doc["window_label"]) + """</span><span>整理于 """ + esc(doc["generated"]) + """</span></div>
+<header class="mast"><img class="mascot" src="assets/yangtao-cat.png" alt="杨桃猫"><div>
+<p class="en">Field Notes</p><h1>""" + esc(doc["title"]) + """</h1>
+<p class="question">""" + esc(doc["question"]) + """</p></div>
+<div class="mast-side"><div class="meta"><span>""" + esc(doc["mode_label"]) + """</span><span>""" + esc(doc.get("sample_window") or doc["window_label"]) + """</span><span>""" + esc(doc["generated"]) + """</span></div>
+<nav aria-label="报告章节"><ul class="nav"><li><a href="#summary">结论</a></li><li><a href="#segments">对象</a></li><li><a href="#problems">问题</a></li><li><a href="#quadrant">优先级</a></li><li><a href="#solutions">方案</a></li><li><a href="#commercial">形态</a></li><li><a href="#discourse">分布</a></li><li><a href="#evidence">证据</a></li></ul></nav>
 </div></header>
-<nav aria-label="报告章节"><ul class="nav">
-<li><a href="#read">结论</a></li><li><a href="#discourse">话语</a></li><li><a href="#words">用词</a></li>
-<li><a href="#heat">热度</a></li><li><a href="#coverage">覆盖</a></li><li><a href="#tasks">任务</a></li>
-<li><a href="#evidence">证据</a></li><li><a href="#method">方法</a></li>
-</ul></nav>
-<div class="hero" id="read"><div><p class="lead">""" + esc(doc["lead"]) + """</p><p class="muted">""" + esc(doc["lead_note"]) + """</p></div>
-<div class="side"><div class="inner"><b>先看限制</b><ul>""" + hero_limits + """</ul><p class="muted">其余边界在文末。</p></div></div></div>
+<p class="scope">""" + esc(doc.get("scope_line") or doc.get("lead_note") or "") + """</p>
+<section id="summary">""" + _head("1", "研究结论") + """
+<p class="judgment">""" + esc(doc["lead"]) + """</p>
+<div class="decisions">""" + decisions + """</div>
 <div class="kpis">""" + kpis + """</div>
-<section id="findings"><div class="section-kicker"><span class="idx">01</span><h2>可以带着走的阅读</h2></div>
-<p class="muted">每条都挂着编码依据和 Reddit 链接。旁边的反例说明它不能被说成全部。</p>
-<div class="findings">""" + findings + """</div></section>
-<section id="discourse"><div class="section-kicker"><span class="idx">02</span><h2>话语从哪里来</h2></div>
-<p class="muted">主题沿用人工标签。立场是言语行为，帖子和评论分开数，因为发帖多半在提问，立场差异主要在回复里。点一条会筛到下方证据。</p>
-<div class="split"><div class="panel"><h3>审核帖的主题</h3>""" + theme_bars + """</div>
-<div class="panel"><h3>帖子怎么开口</h3>""" + stance_posts + """<h3>引用评论在做什么</h3>""" + stance_comments + """</div></div>
-<div class="panel"><h3>社区 × 主题</h3><p class="muted">格子里是审核帖数量。0 是这批材料里没有，不是市场空白。</p>""" + _matrix(charts["matrix"]) + """</div></section>
-<section id="words"><div class="section-kicker"><span class="idx">03</span><h2>他们反复用到的词</h2></div>
-<p class="muted">""" + esc(doc["word_rules"]) + """</p>
-<div class="words"><div class="panel"><h3>出现次数</h3>""" + _word_list(charts["words"]["terms"]) + """<p class="muted">共 """ + str(charts["words"]["total_tokens"]) + """ 个计入词，""" + str(charts["words"]["unique_terms"]) + """ 个不同词。列表只显示至少出现 2 次的前 24 个。</p></div>
-<div>""" + _cloud_svg(charts["words"]["terms"]) + """</div></div></section>
-<section id="heat"><div class="section-kicker"><span class="idx">04</span><h2>讨论热度</h2></div>
-<p class="muted">横轴是归档 score，纵轴是归档 num_comments，圆面积是可读评论数。悬停或键盘聚焦可看标题。点开会跳到对应证据，数字不代表影响范围。</p>
-<div class="legend">""" + _legend(charts["bubbles"]) + """</div>
-""" + _bubble_svg(charts["bubbles"]) + """</section>
-<section id="coverage"><div class="section-kicker"><span class="idx">05</span><h2>社区、时间和来源</h2></div>
-""" + _coverage(doc) + """<p class="muted">来源：""" + esc("；".join(doc["sources"])) + """。引用评论中的自荐披露 """ + str(doc["commercial_comments"]) + """ 条，和帖子上的利益相关标记分开计。</p></section>
-<section id="tasks"><div class="section-kicker"><span class="idx">06</span><h2>任务、阻力和采用条件</h2></div>
-<p class="muted">每一行都是研究假设，用来决定下一次该验证什么，不是已经发生的需求规模。</p>
-<div class="tasks">""" + tasks + """</div></section>
-<section id="evidence" tabindex="-1"><div class="section-kicker"><span class="idx">07</span><h2>回到原文</h2></div>
-<p class="muted">可以按社区、主题、立场和关键词收窄。展开后是入库时保存的文本，不是评论树全文。</p>
-<div class="controls"><input id="q" type="search" placeholder="搜索标题、原文、作者、主题" aria-label="搜索证据">
-<select id="kind" aria-label="证据类型"><option value="">帖子和评论</option><option value="post">只看原帖</option><option value="comment">只看原评论</option></select>
+<p class="caliber">""" + esc(doc.get("lead_note") or "") + """</p>
+</section>
+<section id="segments">""" + _head("2", "服务对象与核心任务") + """
+<div class="cards-3">""" + segments + """</div></section>
+<section id="problems">""" + _head("3", "问题诊断") + """
+<p class="muted">提及规模只数这条问题挂上的审核帖和引用评论。严重性是用研判断。</p>
+""" + problems + """</section>
+""" + quadrant + """
+<section id="solutions">""" + _head("5", "用户愿意接受的做法") + """
+<div class="cards-2">""" + solutions + """</div></section>
+<section id="commercial">""" + _head("6", "产品形态与商业化") + commercial + """</section>
+<section id="discourse">""" + _head("7", "话语分布与互动") + """
+<p class="muted">""" + str(post_total) + """ 条帖里 """ + str(post_asking) + """ 条以提问开口。下面只画有计数的评论立场。</p>
+<div class="pair"><div class="panel"><h3>主题 · 审核帖</h3>""" + theme_bars + """</div>
+<div class="panel"><h3>引用评论的言语行为</h3>""" + comment_bars + """</div></div>
+<div class="pair" style="margin-top:12px"><div class="panel"><h3>社区 × 主题</h3><p class="muted">格子是审核帖数。</p>""" + _matrix(charts["matrix"]) + """<div class="days">""" + days + """</div></div>
+<div class="panel"><h3>互动</h3><div class="legend">""" + _legend(charts["bubbles"]) + """</div><p class="muted">横轴归档 score，纵轴归档评论数，面积是可读评论数。</p>""" + _bubble_svg(charts["bubbles"]) + """</div></div>
+</section>
+<section id="words">""" + _head("8", "高频表达") + """
+<p class="muted">英文按词切分，不合并单复数。ai、agent、agents 标成检索词。计入 """ + str(charts["words"]["total_tokens"]) + """ 词。</p>
+<div class="words"><div class="panel"><ol class="ranks">""" + ranks + """</ol></div><div>""" + _cloud_svg(charts["words"]["terms"]) + """</div></div></section>
+<section id="evidence" tabindex="-1">""" + _head("9", "证据") + """
+<div class="controls"><input id="q" type="search" placeholder="搜索标题、原文、作者" aria-label="搜索证据">
+<select id="kind" aria-label="证据类型"><option value="">帖子和评论</option><option value="post">原帖</option><option value="comment">原评论</option></select>
 <select id="theme" aria-label="主题">""" + _options(theme_names, "全部主题") + """</select>
-<select id="stance" aria-label="立场">""" + _options(STANCES, "全部立场") + """</select>
+<select id="stance" aria-label="立场">""" + _options(stance_names, "全部立场") + """</select>
 <select id="sub" aria-label="社区">""" + _options(sub_names, "全部社区") + """</select>
-<label><input id="commercial" type="checkbox"> 只看自荐或利益相关</label>
-<button type="button" class="reset" id="reset">清除筛选</button></div>
+<select id="problem" aria-label="问题">""" + _options_pairs(problem_select) + """</select>
+<label><input id="commercial" type="checkbox"> 自荐或利益相关</label>
+<button type="button" class="reset" id="reset">清除</button></div>
 <p id="shown" aria-live="polite">显示 """ + str(len(doc["rows"])) + """ / """ + str(len(doc["rows"])) + """ 条</p>
 <div id="cards">""" + cards + """</div></section>
-<section id="method"><div class="section-kicker"><span class="idx">08</span><h2>方法</h2></div>
+<section id="method">""" + _head("10", "方法与边界") + """
+<p>""" + esc(doc["word_rules"]) + """</p>
 <p>""" + esc(doc["coding_method"]) + """</p>
 <p>""" + esc(doc["author_policy"]) + """</p>
-<p class="muted">配色使用暖白、杨桃黄、植物绿和深墨绿。中文标题在已安装香萃刻宋时使用该字体，否则回退宋体；英文短标题在已安装 Mountains of Christmas 时使用，否则回退 Georgia。正文回退思源黑体、Noto 或系统中文黑体。本页不打包字体，也不把回退字体说成已经加载的品牌字库。杨桃猫只出现在页眉。</p>
+<p class="muted">中文标题使用本机的香萃刻宋，没有安装时回退宋体。英文短标题和编号使用随页附带的 Mountains of Christmas（SIL OFL，见 assets/fonts/OFL.txt），没有加载成功时回退 Georgia。页面不请求外部脚本。</p>
 <ul>""" + limitations + """</ul></section>
-<footer>同目录文件：""" + companion_links + """。页面可离线打开，图表和筛选不请求外部脚本。</footer>
-</main><noscript><p>没有脚本时，上方的数字、引用和证据卡仍然在。筛选和跳转会退回到浏览器自带的页内链接。</p><ul>""" + noscript + """</ul></noscript>
+<footer>同目录文件：""" + companion_links + """</footer>
+</main>
 <script>""" + TEMPLATE_SCRIPT + """</script></body></html>"""
 
 
+def _options_pairs(prebuilt):
+    return '<option value="">全部问题</option>' + prebuilt
 def _write_tables(out, doc):
     from research import write_csv
     fields = ["id", "kind", "post_id", "subreddit", "theme", "stance", "stance_evidence", "commercial", "score", "num_comments", "url", "created"]
@@ -515,6 +611,13 @@ def _copy_asset(out):
     target.mkdir(parents=True, exist_ok=True)
     if ASSET.exists():
         shutil.copyfile(ASSET, target / "yangtao-cat.png")
+    font_dir = ROOT / "assets" / "fonts"
+    if font_dir.exists():
+        dest = target / "fonts"
+        dest.mkdir(parents=True, exist_ok=True)
+        for item in font_dir.iterdir():
+            if item.is_file():
+                shutil.copyfile(item, dest / item.name)
 
 
 def emit(doc, out, companions):

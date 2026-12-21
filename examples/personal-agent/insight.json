@@ -1,12 +1,12 @@
 {
-  "schema": "reddit-insight/1",
+  "schema": "reddit-insight/2",
   "mode": "curated",
   "mode_label": "人工审核样本",
   "title": "个人 AI Agent：用户愿意交出哪些日常任务？",
   "eyebrow": "Field Notes",
   "question": "在日常事务里，用户愿意让个人 AI Agent 代办什么？从聊天到真正代办，信任、权限、记忆和失败处理需要满足什么条件？",
-  "lead": "用户愿意先交出边界清楚、可复核的小任务。讨论里反复出现的阻碍，是静默失败、记忆不可控、跨应用接入麻烦，以及金钱和对外发送缺少可验证的边界。",
-  "lead_note": "这是阅读 25 条人工审核讨论和 29 条引用评论后的定性归纳，不是需求频率或市场规模。",
+  "lead": "用户先交出的是边界清楚、做完可以核对的小任务。拦住他们的，是静默失败、删不掉的错误记忆，以及钱和对外发送没有模型碰不到的边界。",
+  "lead_note": "判断来自 25 条审核帖和 29 条引用。严重性、可解决性是用研判断；提及规模按证据涉及的帖和引用重算。",
   "generated": "2026-12-22",
   "window_label": "2026-12-10 至 2026-12-17（各社区因抓取页数不同，覆盖起止略有差异）",
   "sample_window": "2026-12-11 至 2026-12-17",
@@ -28,7 +28,7 @@
       "key": "archive_comments",
       "value": 763,
       "label": "归档评论数合计",
-      "note": "25 条帖子 num_comments 相加，不是去重人数"
+      "note": "各帖 num_comments 相加，不是去重人数"
     },
     {
       "key": "usable_comments",
@@ -85,7 +85,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "post-1yl8wk5",
@@ -107,7 +110,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "post-1yjr2yk",
@@ -129,7 +135,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "post-1ym9a6l",
@@ -151,7 +160,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "post-1yk0aj3",
@@ -173,7 +185,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "post-1ylqs0n",
@@ -195,7 +210,10 @@
       "commercial": "楼主是支付产品创始人；评论中也有产品自荐",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "post-1ylmkrx",
@@ -217,7 +235,8 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1yjr8qq",
@@ -239,7 +258,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "post-1yirvji",
@@ -261,7 +283,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "post-1yi3qt0",
@@ -283,7 +308,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "post-1yjkwxb",
@@ -305,7 +333,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "post-1yk0dj7",
@@ -327,7 +358,8 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1yjtv5p",
@@ -349,7 +381,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "post-1ym7q0f",
@@ -371,7 +406,10 @@
       "commercial": "楼主自荐个人助手产品",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "post-1ymyqiz",
@@ -393,7 +431,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "post-1ym9l52",
@@ -415,7 +456,8 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "post-1yjv765",
@@ -437,7 +479,8 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1ymak7t",
@@ -459,7 +502,8 @@
       "commercial": "产品自荐/团队发布",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1ymudjv",
@@ -481,7 +525,8 @@
       "commercial": "楼主复盘自己的开源项目",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1yk03dk",
@@ -503,7 +548,8 @@
       "commercial": "评论含创始人自荐产品",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "post-1yj2gde",
@@ -525,7 +571,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "increment"
+      ]
     },
     {
       "id": "post-1ykmgq7",
@@ -547,7 +596,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "permission"
+      ]
     },
     {
       "id": "post-1yn28ls",
@@ -569,7 +621,8 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1ylhtf6",
@@ -591,7 +644,8 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": true
+      "truncated": true,
+      "problem_ids": []
     },
     {
       "id": "post-1yigzyv",
@@ -613,7 +667,10 @@
       "commercial": "",
       "source": "Arctic Shift 归档 API → Reddit 原帖",
       "author": "",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "increment"
+      ]
     },
     {
       "id": "comment-1",
@@ -637,7 +694,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Content-Parking-621",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-2",
@@ -661,7 +719,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Gold_Condition_1521",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-3",
@@ -685,7 +744,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "macromind",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-4",
@@ -709,7 +769,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "adeptiv_ai",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "comment-5",
@@ -733,7 +796,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Own-Nail143",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "comment-6",
@@ -757,7 +823,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Resident-Log-4754",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "comment-7",
@@ -781,7 +850,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "renattoman",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "comment-8",
@@ -805,7 +877,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "renovateg",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "comment-9",
@@ -829,7 +904,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "XxDarkSasuke69xX",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "verify"
+      ]
     },
     {
       "id": "comment-10",
@@ -853,7 +931,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Ok-Listen-2162",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "comment-11",
@@ -877,7 +958,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "compzaa",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "comment-12",
@@ -901,7 +985,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "SpecificOk6037",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "comment-13",
@@ -925,7 +1012,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Resident-Log-4754",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "comment-14",
@@ -949,7 +1039,8 @@
       "commercial": "disclosure, i'm working on iris",
       "source": "评论永久链接，正文来自归档引用",
       "author": "techtuber101",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-15",
@@ -973,7 +1064,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Resident-Log-4754",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "comment-16",
@@ -997,7 +1091,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "AgentYurt",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "comment-17",
@@ -1021,7 +1118,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Unique-Budget-5839",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "memory"
+      ]
     },
     {
       "id": "comment-18",
@@ -1045,7 +1145,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Upper-Ad-9668",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-19",
@@ -1069,7 +1170,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "insajder0911",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-20",
@@ -1093,7 +1195,10 @@
       "commercial": "Disclosure: this is the problem I'm building TrustStep",
       "source": "评论永久链接，正文来自归档引用",
       "author": "nickzoomer",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "permission"
+      ]
     },
     {
       "id": "comment-21",
@@ -1117,7 +1222,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "WolfKey1062",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "permission"
+      ]
     },
     {
       "id": "comment-22",
@@ -1141,7 +1249,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Key-Huckleberry-9774",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "comment-23",
@@ -1165,7 +1276,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Ok-Listen-2162",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "money"
+      ]
     },
     {
       "id": "comment-24",
@@ -1189,7 +1303,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "iKawnMirror",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-25",
@@ -1213,7 +1328,8 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "Kamesh1ly",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     },
     {
       "id": "comment-26",
@@ -1237,7 +1353,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "NiceHealthyCat",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "increment"
+      ]
     },
     {
       "id": "comment-27",
@@ -1261,7 +1380,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "waitmarks",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "increment"
+      ]
     },
     {
       "id": "comment-28",
@@ -1285,7 +1407,10 @@
       "commercial": "",
       "source": "评论永久链接，正文来自归档引用",
       "author": "En-tro-py",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": [
+        "increment"
+      ]
     },
     {
       "id": "comment-29",
@@ -1309,7 +1434,8 @@
       "commercial": "disclosure that i'm building iris",
       "source": "评论永久链接，正文来自归档引用",
       "author": "techtuber101",
-      "truncated": false
+      "truncated": false,
+      "problem_ids": []
     }
   ],
   "charts": {
@@ -11439,6 +11565,1651 @@
       ]
     }
   ],
+  "decisions": [
+    {
+      "title": "先做可核对的草稿",
+      "claim": "投诉信、文档抽取和会议记录被说成已经能省时间。对外发送和改记录，仍然留在人这边。",
+      "posts": 1,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-1",
+          "kind": "comment",
+          "label": "Content-Parking-621",
+          "subreddit": "AI_Agents",
+          "stance": "正面经验",
+          "excerpt": "helped a lot with complaint emails",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+          "commercial": false
+        },
+        {
+          "id": "comment-2",
+          "kind": "comment",
+          "label": "Gold_Condition_1521",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "I still prefer having a human review",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+          "commercial": false
+        },
+        {
+          "id": "comment-3",
+          "kind": "comment",
+          "label": "macromind",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "bounded, repeatable work",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ym2z7l",
+          "kind": "post",
+          "label": "1ym2z7l",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "I'm curious to know which AI tools",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "付款和发送放到模型外面",
+      "claim": "比较和填购物车可以交。付款要么自己点，要么用单次限额。确认页要由支付系统给出收款方和金额，而不是代理自己总结。",
+      "posts": 1,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-10",
+          "kind": "comment",
+          "label": "Ok-Listen-2162",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "single-use virtual card with a hard limit",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+          "commercial": false
+        },
+        {
+          "id": "comment-11",
+          "kind": "comment",
+          "label": "compzaa",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "no payments at all",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+          "commercial": false
+        },
+        {
+          "id": "comment-13",
+          "kind": "comment",
+          "label": "Resident-Log-4754",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "rendered by the system doing the payment, not summarized by the agent",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ym9a6l",
+          "kind": "post",
+          "label": "1ym9a6l",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "so where's your line?",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "记错了要能找到来源",
+      "claim": "邮箱和日历接上，才少做复制粘贴。错误一旦写进用户自己的记忆，删除时已经没有出处。",
+      "posts": 2,
+      "comments": 2,
+      "evidence": [
+        {
+          "id": "comment-16",
+          "kind": "comment",
+          "label": "AgentYurt",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "the provenance was already gone at write time",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+          "commercial": false
+        },
+        {
+          "id": "comment-17",
+          "kind": "comment",
+          "label": "Unique-Budget-5839",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "start each task with clean working context",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yirvji",
+          "kind": "post",
+          "label": "1yirvji",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "the bad info stuck around",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "权限跟任务和终稿走",
+      "claim": "同一个发送动作，内部频道和外部地址不是一种权限。定价改成起价，就该取消刚才的批准。",
+      "posts": 2,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-20",
+          "kind": "comment",
+          "label": "nickzoomer",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "Task-bound grants, short expiry",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+          "commercial": true
+        },
+        {
+          "id": "comment-21",
+          "kind": "comment",
+          "label": "WolfKey1062",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "readOnlyHint is set by whoever wrote the server",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+          "commercial": false
+        },
+        {
+          "id": "comment-22",
+          "kind": "comment",
+          "label": "Key-Huckleberry-9774",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "I'd block it",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ykmgq7",
+          "kind": "post",
+          "label": "1ykmgq7",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "How do you scope MCP tool permissions",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/",
+          "commercial": false
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "name": "行政草稿的委托者",
+      "situation": "已经用助手改投诉信、抽文档、整理会议记录。",
+      "job": "把重复表达和抽取交出去，发送前自己看一眼。",
+      "alternative": "自己写；或只用助手改写，不让它发送。",
+      "posts": 1,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-1",
+          "kind": "comment",
+          "label": "Content-Parking-621",
+          "subreddit": "AI_Agents",
+          "stance": "正面经验",
+          "excerpt": "helped a lot with complaint emails",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+          "commercial": false
+        },
+        {
+          "id": "comment-2",
+          "kind": "comment",
+          "label": "Gold_Condition_1521",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "I still prefer having a human review",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+          "commercial": false
+        },
+        {
+          "id": "comment-3",
+          "kind": "comment",
+          "label": "macromind",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "bounded, repeatable work",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ym2z7l",
+          "kind": "post",
+          "label": "1ym2z7l",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "I'm curious to know which AI tools",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "name": "重复流程的监督者",
+      "situation": "供应商文件、预约、跨工具写入。代理报成功时，缺的那一项可能没人看见。",
+      "job": "盯住该到的东西，并对没发生的事负责。",
+      "alternative": "只读、手工对账，或干脆不部署会修改数据的代理。",
+      "posts": 2,
+      "comments": 2,
+      "evidence": [
+        {
+          "id": "comment-8",
+          "kind": "comment",
+          "label": "renovateg",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "count against an expected list",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+          "commercial": false
+        },
+        {
+          "id": "comment-9",
+          "kind": "comment",
+          "label": "XxDarkSasuke69xX",
+          "subreddit": "AI_Agents",
+          "stance": "反证",
+          "excerpt": "I still never deployed any agent that can modify anything",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yk0aj3",
+          "kind": "post",
+          "label": "1yk0aj3",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "The part I keep coming back to is the work it never notices",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yjr2yk",
+          "kind": "post",
+          "label": "1yjr2yk",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "what would you need to see before you remove human approval",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "name": "自建系统的早期采用者",
+      "situation": "想接邮件、日历和聊天，同时控制订阅、API Key 和数据放在谁的机器上。",
+      "job": "用可接受的成本和数据控制，把助手接进已经在用的入口。",
+      "alternative": "定时脚本、已经在用的 Claude，或不把收件箱交给云端。",
+      "posts": 3,
+      "comments": 2,
+      "evidence": [
+        {
+          "id": "comment-24",
+          "kind": "comment",
+          "label": "iKawnMirror",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "start with one agent not four",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+          "commercial": false
+        },
+        {
+          "id": "comment-27",
+          "kind": "comment",
+          "label": "waitmarks",
+          "subreddit": "LocalLLaMA",
+          "stance": "反证",
+          "excerpt": "a python script on a cronjob couldn't do",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ylmkrx",
+          "kind": "post",
+          "label": "1ylmkrx",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "looking for advice",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yjv765",
+          "kind": "post",
+          "label": "1yjv765",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "subscriptions vs API",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjv765/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yigzyv",
+          "kind": "post",
+          "label": "1yigzyv",
+          "subreddit": "LocalLLaMA",
+          "stance": "提问求证",
+          "excerpt": "Are there any open source equivalents",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/",
+          "commercial": false
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "verify",
+      "title": "执行结果无法核对",
+      "mechanism": "静默失败",
+      "severity": "高",
+      "solvability": "可解",
+      "impact": "写入返回成功但没有落地，文档悄悄过时，缺件被报成全部完成。人只好继续抽查，或不敢部署会修改的代理。",
+      "posts": 5,
+      "comments": 6,
+      "high_coverage": true,
+      "quadrant": "高频可解",
+      "priority": "P0 必做",
+      "refs": [
+        "post:1yjr2yk",
+        "post:1yk0aj3",
+        "post:1yjtv5p",
+        "post:1yl8wk5",
+        "post:1ym2z7l",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/"
+      ],
+      "evidence": [
+        {
+          "id": "post-1yjr2yk",
+          "kind": "post",
+          "label": "1yjr2yk",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "what would you need to see before you remove human approval",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yk0aj3",
+          "kind": "post",
+          "label": "1yk0aj3",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "The part I keep coming back to is the work it never notices",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yjtv5p",
+          "kind": "post",
+          "label": "1yjtv5p",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "Here's how I hunt those failures",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjtv5p/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yl8wk5",
+          "kind": "post",
+          "label": "1yl8wk5",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "I'm trying to find the gaps",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ym2z7l",
+          "kind": "post",
+          "label": "1ym2z7l",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "I'm curious to know which AI tools",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/",
+          "commercial": false
+        },
+        {
+          "id": "comment-4",
+          "kind": "comment",
+          "label": "adeptiv_ai",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "The blocker is trust",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+          "commercial": false
+        },
+        {
+          "id": "comment-6",
+          "kind": "comment",
+          "label": "Resident-Log-4754",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "The failure is silent staleness",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+          "commercial": false
+        },
+        {
+          "id": "comment-7",
+          "kind": "comment",
+          "label": "renattoman",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "an idempotency key on every action",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+          "commercial": false
+        },
+        {
+          "id": "comment-8",
+          "kind": "comment",
+          "label": "renovateg",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "count against an expected list",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+          "commercial": false
+        },
+        {
+          "id": "comment-5",
+          "kind": "comment",
+          "label": "Own-Nail143",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "got stuck on confirming the same 3 time slots",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+          "commercial": false
+        },
+        {
+          "id": "comment-9",
+          "kind": "comment",
+          "label": "XxDarkSasuke69xX",
+          "subreddit": "AI_Agents",
+          "stance": "反证",
+          "excerpt": "I still never deployed any agent that can modify anything",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "付款和对外发送没有模型外的边界",
+      "mechanism": "迫使人工兜底",
+      "severity": "高",
+      "solvability": "可解",
+      "impact": "买错规格、重复下单或把承诺发出去。能继续用的人把最后一下点击留在自己手里。",
+      "posts": 4,
+      "comments": 6,
+      "high_coverage": true,
+      "quadrant": "高频可解",
+      "priority": "P0 必做",
+      "refs": [
+        "post:1ym9a6l",
+        "post:1ylqs0n",
+        "post:1yjkwxb",
+        "post:1ym7q0f",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/i_built_a_personal_ai_assistant_that_actually/19u7hylrr34w3/"
+      ],
+      "evidence": [
+        {
+          "id": "post-1ym9a6l",
+          "kind": "post",
+          "label": "1ym9a6l",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "so where's your line?",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ylqs0n",
+          "kind": "post",
+          "label": "1ylqs0n",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "I'm wondering if that has changed",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/",
+          "commercial": true
+        },
+        {
+          "id": "post-1yjkwxb",
+          "kind": "post",
+          "label": "1yjkwxb",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "keep that strict behavior for price changes",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ym7q0f",
+          "kind": "post",
+          "label": "1ym7q0f",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "personal assistant where everyone gets",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/",
+          "commercial": true
+        },
+        {
+          "id": "comment-10",
+          "kind": "comment",
+          "label": "Ok-Listen-2162",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "single-use virtual card with a hard limit",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+          "commercial": false
+        },
+        {
+          "id": "comment-11",
+          "kind": "comment",
+          "label": "compzaa",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "no payments at all",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+          "commercial": false
+        },
+        {
+          "id": "comment-12",
+          "kind": "comment",
+          "label": "SpecificOk6037",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "clicking checkout myself takes five seconds",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+          "commercial": false
+        },
+        {
+          "id": "comment-13",
+          "kind": "comment",
+          "label": "Resident-Log-4754",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "rendered by the system doing the payment, not summarized by the agent",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+          "commercial": false
+        },
+        {
+          "id": "comment-22",
+          "kind": "comment",
+          "label": "Key-Huckleberry-9774",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "I'd block it",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+          "commercial": false
+        },
+        {
+          "id": "comment-23",
+          "kind": "comment",
+          "label": "Ok-Listen-2162",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "the \"asks before it acts\" part is the right call",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/i_built_a_personal_ai_assistant_that_actually/19u7hylrr34w3/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "错误记忆删不掉，出处会消失",
+      "mechanism": "静默失败",
+      "severity": "高",
+      "solvability": "难解",
+      "impact": "错误来源被折进用户自己的记忆后，再删网站也找不到该撤回的结论。旧的失败教训还会套到条件已经变了的新任务上。",
+      "posts": 4,
+      "comments": 3,
+      "high_coverage": true,
+      "quadrant": "高频难解",
+      "priority": "核心技术深水区",
+      "refs": [
+        "post:1yirvji",
+        "post:1yi3qt0",
+        "post:1yjr8qq",
+        "post:1ymyqiz",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/which_ai_assistant_would_you_recommand_for_my/19u958mli00rp/"
+      ],
+      "evidence": [
+        {
+          "id": "post-1yirvji",
+          "kind": "post",
+          "label": "1yirvji",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "the bad info stuck around",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yi3qt0",
+          "kind": "post",
+          "label": "1yi3qt0",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "Which do you prefer in real use",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yjr8qq",
+          "kind": "post",
+          "label": "1yjr8qq",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "you should own the box it runs on",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr8qq/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ymyqiz",
+          "kind": "post",
+          "label": "1ymyqiz",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "Which AI assistant would you recommand",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/",
+          "commercial": false
+        },
+        {
+          "id": "comment-16",
+          "kind": "comment",
+          "label": "AgentYurt",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "the provenance was already gone at write time",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+          "commercial": false
+        },
+        {
+          "id": "comment-17",
+          "kind": "comment",
+          "label": "Unique-Budget-5839",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "start each task with clean working context",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+          "commercial": false
+        },
+        {
+          "id": "comment-15",
+          "kind": "comment",
+          "label": "Resident-Log-4754",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "I would test tone before features",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/which_ai_assistant_would_you_recommand_for_my/19u958mli00rp/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "id": "permission",
+      "title": "权限不随参数和终稿收紧",
+      "mechanism": "迫使人工兜底",
+      "severity": "高",
+      "solvability": "可解",
+      "impact": "整段会话放开之后，内部发送和对外发送共用一个工具名。readOnlyHint 只是服务端自己的声明。",
+      "posts": 1,
+      "comments": 2,
+      "high_coverage": false,
+      "quadrant": "低频高危",
+      "priority": "信任与安全底线",
+      "refs": [
+        "post:1ykmgq7",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/"
+      ],
+      "evidence": [
+        {
+          "id": "post-1ykmgq7",
+          "kind": "post",
+          "label": "1ykmgq7",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "How do you scope MCP tool permissions",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/",
+          "commercial": false
+        },
+        {
+          "id": "comment-20",
+          "kind": "comment",
+          "label": "nickzoomer",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "Task-bound grants, short expiry",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+          "commercial": true
+        },
+        {
+          "id": "comment-21",
+          "kind": "comment",
+          "label": "WolfKey1062",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "readOnlyHint is set by whoever wrote the server",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "id": "increment",
+      "title": "相对已有工具缺少可验收的增量",
+      "mechanism": "直接弃用",
+      "severity": "中",
+      "solvability": "难解",
+      "impact": "定时脚本、已经在用的 Claude，或干脆不把收件箱交出去，就被说成够用。全能清单本身不构成切换理由。",
+      "posts": 2,
+      "comments": 3,
+      "high_coverage": false,
+      "quadrant": "低频难解",
+      "priority": "人工兜底或暂缓",
+      "refs": [
+        "post:1yj2gde",
+        "post:1yigzyv",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tz2eniar4ow/"
+      ],
+      "evidence": [
+        {
+          "id": "post-1yj2gde",
+          "kind": "post",
+          "label": "1yj2gde",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "What can I do with Muse",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yj2gde/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yigzyv",
+          "kind": "post",
+          "label": "1yigzyv",
+          "subreddit": "LocalLLaMA",
+          "stance": "提问求证",
+          "excerpt": "Are there any open source equivalents",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/",
+          "commercial": false
+        },
+        {
+          "id": "comment-26",
+          "kind": "comment",
+          "label": "NiceHealthyCat",
+          "subreddit": "AI_Agents",
+          "stance": "反证",
+          "excerpt": "not much point switching just for a longer feature list",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+          "commercial": false
+        },
+        {
+          "id": "comment-27",
+          "kind": "comment",
+          "label": "waitmarks",
+          "subreddit": "LocalLLaMA",
+          "stance": "反证",
+          "excerpt": "a python script on a cronjob couldn't do",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+          "commercial": false
+        },
+        {
+          "id": "comment-28",
+          "kind": "comment",
+          "label": "En-tro-py",
+          "subreddit": "LocalLLaMA",
+          "stance": "反证",
+          "excerpt": "not insane enough to give a cloud agent the keys",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tz2eniar4ow/",
+          "commercial": false
+        }
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "写后回读、幂等和预期清单",
+      "mechanism": "核对的是系统里的结果和应当到达的清单，不是代理自己说的成功。",
+      "problem_ids": [
+        "verify"
+      ],
+      "posts": 3,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-7",
+          "kind": "comment",
+          "label": "renattoman",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "an idempotency key on every action",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+          "commercial": false
+        },
+        {
+          "id": "comment-8",
+          "kind": "comment",
+          "label": "renovateg",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "count against an expected list",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+          "commercial": false
+        },
+        {
+          "id": "comment-6",
+          "kind": "comment",
+          "label": "Resident-Log-4754",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "The failure is silent staleness",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "审批门绑定终稿",
+      "mechanism": "金额、收款方和措辞有变，旧的批准作废。确认内容由支付或发送系统生成。",
+      "problem_ids": [
+        "money",
+        "permission"
+      ],
+      "posts": 3,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-13",
+          "kind": "comment",
+          "label": "Resident-Log-4754",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "rendered by the system doing the payment, not summarized by the agent",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+          "commercial": false
+        },
+        {
+          "id": "comment-22",
+          "kind": "comment",
+          "label": "Key-Huckleberry-9774",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "I'd block it",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+          "commercial": false
+        },
+        {
+          "id": "comment-2",
+          "kind": "comment",
+          "label": "Gold_Condition_1521",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "I still prefer having a human review",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "限额放在模型外面",
+      "mechanism": "单次虚拟卡、商户锁定，或人自己按下付款。上限不写在提示词里。",
+      "problem_ids": [
+        "money"
+      ],
+      "posts": 2,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-10",
+          "kind": "comment",
+          "label": "Ok-Listen-2162",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "single-use virtual card with a hard limit",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+          "commercial": false
+        },
+        {
+          "id": "comment-11",
+          "kind": "comment",
+          "label": "compzaa",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "no payments at all",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+          "commercial": false
+        },
+        {
+          "id": "comment-12",
+          "kind": "comment",
+          "label": "SpecificOk6037",
+          "subreddit": "AI_Agents",
+          "stance": "条件性采用",
+          "excerpt": "clicking checkout myself takes five seconds",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "记忆带来源，删除要留得住追溯",
+      "mechanism": "事实、推断和过期教训分开。失败教训带上条件和工具版本，而不是变成永久禁令。",
+      "problem_ids": [
+        "memory"
+      ],
+      "posts": 3,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-16",
+          "kind": "comment",
+          "label": "AgentYurt",
+          "subreddit": "AI_Agents",
+          "stance": "问题抱怨",
+          "excerpt": "the provenance was already gone at write time",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+          "commercial": false
+        },
+        {
+          "id": "comment-17",
+          "kind": "comment",
+          "label": "Unique-Budget-5839",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "start each task with clean working context",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+          "commercial": false
+        },
+        {
+          "id": "comment-18",
+          "kind": "comment",
+          "label": "Upper-Ad-9668",
+          "subreddit": "ClaudeAI",
+          "stance": "条件性采用",
+          "excerpt": "write access only to specific places",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u5xylai7pgh/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "先做一个能验收的任务",
+      "mechanism": "用真实任务的回归集判断值不值得换，而不是比较功能表。",
+      "problem_ids": [
+        "increment"
+      ],
+      "posts": 3,
+      "comments": 3,
+      "evidence": [
+        {
+          "id": "comment-24",
+          "kind": "comment",
+          "label": "iKawnMirror",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "start with one agent not four",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+          "commercial": false
+        },
+        {
+          "id": "comment-25",
+          "kind": "comment",
+          "label": "Kamesh1ly",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "a regression set rather than the harness",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/",
+          "commercial": false
+        },
+        {
+          "id": "comment-26",
+          "kind": "comment",
+          "label": "NiceHealthyCat",
+          "subreddit": "AI_Agents",
+          "stance": "反证",
+          "excerpt": "not much point switching just for a longer feature list",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+          "commercial": false
+        }
+      ]
+    }
+  ],
+  "commercial_notes": [
+    {
+      "title": "订阅、API 与自带 Key",
+      "observed": "有人在问个人自用和给客户搭建时，订阅和 API、独立 Key、预算上限怎么选。另一帖在问 Claude、ChatGPT、Gemini 哪份订阅值得为编程和本机事务付费。帖子没有给出成交价。",
+      "inference": "收费点更可能是可验收任务上的额度、Key 和预算控制。样本不足以比较价位或估算付费人数。",
+      "posts": 2,
+      "comments": 0,
+      "evidence": [
+        {
+          "id": "post-1yjv765",
+          "kind": "post",
+          "label": "1yjv765",
+          "subreddit": "AI_Agents",
+          "stance": "提问求证",
+          "excerpt": "subscriptions vs API",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjv765/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yn28ls",
+          "kind": "post",
+          "label": "1yn28ls",
+          "subreddit": "ClaudeAI",
+          "stance": "提问求证",
+          "excerpt": "worth paying for right now",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1yn28ls/",
+          "commercial": false
+        }
+      ]
+    },
+    {
+      "title": "自己的机器，还是别人的云",
+      "observed": "有帖主张助手读到邮件、日历和聊天之后，软件应跑在用户自己的机器上。另有人寻找本地开源替代，并拒绝把收件箱和个人信息交给云端代理。本地产品帖本身是自荐，其中的 TEE 和零留存说法未经验证。",
+      "inference": "数据控制是一部分人留下的条件。样本没有说明他们愿为此多付多少。",
+      "posts": 3,
+      "comments": 0,
+      "evidence": [
+        {
+          "id": "post-1yjr8qq",
+          "kind": "post",
+          "label": "1yjr8qq",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "you should own the box it runs on",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr8qq/",
+          "commercial": false
+        },
+        {
+          "id": "post-1yigzyv",
+          "kind": "post",
+          "label": "1yigzyv",
+          "subreddit": "LocalLLaMA",
+          "stance": "提问求证",
+          "excerpt": "Are there any open source equivalents",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/",
+          "commercial": false
+        },
+        {
+          "id": "post-1ymak7t",
+          "kind": "post",
+          "label": "1ymak7t",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "without the data harvesting",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ymak7t/",
+          "commercial": true
+        }
+      ]
+    },
+    {
+      "title": "基础循环会被免费功能追上",
+      "observed": "一位作者复盘自己的本地代理框架，并披露在和自己的开源项目比较：十天后 Google 免费提供了其中一部分能力。他准备留下的是一组真实任务的回归集。",
+      "inference": "通用的代理循环不适合当成收费主体。用户自己的任务样本，才是换模型时还用得上的东西。这是策略推导，不是收入预测。",
+      "posts": 1,
+      "comments": 1,
+      "evidence": [
+        {
+          "id": "post-1ymudjv",
+          "kind": "post",
+          "label": "1ymudjv",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "What I'd cut, what I'm keeping",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ymudjv/",
+          "commercial": true
+        },
+        {
+          "id": "comment-25",
+          "kind": "comment",
+          "label": "Kamesh1ly",
+          "subreddit": "AI_Agents",
+          "stance": "方案推荐",
+          "excerpt": "a regression set rather than the harness",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/",
+          "commercial": false
+        }
+      ]
+    }
+  ],
+  "quadrants": [
+    {
+      "label": "高频可解",
+      "priority": "P0 必做",
+      "problems": [
+        {
+          "id": "verify",
+          "title": "执行结果无法核对",
+          "mechanism": "静默失败",
+          "severity": "高",
+          "solvability": "可解",
+          "impact": "写入返回成功但没有落地，文档悄悄过时，缺件被报成全部完成。人只好继续抽查，或不敢部署会修改的代理。",
+          "posts": 5,
+          "comments": 6,
+          "high_coverage": true,
+          "quadrant": "高频可解",
+          "priority": "P0 必做",
+          "refs": [
+            "post:1yjr2yk",
+            "post:1yk0aj3",
+            "post:1yjtv5p",
+            "post:1yl8wk5",
+            "post:1ym2z7l",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/"
+          ],
+          "evidence": [
+            {
+              "id": "post-1yjr2yk",
+              "kind": "post",
+              "label": "1yjr2yk",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "what would you need to see before you remove human approval",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/",
+              "commercial": false
+            },
+            {
+              "id": "post-1yk0aj3",
+              "kind": "post",
+              "label": "1yk0aj3",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "The part I keep coming back to is the work it never notices",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/",
+              "commercial": false
+            },
+            {
+              "id": "post-1yjtv5p",
+              "kind": "post",
+              "label": "1yjtv5p",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "Here's how I hunt those failures",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjtv5p/",
+              "commercial": false
+            },
+            {
+              "id": "post-1yl8wk5",
+              "kind": "post",
+              "label": "1yl8wk5",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "I'm trying to find the gaps",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/",
+              "commercial": false
+            },
+            {
+              "id": "post-1ym2z7l",
+              "kind": "post",
+              "label": "1ym2z7l",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "I'm curious to know which AI tools",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/",
+              "commercial": false
+            },
+            {
+              "id": "comment-4",
+              "kind": "comment",
+              "label": "adeptiv_ai",
+              "subreddit": "AI_Agents",
+              "stance": "问题抱怨",
+              "excerpt": "The blocker is trust",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+              "commercial": false
+            },
+            {
+              "id": "comment-6",
+              "kind": "comment",
+              "label": "Resident-Log-4754",
+              "subreddit": "AI_Agents",
+              "stance": "问题抱怨",
+              "excerpt": "The failure is silent staleness",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+              "commercial": false
+            },
+            {
+              "id": "comment-7",
+              "kind": "comment",
+              "label": "renattoman",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "an idempotency key on every action",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+              "commercial": false
+            },
+            {
+              "id": "comment-8",
+              "kind": "comment",
+              "label": "renovateg",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "count against an expected list",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+              "commercial": false
+            },
+            {
+              "id": "comment-5",
+              "kind": "comment",
+              "label": "Own-Nail143",
+              "subreddit": "AI_Agents",
+              "stance": "问题抱怨",
+              "excerpt": "got stuck on confirming the same 3 time slots",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+              "commercial": false
+            },
+            {
+              "id": "comment-9",
+              "kind": "comment",
+              "label": "XxDarkSasuke69xX",
+              "subreddit": "AI_Agents",
+              "stance": "反证",
+              "excerpt": "I still never deployed any agent that can modify anything",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+              "commercial": false
+            }
+          ]
+        },
+        {
+          "id": "money",
+          "title": "付款和对外发送没有模型外的边界",
+          "mechanism": "迫使人工兜底",
+          "severity": "高",
+          "solvability": "可解",
+          "impact": "买错规格、重复下单或把承诺发出去。能继续用的人把最后一下点击留在自己手里。",
+          "posts": 4,
+          "comments": 6,
+          "high_coverage": true,
+          "quadrant": "高频可解",
+          "priority": "P0 必做",
+          "refs": [
+            "post:1ym9a6l",
+            "post:1ylqs0n",
+            "post:1yjkwxb",
+            "post:1ym7q0f",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/i_built_a_personal_ai_assistant_that_actually/19u7hylrr34w3/"
+          ],
+          "evidence": [
+            {
+              "id": "post-1ym9a6l",
+              "kind": "post",
+              "label": "1ym9a6l",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "so where's your line?",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/",
+              "commercial": false
+            },
+            {
+              "id": "post-1ylqs0n",
+              "kind": "post",
+              "label": "1ylqs0n",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "I'm wondering if that has changed",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/",
+              "commercial": true
+            },
+            {
+              "id": "post-1yjkwxb",
+              "kind": "post",
+              "label": "1yjkwxb",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "keep that strict behavior for price changes",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/",
+              "commercial": false
+            },
+            {
+              "id": "post-1ym7q0f",
+              "kind": "post",
+              "label": "1ym7q0f",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "personal assistant where everyone gets",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/",
+              "commercial": true
+            },
+            {
+              "id": "comment-10",
+              "kind": "comment",
+              "label": "Ok-Listen-2162",
+              "subreddit": "AI_Agents",
+              "stance": "条件性采用",
+              "excerpt": "single-use virtual card with a hard limit",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+              "commercial": false
+            },
+            {
+              "id": "comment-11",
+              "kind": "comment",
+              "label": "compzaa",
+              "subreddit": "AI_Agents",
+              "stance": "条件性采用",
+              "excerpt": "no payments at all",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+              "commercial": false
+            },
+            {
+              "id": "comment-12",
+              "kind": "comment",
+              "label": "SpecificOk6037",
+              "subreddit": "AI_Agents",
+              "stance": "条件性采用",
+              "excerpt": "clicking checkout myself takes five seconds",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+              "commercial": false
+            },
+            {
+              "id": "comment-13",
+              "kind": "comment",
+              "label": "Resident-Log-4754",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "rendered by the system doing the payment, not summarized by the agent",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+              "commercial": false
+            },
+            {
+              "id": "comment-22",
+              "kind": "comment",
+              "label": "Key-Huckleberry-9774",
+              "subreddit": "AI_Agents",
+              "stance": "条件性采用",
+              "excerpt": "I'd block it",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+              "commercial": false
+            },
+            {
+              "id": "comment-23",
+              "kind": "comment",
+              "label": "Ok-Listen-2162",
+              "subreddit": "AI_Agents",
+              "stance": "条件性采用",
+              "excerpt": "the \"asks before it acts\" part is the right call",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/i_built_a_personal_ai_assistant_that_actually/19u7hylrr34w3/",
+              "commercial": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "高频难解",
+      "priority": "核心技术深水区",
+      "problems": [
+        {
+          "id": "memory",
+          "title": "错误记忆删不掉，出处会消失",
+          "mechanism": "静默失败",
+          "severity": "高",
+          "solvability": "难解",
+          "impact": "错误来源被折进用户自己的记忆后，再删网站也找不到该撤回的结论。旧的失败教训还会套到条件已经变了的新任务上。",
+          "posts": 4,
+          "comments": 3,
+          "high_coverage": true,
+          "quadrant": "高频难解",
+          "priority": "核心技术深水区",
+          "refs": [
+            "post:1yirvji",
+            "post:1yi3qt0",
+            "post:1yjr8qq",
+            "post:1ymyqiz",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/which_ai_assistant_would_you_recommand_for_my/19u958mli00rp/"
+          ],
+          "evidence": [
+            {
+              "id": "post-1yirvji",
+              "kind": "post",
+              "label": "1yirvji",
+              "subreddit": "AI_Agents",
+              "stance": "问题抱怨",
+              "excerpt": "the bad info stuck around",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/",
+              "commercial": false
+            },
+            {
+              "id": "post-1yi3qt0",
+              "kind": "post",
+              "label": "1yi3qt0",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "Which do you prefer in real use",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/",
+              "commercial": false
+            },
+            {
+              "id": "post-1yjr8qq",
+              "kind": "post",
+              "label": "1yjr8qq",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "you should own the box it runs on",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yjr8qq/",
+              "commercial": false
+            },
+            {
+              "id": "post-1ymyqiz",
+              "kind": "post",
+              "label": "1ymyqiz",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "Which AI assistant would you recommand",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/",
+              "commercial": false
+            },
+            {
+              "id": "comment-16",
+              "kind": "comment",
+              "label": "AgentYurt",
+              "subreddit": "AI_Agents",
+              "stance": "问题抱怨",
+              "excerpt": "the provenance was already gone at write time",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+              "commercial": false
+            },
+            {
+              "id": "comment-17",
+              "kind": "comment",
+              "label": "Unique-Budget-5839",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "start each task with clean working context",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+              "commercial": false
+            },
+            {
+              "id": "comment-15",
+              "kind": "comment",
+              "label": "Resident-Log-4754",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "I would test tone before features",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/which_ai_assistant_would_you_recommand_for_my/19u958mli00rp/",
+              "commercial": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "低频高危",
+      "priority": "信任与安全底线",
+      "problems": [
+        {
+          "id": "permission",
+          "title": "权限不随参数和终稿收紧",
+          "mechanism": "迫使人工兜底",
+          "severity": "高",
+          "solvability": "可解",
+          "impact": "整段会话放开之后，内部发送和对外发送共用一个工具名。readOnlyHint 只是服务端自己的声明。",
+          "posts": 1,
+          "comments": 2,
+          "high_coverage": false,
+          "quadrant": "低频高危",
+          "priority": "信任与安全底线",
+          "refs": [
+            "post:1ykmgq7",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/"
+          ],
+          "evidence": [
+            {
+              "id": "post-1ykmgq7",
+              "kind": "post",
+              "label": "1ykmgq7",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "How do you scope MCP tool permissions",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/",
+              "commercial": false
+            },
+            {
+              "id": "comment-20",
+              "kind": "comment",
+              "label": "nickzoomer",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "Task-bound grants, short expiry",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+              "commercial": true
+            },
+            {
+              "id": "comment-21",
+              "kind": "comment",
+              "label": "WolfKey1062",
+              "subreddit": "AI_Agents",
+              "stance": "方案推荐",
+              "excerpt": "readOnlyHint is set by whoever wrote the server",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+              "commercial": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "低频难解",
+      "priority": "人工兜底或暂缓",
+      "problems": [
+        {
+          "id": "increment",
+          "title": "相对已有工具缺少可验收的增量",
+          "mechanism": "直接弃用",
+          "severity": "中",
+          "solvability": "难解",
+          "impact": "定时脚本、已经在用的 Claude，或干脆不把收件箱交出去，就被说成够用。全能清单本身不构成切换理由。",
+          "posts": 2,
+          "comments": 3,
+          "high_coverage": false,
+          "quadrant": "低频难解",
+          "priority": "人工兜底或暂缓",
+          "refs": [
+            "post:1yj2gde",
+            "post:1yigzyv",
+            "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+            "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+            "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tz2eniar4ow/"
+          ],
+          "evidence": [
+            {
+              "id": "post-1yj2gde",
+              "kind": "post",
+              "label": "1yj2gde",
+              "subreddit": "AI_Agents",
+              "stance": "提问求证",
+              "excerpt": "What can I do with Muse",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yj2gde/",
+              "commercial": false
+            },
+            {
+              "id": "post-1yigzyv",
+              "kind": "post",
+              "label": "1yigzyv",
+              "subreddit": "LocalLLaMA",
+              "stance": "提问求证",
+              "excerpt": "Are there any open source equivalents",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/",
+              "commercial": false
+            },
+            {
+              "id": "comment-26",
+              "kind": "comment",
+              "label": "NiceHealthyCat",
+              "subreddit": "AI_Agents",
+              "stance": "反证",
+              "excerpt": "not much point switching just for a longer feature list",
+              "url": "https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+              "commercial": false
+            },
+            {
+              "id": "comment-27",
+              "kind": "comment",
+              "label": "waitmarks",
+              "subreddit": "LocalLLaMA",
+              "stance": "反证",
+              "excerpt": "a python script on a cronjob couldn't do",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+              "commercial": false
+            },
+            {
+              "id": "comment-28",
+              "kind": "comment",
+              "label": "En-tro-py",
+              "subreddit": "LocalLLaMA",
+              "stance": "反证",
+              "excerpt": "not insane enough to give a cloud agent the keys",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tz2eniar4ow/",
+              "commercial": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage_median": 4,
+  "scope_line": "25 条人工审核帖 · 29 条有原文的引用 · 审核帖日期 2026-12-11 至 2026-12-17 · 样本集中在 AI_Agents，不是消费者总体。",
   "sources": [
     "Arctic Shift 归档 API → Reddit 原帖",
     "评论永久链接，正文来自归档引用"

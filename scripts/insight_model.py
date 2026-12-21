@@ -2,10 +2,20 @@
 import html as html_lib
 import math
 import re
+import statistics
 from collections import Counter
 from datetime import datetime, timezone
 
-SCHEMA = "reddit-insight/1"
+SCHEMA = "reddit-insight/2"
+MECHANISMS = ["阻断上手", "静默失败", "迫使人工兜底", "直接弃用"]
+SEVERITIES = ["高", "中", "低"]
+SOLVABILITIES = ["可解", "难解"]
+QUADRANTS = [
+    ("高频可解", "P0 必做"),
+    ("高频难解", "核心技术深水区"),
+    ("低频高危", "信任与安全底线"),
+    ("低频难解", "人工兜底或暂缓"),
+]
 STANCES = ["提问求证", "问题抱怨", "方案推荐", "条件性采用", "正面经验", "反证", "其他"]
 QUERY_TERMS = {"ai", "agent", "agents"}
 STOPWORDS = {
@@ -284,32 +294,116 @@ def _resolve(rows, ref):
     raise ValueError("叙事引用不在证据中：" + ref)
 
 
+def assign_quadrant(high_coverage, solvability, severity):
+    """Within-sample rule. high_coverage is computed; the other two are judgments."""
+    if high_coverage and solvability == "可解":
+        return "高频可解", "P0 必做"
+    if high_coverage and solvability == "难解":
+        return "高频难解", "核心技术深水区"
+    if severity == "高":
+        return "低频高危", "信任与安全底线"
+    return "低频难解", "人工兜底或暂缓"
+
+
+def _linked(rows, refs, label):
+    _require(refs, label + "缺少证据引用")
+    evidence = []
+    posts = set()
+    comments = 0
+    for ref in refs:
+        row = _resolve(rows, ref)
+        posts.add(row.get("post_id") or row["id"])
+        if row["kind"] == "comment":
+            comments += 1
+        evidence.append(_public_evidence(row))
+    return evidence, len(posts), comments
+
+
+def _mark_problem_rows(rows, problems):
+    by_ref = {row["ref"]: row for row in rows}
+    for row in rows:
+        row["problem_ids"] = []
+    for problem in problems:
+        for ref in problem["refs"]:
+            by_ref[ref]["problem_ids"].append(problem["id"])
+
+
+def _build_study(narrative, rows):
+    decisions = []
+    for item in narrative.get("decisions") or narrative.get("findings") or []:
+        evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "结论")
+        decisions.append({"title": item["title"], "claim": item.get("claim") or "", "posts": posts, "comments": comments, "evidence": evidence})
+    segments = []
+    for item in narrative.get("segments") or []:
+        evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "用户分层")
+        segments.append({
+            "name": item["name"], "situation": item.get("situation") or "", "job": item.get("job") or "",
+            "alternative": item.get("alternative") or "", "posts": posts, "comments": comments, "evidence": evidence,
+        })
+    raw = list(narrative.get("problems") or [])
+    coverages = []
+    for item in raw:
+        _require(item.get("mechanism") in MECHANISMS, "未知破坏机制：" + str(item.get("mechanism")))
+        _require(item.get("severity") in SEVERITIES, "未知严重性：" + str(item.get("severity")))
+        _require(item.get("solvability") in SOLVABILITIES, "未知可解决性：" + str(item.get("solvability")))
+        _, posts, _ = _linked(rows, item.get("evidence_refs") or [], "问题")
+        coverages.append(posts)
+    median = statistics.median(coverages) if coverages else 0
+    problems = []
+    for item in raw:
+        evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "问题")
+        high = posts >= median
+        quadrant, priority = assign_quadrant(high, item["solvability"], item["severity"])
+        problems.append({
+            "id": item["id"], "title": item["title"], "mechanism": item["mechanism"],
+            "severity": item["severity"], "solvability": item["solvability"],
+            "impact": item.get("impact") or "", "posts": posts, "comments": comments,
+            "high_coverage": high, "quadrant": quadrant, "priority": priority,
+            "refs": list(item["evidence_refs"]), "evidence": evidence,
+        })
+    solutions = []
+    ids = {item["id"] for item in problems}
+    for item in narrative.get("solutions") or []:
+        for problem_id in item.get("problem_ids") or []:
+            _require(problem_id in ids, "方案没有对应问题：" + str(problem_id))
+        evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "方案")
+        solutions.append({
+            "title": item["title"], "mechanism": item.get("mechanism") or "",
+            "problem_ids": list(item.get("problem_ids") or []), "posts": posts, "comments": comments, "evidence": evidence,
+        })
+    commercial_notes = []
+    for item in narrative.get("commercial") or []:
+        evidence, posts, comments = _linked(rows, item.get("evidence_refs") or [], "商业化")
+        commercial_notes.append({
+            "title": item["title"], "observed": item.get("observed") or "", "inference": item.get("inference") or "",
+            "posts": posts, "comments": comments, "evidence": evidence,
+        })
+    quadrants = []
+    for label, priority in QUADRANTS:
+        quadrants.append({"label": label, "priority": priority, "problems": [item for item in problems if item["quadrant"] == label]})
+    _mark_problem_rows(rows, problems)
+    return {
+        "decisions": decisions, "segments": segments, "problems": problems, "solutions": solutions,
+        "commercial_notes": commercial_notes, "quadrants": quadrants, "coverage_median": median,
+    }
+
+
 def _attach_narrative(doc, narrative, rows):
+    for row in rows:
+        row.setdefault("problem_ids", [])
+    study = _build_study(narrative or {}, rows)
+    doc.update(study)
     findings = []
     for index, item in enumerate(narrative.get("findings") or [], 1):
-        refs = item.get("evidence_refs") or []
-        _require(refs, "发现缺少证据引用")
-        evidence = [_public_evidence(_resolve(rows, ref)) for ref in refs]
-        findings.append({
-            "id": f"{index:02d}",
-            "title": item["title"],
-            "claim": item["claim"],
-            "counter": item.get("counter") or "",
-            "evidence": evidence,
-        })
+        evidence, _, _ = _linked(rows, item.get("evidence_refs") or [], "发现")
+        findings.append({"id": f"{index:02d}", "title": item["title"], "claim": item.get("claim") or "", "counter": item.get("counter") or "", "evidence": evidence})
     opportunities = []
     for item in narrative.get("opportunities") or []:
         _require(item.get("hypothesis") is True, "任务机会必须标明研究假设")
-        refs = item.get("evidence_refs") or []
-        _require(refs, "任务机会缺少证据引用")
+        evidence, _, _ = _linked(rows, item.get("evidence_refs") or [], "任务机会")
         opportunities.append({
-            "task": item["task"],
-            "scene": item.get("scene") or "",
-            "willingness": item.get("willingness") or "",
-            "friction": item.get("friction") or "",
-            "condition": item.get("condition") or "",
-            "hypothesis": True,
-            "evidence": [_public_evidence(_resolve(rows, ref)) for ref in refs],
+            "task": item["task"], "scene": item.get("scene") or "", "willingness": item.get("willingness") or "",
+            "friction": item.get("friction") or "", "condition": item.get("condition") or "", "hypothesis": True, "evidence": evidence,
         })
     doc["title"] = narrative.get("title") or doc["title"]
     doc["eyebrow"] = narrative.get("eyebrow") or doc["eyebrow"]
@@ -318,6 +412,7 @@ def _attach_narrative(doc, narrative, rows):
     doc["lead_note"] = narrative.get("lead_note") or ""
     doc["findings"] = findings
     doc["opportunities"] = opportunities
+    doc["scope_line"] = narrative.get("scope_line") or ""
 
 
 def _public_evidence(row):
@@ -362,7 +457,7 @@ def document_from_curated(evidence, coding, narrative):
     kpis = [
         {"key": "reviewed_posts", "value": len(posts), "label": "人工审核讨论帖", "note": "evidence.posts 的条数，不是扫描到的全部帖子"},
         {"key": "quoted_comments", "value": len(quotes), "label": "纳入报告的原评论", "note": "有正文和永久链接的引用，不是评论树的全部"},
-        {"key": "archive_comments", "value": archive_comments, "label": "归档评论数合计", "note": "25 条帖子 num_comments 相加，不是去重人数"},
+        {"key": "archive_comments", "value": archive_comments, "label": "归档评论数合计", "note": "各帖 num_comments 相加，不是去重人数"},
         {"key": "usable_comments", "value": usable_comments, "label": "评论树返回且可读", "note": "覆盖记录。这些正文没有全部入库，不能当作已分析文本"},
         {"key": "communities", "value": len(communities), "label": "重点样本社区", "note": "只计审核帖实际出现的社区"},
         {"key": "commercial_posts", "value": commercial_posts, "label": "帖子标了自荐或利益", "note": "另有引用评论中的披露，见证据卡，不计入这一个数字"},
@@ -396,10 +491,18 @@ def document_from_curated(evidence, coding, narrative):
         "charts": _chart_bundle(rows, scan, evidence.get("topic_comparison") or []),
         "findings": [],
         "opportunities": [],
+        "decisions": [],
+        "segments": [],
+        "problems": [],
+        "solutions": [],
+        "commercial_notes": [],
+        "quadrants": [],
+        "coverage_median": 0,
+        "scope_line": "",
         "sources": sorted({r["source"] for r in rows if r["source"]}),
     }
     _attach_narrative(doc, narrative or {}, rows)
-    _require(doc["findings"], "旗舰报告需要至少一条带原文的发现")
+    _require(doc["decisions"] or doc["findings"], "报告需要至少一条带原文的结论")
     return doc
 
 
@@ -511,6 +614,16 @@ def document_from_research(payload):
         "sources": sorted({r["source"] for r in rows if r["source"]}),
         "baseline": baseline,
     }
+    for row in rows:
+        row["problem_ids"] = []
+    doc["decisions"] = [{"title": item["title"], "claim": item["claim"], "evidence": item["evidence"], "posts": 0, "comments": 0} for item in doc["findings"]]
+    doc["segments"] = []
+    doc["problems"] = []
+    doc["solutions"] = []
+    doc["commercial_notes"] = []
+    doc["quadrants"] = []
+    doc["coverage_median"] = 0
+    doc["scope_line"] = "这是关键词候选底稿。主题和立场来自规则，还不是已确认的用户问题。"
     return doc
 
 
@@ -548,7 +661,7 @@ def cloud_layout(terms, limit=28, width=680, height=430):
     largest = max(item["count"] for item in words)
     for item in words:
         size = 15 + (item["count"] / largest) * 30
-        box_w = max(28, len(item["term"]) * size * 0.62)
+        box_w = max(36, len(item["term"]) * size * 0.78)
         box_h = size * 1.45
         angle = radius = 0
         found = None

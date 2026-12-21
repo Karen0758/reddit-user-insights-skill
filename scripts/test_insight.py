@@ -77,12 +77,32 @@ class CuratedDocument(unittest.TestCase):
             self.assertEqual(bubble["num_comments"], post["num_comments"])
 
     def test_narrative_refs_resolve_and_hypotheses_are_marked(self):
-        self.assertGreaterEqual(len(self.doc["findings"]), 6)
-        self.assertGreaterEqual(len(self.doc["opportunities"]), 5)
+        self.assertGreaterEqual(len(self.doc["decisions"]), 4)
+        self.assertGreaterEqual(len(self.doc["segments"]), 3)
+        self.assertGreaterEqual(len(self.doc["problems"]), 5)
+        self.assertEqual({item["label"] for item in self.doc["quadrants"] if item["problems"]}, {"高频可解", "高频难解", "低频高危", "低频难解"})
         for item in self.doc["opportunities"]:
             self.assertTrue(item["hypothesis"])
             self.assertTrue(item["evidence"])
-        for item in self.doc["findings"]:
+        for problem in self.doc["problems"]:
+            refs = problem["refs"]
+            posts = set()
+            comments = 0
+            for ref in refs:
+                if ref.startswith("comment:"):
+                    comments += 1
+                    posts.add(next(row["post_id"] for row in self.doc["rows"] if row["ref"] == ref))
+                else:
+                    posts.add(ref.split(":", 1)[1])
+            self.assertEqual(problem["posts"], len(posts))
+            self.assertEqual(problem["comments"], comments)
+            self.assertEqual(
+                (problem["quadrant"], problem["priority"]),
+                model.assign_quadrant(problem["high_coverage"], problem["solvability"], problem["severity"]),
+            )
+        for item in self.doc["commercial_notes"]:
+            self.assertTrue(item["observed"])
+            self.assertTrue(item["inference"])
             self.assertTrue(item["evidence"])
 
     def test_word_counts_are_recomputed_from_saved_text(self):
@@ -109,8 +129,10 @@ class Render(unittest.TestCase):
             html = (out / "report.html").read_text(encoding="utf-8")
             again = insight_report.render_html(doc, ["report.html", "insight.json"])
             self.assertEqual(html, again)
-            for needle in ["#FCFBF5", "#EFC103", "#547D39", "#263B2B", 'data-kpi="reviewed_posts"', 'data-value="25"', 'data-value="763"', "研究假设"]:
+            for needle in ["#FCFBF5", "#EFC103", "#547D39", "#263B2B", 'data-kpi="reviewed_posts"', 'data-value="25"', 'data-value="763"', "高频可解", "mountainsofchristmas-700.woff2", "香萃刻宋"]:
                 self.assertIn(needle, html)
+            self.assertNotIn('data-count="0"', html)
+            self.assertNotIn("可以带着走的阅读", html)
             self.assertNotIn("cdn.", html.lower())
             self.assertNotIn("/Users/", html)
             self.assertNotIn("sample-report", html)

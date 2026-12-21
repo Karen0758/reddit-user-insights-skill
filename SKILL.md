@@ -27,7 +27,7 @@ python3 <skill目录>/scripts/research.py --config config.json --cache work/cach
 
 `research.py` 会写出 posts.csv、comments.csv、baseline.csv、requests.csv 和 data.json，并调用 `insight_report.py` 生成可离线打开的 report.html。默认页是归档候选底稿：关键词命中还不是已确认需求，规则立场只用于浏览。页眉使用杨桃配色；未安装香萃刻宋或 Mountains of Christmas 时回退到宋体和 Georgia，不把回退字体说成已加载字库。
 
-人工审核后的旗舰报告另备 evidence.json、coding.json 和 narrative.json。编码依据必须是原文连续片段，叙事里的每一条发现和任务假设都要引用这些片段。重新生成：
+人工审核后的旗舰报告另备 evidence.json、coding.json 和 narrative.json。编码依据必须是原文连续片段。叙事里的结论、用户与任务、问题、方案和商业化观察都要引用这些片段。问题的帖数和引用数由生成器重算；严重性、可解决性和优先级格子是用研判断，规则见 references/insight-schema.md。重新生成：
 
 ```sh
 python3 <skill目录>/scripts/insight_report.py --source <任务目录>/evidence.json --coding <任务目录>/coding.json --narrative <任务目录>/narrative.json --out <任务目录>
