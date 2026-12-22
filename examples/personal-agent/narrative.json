@@ -1,0 +1,470 @@
+{
+  "title": "个人 AI Agent：用户愿意交出哪些日常任务？",
+  "eyebrow": "Field Notes",
+  "question": "在日常事务里，用户愿意让个人 AI Agent 代办什么？从聊天到真正代办，信任、权限、记忆和失败处理需要满足什么条件？",
+  "lead": "用户先交出的是边界清楚、做完可以核对的小任务。拦住他们的，是静默失败、删不掉的错误记忆，以及钱和对外发送没有模型碰不到的边界。",
+  "lead_note": "判断来自 25 条审核帖和 29 条引用。严重性、可解决性是用研判断；提及规模按证据涉及的帖和引用重算。",
+  "findings": [
+    {
+      "title": "先交出边界清楚、结果可复核的行政任务",
+      "claim": "投诉信改写、重复行政、文档抽取和会议记录转待办，被描述成已经能省时间的工作。说话人同时把对外发送和改动记录留在人工审核之后。",
+      "counter": "省时间和“发送前仍要人看”出现在同一类说法里，不能读成无人值守已经成立。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+        "post:1ym2z7l"
+      ]
+    },
+    {
+      "title": "不确定有没有做完，比写得像不像人更妨碍放手",
+      "claim": "引用里在意的是可核对的执行痕迹：跨工具核对、静默过时的文档、写后回读、按预期清单计数。有人因为不信任，只让 Agent 读取或给出判断，不让它修改。",
+      "counter": "有评论者明确说自己从未部署过能够修改任何东西的 Agent。这是拒绝，不是边缘案例里的小抱怨。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+        "post:1yjr2yk"
+      ]
+    },
+    {
+      "title": "钱和对外发送被划成硬边界",
+      "claim": "愿意交给 Agent 的是比较和填购物车。付款被要求留在人这边，或放到模型碰不到的限额上：单次虚拟卡、商户锁定，以及由支付系统而不是 Agent 渲染的收款方、金额和账户差异。",
+      "counter": "有人的线就是完全不付款。楼主披露与支付产品有关的帖，不能当成中立的采用证据。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+        "post:1ym9a6l"
+      ]
+    },
+    {
+      "title": "记忆既被希望记住，也被要求能删改和追溯",
+      "claim": "接入邮箱和日历被说成比模型排名更影响日常；同时有人要求失败教训带条件、日期和工具版本，并担心错误来源删不掉、推断写进用户自己的记忆。",
+      "counter": "五款记忆工具的删除实验是发帖者的单次自测，本报告不把它当成可复现的基准。工具一多，维护本身也会成为放弃理由。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9l52/claude_or_chatgpt/19u7mgl8bp7ut/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u6ikki1ud29/",
+        "post:1yirvji"
+      ]
+    },
+    {
+      "title": "权限被要求绑在任务和参数上，而不是整段会话",
+      "claim": "评论把同一工具名的不同参数看成不同权限：短时授权、按可逆性分层、不把 readOnlyHint 当成强制，审批要绑住最终措辞。",
+      "counter": "readOnlyHint 被明确说成服务端的自我声明。披露正在做授权产品的评论，其方案描述仍只是提议。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+        "post:1ykmgq7"
+      ]
+    },
+    {
+      "title": "少而能验收，比铺开一整套助手更常被建议",
+      "claim": "建议集中在先做一个结果可以判断的任务、保留真实任务回归集，而不是为了更长的功能表换工具。",
+      "counter": "也有人认为定时脚本已经够用，或不愿把收件箱和身份信息交给云端 Agent。增量价值被直接质疑。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+        "post:1ylmkrx"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "task": "重复行政与沟通草稿",
+      "scene": "投诉信、邮件、文档抽取、会议记录转待办、研究摘要",
+      "willingness": "有评论描述已经用在投诉信和重复行政上，并认为省时间。",
+      "friction": "对外发送或改动记录前仍希望人工复核。",
+      "condition": "先产出草稿；发送前并列原文和改动。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/"
+      ]
+    },
+    {
+      "task": "预约、跟进和账户里的材料",
+      "scene": "牙医预约、供应商文件、邮箱和日历",
+      "willingness": "有人希望少做手工搬运，并让助手直接看到邮件和日历。",
+      "friction": "失败不重试、漏掉“没发生的事”、账户没接上时仍要来回粘贴。",
+      "condition": "对未完成项报警；预期清单由人维护；接不上账户就不要承诺代办。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9l52/claude_or_chatgpt/19u7mgl8bp7ut/"
+      ]
+    },
+    {
+      "task": "购物研究与付款",
+      "scene": "比价、填购物车、代付",
+      "willingness": "比较选项和填购物车被说成可以交给 Agent。",
+      "friction": "买错规格、重复扣款、网页文本里的提示注入，以及责任在谁。",
+      "condition": "付款留人；若试点代付，限额放在卡或银行侧，确认页由支付系统生成。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/"
+      ]
+    },
+    {
+      "task": "可纠正的长期记忆",
+      "scene": "偏好、失败教训、跨会话事实",
+      "willingness": "少重复、能引用过去，被当作助手值得留下的理由。",
+      "friction": "错误来源删不掉，派生结论继续保留，推断和事实混在一起。",
+      "condition": "保存来源、时间和推导；允许查看、纠正和删除；猜测单独标出。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u5xylai7pgh/"
+      ]
+    },
+    {
+      "task": "从一个可验收任务开始，而不是一组 Agent",
+      "scene": "个人搭建、多助手传话、第二大脑",
+      "willingness": "有人想分工，但建议者让他们先做一件能判断结果的事。",
+      "friction": "设置时间、集成维护、人变成传话筒，以及已有工具已经覆盖。",
+      "condition": "一个任务、一组真实回归例子、写操作和对外发送分开授权。",
+      "hypothesis": true,
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u6ikki1ud29/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/"
+      ]
+    }
+  ],
+  "scope_line": "25 条人工审核帖 · 29 条有原文的引用 · 审核帖日期 2026-12-11 至 2026-12-17 · 样本集中在 AI_Agents，不是消费者总体。",
+  "decisions": [
+    {
+      "title": "先做可核对的草稿",
+      "claim": "草稿可以交，发出去之前仍要人看。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+        "post:1ym2z7l"
+      ]
+    },
+    {
+      "title": "付款和发送放到模型外面",
+      "claim": "填购物车可以交，付款不交给模型。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+        "post:1ym9a6l"
+      ]
+    },
+    {
+      "title": "记错了要能找到来源",
+      "claim": "记错的结论如果没出处，就删不掉。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "post:1yirvji"
+      ]
+    },
+    {
+      "title": "权限跟任务和终稿走",
+      "claim": "对内和对外发送，不是同一权限。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+        "post:1ykmgq7"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "name": "行政草稿的委托者",
+      "situation": "已经用助手改投诉信、抽文档、整理会议记录。",
+      "job": "把重复表达和抽取交出去，发送前自己看一眼。",
+      "alternative": "自己写；或只用助手改写，不让它发送。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+        "post:1ym2z7l"
+      ],
+      "stage": "gate",
+      "stuck": "发出去之前仍要自己看",
+      "now": "已经用来改投诉信、抽文档"
+    },
+    {
+      "name": "重复流程的监督者",
+      "situation": "供应商文件、预约、跨工具写入。代理报成功时，缺的那一项可能没人看见。",
+      "job": "盯住该到的东西，并对没发生的事负责。",
+      "alternative": "只读、手工对账，或干脆不部署会修改数据的代理。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+        "post:1yk0aj3",
+        "post:1yjr2yk"
+      ],
+      "stage": "check",
+      "stuck": "不核对，就不敢让它改数据",
+      "now": "只读，或不部署会写的代理"
+    },
+    {
+      "name": "自建系统的早期采用者",
+      "situation": "想接邮件、日历和聊天，同时控制订阅、API Key 和数据放在谁的机器上。",
+      "job": "用可接受的成本和数据控制，把助手接进已经在用的入口。",
+      "alternative": "定时脚本、已经在用的 Claude，或不把收件箱交给云端。",
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+        "post:1ylmkrx",
+        "post:1yjv765",
+        "post:1yigzyv"
+      ],
+      "stage": "line",
+      "stuck": "不把收件箱和无限权限交给云",
+      "now": "用脚本、已有工具，或自己的机器"
+    }
+  ],
+  "problems": [
+    {
+      "id": "verify",
+      "title": "执行结果无法核对",
+      "short": "无法核对",
+      "mechanism": "静默失败",
+      "severity": "高",
+      "solvability": "可解",
+      "impact": "写入返回成功但没有落地，文档悄悄过时，缺件被报成全部完成。人只好继续抽查，或不敢部署会修改的代理。",
+      "evidence_refs": [
+        "post:1yjr2yk",
+        "post:1yk0aj3",
+        "post:1yjtv5p",
+        "post:1yl8wk5",
+        "post:1ym2z7l",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/"
+      ]
+    },
+    {
+      "id": "money",
+      "title": "付款和对外发送没有模型外的边界",
+      "short": "付款边界",
+      "mechanism": "迫使人工兜底",
+      "severity": "高",
+      "solvability": "可解",
+      "impact": "买错规格、重复下单或把承诺发出去。能继续用的人把最后一下点击留在自己手里。",
+      "evidence_refs": [
+        "post:1ym9a6l",
+        "post:1ylqs0n",
+        "post:1yjkwxb",
+        "post:1ym7q0f",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/i_built_a_personal_ai_assistant_that_actually/19u7hylrr34w3/"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "错误记忆删不掉，出处会消失",
+      "short": "记忆删不掉",
+      "mechanism": "静默失败",
+      "severity": "高",
+      "solvability": "难解",
+      "impact": "错误来源被折进用户自己的记忆后，再删网站也找不到该撤回的结论。旧的失败教训还会套到条件已经变了的新任务上。",
+      "evidence_refs": [
+        "post:1yirvji",
+        "post:1yi3qt0",
+        "post:1yjr8qq",
+        "post:1ymyqiz",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/which_ai_assistant_would_you_recommand_for_my/19u958mli00rp/"
+      ]
+    },
+    {
+      "id": "permission",
+      "title": "权限不随参数和终稿收紧",
+      "short": "权限过粗",
+      "mechanism": "迫使人工兜底",
+      "severity": "高",
+      "solvability": "可解",
+      "impact": "整段会话放开之后，内部发送和对外发送共用一个工具名。readOnlyHint 只是服务端自己的声明。",
+      "evidence_refs": [
+        "post:1ykmgq7",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/"
+      ]
+    },
+    {
+      "id": "increment",
+      "title": "相对已有工具缺少可验收的增量",
+      "short": "缺少增量",
+      "mechanism": "直接弃用",
+      "severity": "中",
+      "solvability": "难解",
+      "impact": "定时脚本、已经在用的 Claude，或干脆不把收件箱交出去，就被说成够用。全能清单本身不构成切换理由。",
+      "evidence_refs": [
+        "post:1yj2gde",
+        "post:1yigzyv",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+        "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tz2eniar4ow/"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "写后回读、幂等和预期清单",
+      "mechanism": "核对的是系统里的结果和应当到达的清单，不是代理自己说的成功。",
+      "problem_ids": [
+        "verify"
+      ],
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/"
+      ],
+      "id": "readback",
+      "short": "写后回读"
+    },
+    {
+      "title": "审批门绑定终稿",
+      "mechanism": "金额、收款方和措辞有变，旧的批准作废。确认内容由支付或发送系统生成。",
+      "problem_ids": [
+        "money",
+        "permission"
+      ],
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/"
+      ],
+      "id": "gate",
+      "short": "审批绑终稿"
+    },
+    {
+      "title": "限额放在模型外面",
+      "mechanism": "单次虚拟卡、商户锁定，或人自己按下付款。上限不写在提示词里。",
+      "problem_ids": [
+        "money"
+      ],
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/"
+      ],
+      "id": "cap",
+      "short": "限额在模型外"
+    },
+    {
+      "title": "记忆带来源，删除要留得住追溯",
+      "mechanism": "事实、推断和过期教训分开。失败教训带上条件和工具版本，而不是变成永久禁令。",
+      "problem_ids": [
+        "memory"
+      ],
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+        "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u5xylai7pgh/"
+      ],
+      "id": "memory",
+      "short": "记忆带来源"
+    },
+    {
+      "title": "先做一个能验收的任务",
+      "mechanism": "用真实任务的回归集判断值不值得换，而不是比较功能表。",
+      "problem_ids": [
+        "increment"
+      ],
+      "evidence_refs": [
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/"
+      ],
+      "id": "onetask",
+      "short": "先做能验收的一件事"
+    }
+  ],
+  "commercial": [
+    {
+      "title": "自己的机器，还是别人的云",
+      "observed": "有人要求助手跑在自己的机器上，也有人拒绝把收件箱交给云。本地产品帖是自荐。",
+      "inference": "数据控制是留下的条件。样本没有价格。",
+      "evidence_refs": [
+        "post:1yjr8qq",
+        "post:1yigzyv",
+        "post:1ymak7t"
+      ],
+      "left": "本地自控",
+      "right": "云端托管",
+      "lean": "left"
+    },
+    {
+      "title": "订阅、API 与自带 Key",
+      "observed": "有人同时在问独立 Key、预算上限，以及哪份订阅值得为编程和本机事务付费。没有成交价。",
+      "inference": "两边都有人问。看不出该收订阅还是收额度。",
+      "evidence_refs": [
+        "post:1yjv765",
+        "post:1yn28ls"
+      ],
+      "left": "自带 Key 控预算",
+      "right": "固定订阅",
+      "lean": "both"
+    },
+    {
+      "title": "基础循环会被免费功能追上",
+      "observed": "一位作者披露：自己的框架有一部分十天后被免费功能覆盖，准备留下的是真实任务回归集。",
+      "inference": "通用循环不宜当收费主体。这是策略判断，不是收入。",
+      "evidence_refs": [
+        "post:1ymudjv",
+        "comment:https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/"
+      ],
+      "left": "通用循环易被免费追平",
+      "right": "自有任务沉淀",
+      "lean": "right"
+    }
+  ],
+  "heat_labels": {
+    "1ym2z7l": "日常省时",
+    "1yl8wk5": "任务还不可靠",
+    "1yirvji": "记忆删不掉"
+  },
+  "delegation": {
+    "stages": [
+      {
+        "id": "release",
+        "name": "完全放手",
+        "tasks": "草稿改写 / 比价 / 填购物车"
+      },
+      {
+        "id": "check",
+        "name": "需核对执行",
+        "tasks": "跨工具写入 / 同步"
+      },
+      {
+        "id": "gate",
+        "name": "人工审批门",
+        "tasks": "对外发送 / 改终稿"
+      },
+      {
+        "id": "line",
+        "name": "明确红线",
+        "tasks": "直接付款 / 无上限权限"
+      }
+    ]
+  }
+}

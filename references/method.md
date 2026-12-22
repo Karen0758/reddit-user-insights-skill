@@ -28,3 +28,5 @@ config.json 示例，可更换所有关键词、社区和规则。
 评论仅取研究日期内的数据，不能称为原帖终生全量评论。归档评论数与取得的评论条数分别保留。互动字段可能有约36小时更新滞后，热度按评论数降序，同数按score排序。
 
 [Arctic Shift官方API文档](https://github.com/ArthurHeitmann/arctic_shift/blob/master/api/README.md)，2026-12-15核对。无可用性保证，全文检索实现可能变化，脚本不依赖其语义。基础Client支持ID批量核验和缓存。每次成功响应保存URL、获取时间与原始字段，缓存支持离线复算。
+
+采集脚本写出的 report.html 由 `scripts/insight_report.py` 渲染。结构化字段、编码和词频规则见 [洞察报告结构](insight-schema.md)。自动页里的主题和立场是规则计数；要写成研究发现，必须另附人工编码和叙事，且每条依据都能在原文里找到。

@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "method": "人工主编码，每条只标一个主要言语行为：提问求证、问题抱怨、方案推荐、条件性采用、正面经验、反证、其他。依据片段必须是标题、已保存正文或评论正文的连续子串。自荐或利益相关单独标记，不把它当成立场，也不把自述数字当成已核实事实。这不是情绪分类，也不能外推到未引用的评论。",
+  "stances": [
+    "提问求证",
+    "问题抱怨",
+    "方案推荐",
+    "条件性采用",
+    "正面经验",
+    "反证",
+    "其他"
+  ],
+  "units": [
+    {
+      "ref": "post:1ym2z7l",
+      "stance": "提问求证",
+      "evidence": "I'm curious to know which AI tools"
+    },
+    {
+      "ref": "post:1yl8wk5",
+      "stance": "提问求证",
+      "evidence": "I'm trying to find the gaps"
+    },
+    {
+      "ref": "post:1yjr2yk",
+      "stance": "提问求证",
+      "evidence": "what would you need to see before you remove human approval"
+    },
+    {
+      "ref": "post:1ym9a6l",
+      "stance": "提问求证",
+      "evidence": "so where's your line?"
+    },
+    {
+      "ref": "post:1yk0aj3",
+      "stance": "提问求证",
+      "evidence": "The part I keep coming back to is the work it never notices"
+    },
+    {
+      "ref": "post:1ylqs0n",
+      "stance": "提问求证",
+      "evidence": "I'm wondering if that has changed"
+    },
+    {
+      "ref": "post:1ylmkrx",
+      "stance": "提问求证",
+      "evidence": "looking for advice"
+    },
+    {
+      "ref": "post:1yjr8qq",
+      "stance": "方案推荐",
+      "evidence": "you should own the box it runs on"
+    },
+    {
+      "ref": "post:1yirvji",
+      "stance": "问题抱怨",
+      "evidence": "the bad info stuck around"
+    },
+    {
+      "ref": "post:1yi3qt0",
+      "stance": "提问求证",
+      "evidence": "Which do you prefer in real use"
+    },
+    {
+      "ref": "post:1yjkwxb",
+      "stance": "方案推荐",
+      "evidence": "keep that strict behavior for price changes"
+    },
+    {
+      "ref": "post:1yk0dj7",
+      "stance": "正面经验",
+      "evidence": "I stopped being the messenger"
+    },
+    {
+      "ref": "post:1yjtv5p",
+      "stance": "方案推荐",
+      "evidence": "Here's how I hunt those failures"
+    },
+    {
+      "ref": "post:1ym7q0f",
+      "stance": "方案推荐",
+      "evidence": "personal assistant where everyone gets"
+    },
+    {
+      "ref": "post:1ymyqiz",
+      "stance": "提问求证",
+      "evidence": "Which AI assistant would you recommand"
+    },
+    {
+      "ref": "post:1ym9l52",
+      "stance": "提问求证",
+      "evidence": "Claude or ChatGPT?"
+    },
+    {
+      "ref": "post:1yjv765",
+      "stance": "提问求证",
+      "evidence": "subscriptions vs API"
+    },
+    {
+      "ref": "post:1ymak7t",
+      "stance": "方案推荐",
+      "evidence": "without the data harvesting"
+    },
+    {
+      "ref": "post:1ymudjv",
+      "stance": "方案推荐",
+      "evidence": "What I'd cut, what I'm keeping"
+    },
+    {
+      "ref": "post:1yk03dk",
+      "stance": "提问求证",
+      "evidence": "Comparing AI personal assistants"
+    },
+    {
+      "ref": "post:1yj2gde",
+      "stance": "提问求证",
+      "evidence": "What can I do with Muse"
+    },
+    {
+      "ref": "post:1ykmgq7",
+      "stance": "提问求证",
+      "evidence": "How do you scope MCP tool permissions"
+    },
+    {
+      "ref": "post:1yn28ls",
+      "stance": "提问求证",
+      "evidence": "worth paying for right now"
+    },
+    {
+      "ref": "post:1ylhtf6",
+      "stance": "提问求证",
+      "evidence": "what would you change or replace"
+    },
+    {
+      "ref": "post:1yigzyv",
+      "stance": "提问求证",
+      "evidence": "Are there any open source equivalents"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u74kppiv38h/",
+      "stance": "正面经验",
+      "evidence": "helped a lot with complaint emails"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u7jbvwi3jms/",
+      "stance": "条件性采用",
+      "evidence": "I still prefer having a human review"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/where_are_ai_agents_actually_saving_people_time/19u8qs90u290i/",
+      "stance": "方案推荐",
+      "evidence": "bounded, repeatable work"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5aud0rpfcz/",
+      "stance": "问题抱怨",
+      "evidence": "The blocker is trust"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u59yt4jg937/",
+      "stance": "问题抱怨",
+      "evidence": "got stuck on confirming the same 3 time slots"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yl8wk5/what_task_would_you_happily_hand_to_an_ai_agent/19u5a0vistxxe/",
+      "stance": "问题抱怨",
+      "evidence": "The failure is silent staleness"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u1z5y49rpep/",
+      "stance": "方案推荐",
+      "evidence": "an idempotency key on every action"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yk0aj3/if_you_gave_an_ai_agent_a_recurring_job_what_did/19u2v8ru2o875/",
+      "stance": "方案推荐",
+      "evidence": "count against an expected list"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yjr2yk/what_stops_you_from_letting_your_agent_act/19u207gwhk76t/",
+      "stance": "反证",
+      "evidence": "I still never deployed any agent that can modify anything"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7lskwnsfk4/",
+      "stance": "条件性采用",
+      "evidence": "single-use virtual card with a hard limit"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7mzaehlnsx/",
+      "stance": "条件性采用",
+      "evidence": "no payments at all"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ylqs0n/has_anyone_actually_let_an_ai_agent_buy_something/19u6fo8gcmeat/",
+      "stance": "条件性采用",
+      "evidence": "clicking checkout myself takes five seconds"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9a6l/where_do_you_draw_the_line_when_an_ai_agent_can/19u7puefrhjno/",
+      "stance": "方案推荐",
+      "evidence": "rendered by the system doing the payment, not summarized by the agent"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym9l52/claude_or_chatgpt/19u7mgl8bp7ut/",
+      "stance": "方案推荐",
+      "evidence": "whether it can actually see your gmail and calendar",
+      "commercial": "disclosure, i'm working on iris"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ymyqiz/which_ai_assistant_would_you_recommand_for_my/19u958mli00rp/",
+      "stance": "方案推荐",
+      "evidence": "I would test tone before features"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yirvji/i_deleted_a_bad_source_from_5_ai_memory_tools_in/19tzlrc3hcode/",
+      "stance": "问题抱怨",
+      "evidence": "the provenance was already gone at write time"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yi3qt0/should_an_agent_remember_its_failures_or_start/19ty43iapprno/",
+      "stance": "方案推荐",
+      "evidence": "start each task with clean working context"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u5xylai7pgh/",
+      "stance": "条件性采用",
+      "evidence": "write access only to specific places"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/ClaudeAI/comments/1ylhtf6/my_planned_second_brain_setup_what_would_you/19u6ikki1ud29/",
+      "stance": "方案推荐",
+      "evidence": "I'd start with three"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u45vprryeip/",
+      "stance": "方案推荐",
+      "evidence": "Task-bound grants, short expiry",
+      "commercial": "Disclosure: this is the problem I'm building TrustStep"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ykmgq7/how_do_you_scope_mcp_tool_permissions_per_task/19u465cpbigw2/",
+      "stance": "方案推荐",
+      "evidence": "readOnlyHint is set by whoever wrote the server"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yjkwxb/when_should_an_edit_cancel_a_human_approval_i/19u1il4bd51ls/",
+      "stance": "条件性采用",
+      "evidence": "I'd block it"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ym7q0f/i_built_a_personal_ai_assistant_that_actually/19u7hylrr34w3/",
+      "stance": "条件性采用",
+      "evidence": "the \"asks before it acts\" part is the right call"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ylmkrx/building_my_first_personal_ai_agent_system/19u66fy4h18f9/",
+      "stance": "方案推荐",
+      "evidence": "start with one agent not four"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1ymudjv/postmortem_i_spent_a_month_building_a_personal/19u8u9z28r80z/",
+      "stance": "方案推荐",
+      "evidence": "a regression set rather than the harness"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yj2gde/what_can_i_do_with_muse_that_i_cant_do_with_claude/19u0eggfi4db5/",
+      "stance": "反证",
+      "evidence": "not much point switching just for a longer feature list"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tyzq61v8ih0/",
+      "stance": "反证",
+      "evidence": "a python script on a cronjob couldn't do"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/19tz2eniar4ow/",
+      "stance": "反证",
+      "evidence": "not insane enough to give a cloud agent the keys"
+    },
+    {
+      "ref": "comment:https://www.reddit.com/r/AI_Agents/comments/1yk03dk/comparing_ai_personal_assistants/19u2ko3x072tg/",
+      "stance": "方案推荐",
+      "evidence": "disclosure that i'm building iris",
+      "commercial": "disclosure that i'm building iris"
+    }
+  ]
+}
