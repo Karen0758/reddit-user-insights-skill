@@ -158,8 +158,12 @@ class Render(unittest.TestCase):
             html = (out / "report.html").read_text(encoding="utf-8")
             again = insight_report.render_html(doc, ["report.html", "insight.json"])
             self.assertEqual(html, again)
-            for needle in ["#FCFBF5", "#EFC103", "#547D39", "#263B2B", 'data-kpi="reviewed_posts"', 'data-value="25"', 'data-value="763"', "高频可解", "mountainsofchristmas-700.woff2", "香萃刻宋"]:
+            for needle in ["#FCFBF5", "#EFC103", "#547D39", "#263B2B", 'data-kpi="reviewed_posts"', 'data-value="25"', 'data-value="763"', "高频可解", "Iowan Old Style", "PingFang SC", "tabular-nums", "Noto Serif CJK SC", 'class="idx">01', "<code>readOnlyHint</code>", "Field Notes · User Insights"]:
                 self.assertIn(needle, html)
+            self.assertNotIn("mountainsofchristmas", html)
+            self.assertNotIn("香萃刻宋", html)
+            self.assertNotIn("Mountains of Christmas", html)
+            self.assertNotIn("@font-face", html)
             self.assertNotIn('data-count="0"', html)
             self.assertNotIn("可以带着走的阅读", html)
             self.assertNotIn('class="quad"', html)
@@ -176,6 +180,8 @@ class Render(unittest.TestCase):
             self.assertNotIn("futurebeyondscars", html)
             self.assertNotIn("backdrop-filter", html)
             self.assertIn("https://www.reddit.com/r/AI_Agents/comments/1ym2z7l/", html)
+            self.assertNotIn("<code>AI</code>", html)
+            self.assertIn("<code>r/AI_Agents</code>", html)
             self.assertTrue((out / "assets" / "yangtao-cat.png").exists())
             saved = json.loads((out / "insight.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["kpis"], doc["kpis"])

@@ -2,6 +2,7 @@
 """Render a self-contained Yangtao-styled insight report from source data."""
 import argparse
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -18,79 +19,85 @@ from insight_model import (
 ROOT = Path(__file__).resolve().parent
 ASSET = ROOT / "assets" / "yangtao-cat.png"
 TEMPLATE_STYLE = r"""
-@font-face{font-family:YangtaoSong;src:local("Xiangcui Kesong"),local("香萃刻宋"),local("香萃刻宋（目前最新版）");font-weight:400;font-display:swap}
-@font-face{font-family:Mountains;src:url("assets/fonts/mountainsofchristmas-700.woff2") format("woff2"),local("Mountains of Christmas"),local("MountainsofChristmas");font-weight:700;font-style:normal;font-display:swap}
-:root{--paper:#FCFBF5;--yellow:#EFC103;--green:#547D39;--leaf:#BDD27E;--pulp:#FEFDB9;--ink:#263B2B;--outline:#80802D;--line:#dfe4d9;--muted:#3E5340;--card:#fff}
+:root{--paper:#FCFBF5;--yellow:#EFC103;--green:#547D39;--leaf:#BDD27E;--pulp:#FEFDB9;--ink:#263B2B;--outline:#80802D;--line:#dfe4d9;--muted:#526354;--card:#fff;--serif:"Iowan Old Style","Palatino Linotype","Georgia","Noto Serif","Liberation Serif","Songti SC","Hiragino Mincho ProN","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Noto Sans",sans-serif;--num:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);letter-spacing:.015em;text-rendering:optimizeLegibility;overflow-wrap:break-word}
 a{color:var(--green)}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .skip{position:absolute;left:12px;top:-48px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:5}
 .skip:focus{top:12px}
-main{max-width:1320px;margin:0 auto;padding:28px 28px 80px}
-.en{font-family:Mountains,Georgia,"Times New Roman",serif;font-weight:700;color:var(--green);letter-spacing:.01em}
-h1,h2,h3{font-family:YangtaoSong,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;font-weight:400;line-height:1.22}
-h1{font-size:clamp(36px,3.6vw,52px);margin:0 0 8px}
-h2{font-size:clamp(28px,2.4vw,36px);margin:0}
-h3{font-size:22px;margin:0 0 8px}
-p{margin:8px 0}
-.mast{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 20px;align-items:center;padding:16px 22px;border:1px solid #e4e2c8;border-radius:18px;background:linear-gradient(105deg,#fff6cc 0%,#fcfbf5 52%,#f4f7ec 100%)}
+main{max-width:1320px;margin:0 auto;padding:28px 28px 80px;min-width:0}
+code,.mono{font-family:var(--mono);font-size:.9em;letter-spacing:0;font-weight:500}
+.eyebrow{margin:0 0 8px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);line-height:1.4}
+.idx{font-family:var(--serif);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-weight:600;letter-spacing:.08em;color:#6d8a62;line-height:1}
+h1,h2,h3,.judgment{font-family:var(--serif);font-weight:600;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.24;letter-spacing:-.015em;margin:0 0 8px}
+h2{font-size:26px;line-height:1.3;letter-spacing:-.01em;margin:0}
+h3{font-size:17px;font-weight:600;line-height:1.38;letter-spacing:.01em;margin:0 0 8px}
+p{margin:8px 0;max-width:68ch}
+.mast{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 20px;align-items:center;padding:18px 22px;border:1px solid #e4e2c8;border-radius:18px;background:linear-gradient(105deg,#fff6cc 0%,#fcfbf5 52%,#f4f7ec 100%)}
 .mascot{width:84px;height:84px;object-fit:contain;mix-blend-mode:multiply}
-.question{margin:0;max-width:68ch;color:var(--muted);font-size:15px}
+.question{margin:0;max-width:68ch;color:var(--muted);font-size:15px;line-height:1.7;letter-spacing:.015em}
 .mast-side{grid-column:1 / -1;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.meta span,.pill,.chip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+.meta span,.pill,.chip{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.01em;line-height:1.45}
 .nav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0;padding:0;list-style:none}
-.nav a{color:var(--ink);text-decoration:none;font-size:13px}
+.nav a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.01em}
 .nav a:hover{color:var(--green)}
-.scope{margin:14px 2px 0;color:var(--muted);font-size:13px}
-section{margin:34px 0}
-.section-kicker{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
-.section-kicker .en{font-size:22px;min-width:2.2ch}
-.judgment{font-size:clamp(22px,2.2vw,30px);line-height:1.4;margin:0 0 14px;max-width:48em}
+.scope,.caliber,.muted,blockquote footer,.source,footer{color:var(--muted);font-size:13px;line-height:1.6;letter-spacing:.01em}
+.scope{margin:16px 2px 0;max-width:68ch}
+section{margin:60px 0 0}
+.section-kicker{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.section-kicker .idx{font-size:13px;min-width:2.4ch}
+.section-kicker + p,.section-kicker + .muted{margin-top:6px}
+.judgment{font-size:clamp(20px,2vw,24px);line-height:1.45;letter-spacing:-.01em;margin:0 0 16px;max-width:68ch}
 .decisions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .card,.kpi,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
-.card,.panel{padding:16px 18px}
-.decision .en{font-size:26px;display:block;margin-bottom:4px}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.card,.panel{padding:18px 18px 16px}
+.card p,.panel p,.decision p,.evidence p,.axis p{max-width:none}
+.decision .idx{display:block;font-size:13px;margin-bottom:8px}
+.decision h3{margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
 .kpi{padding:14px 14px 12px}
-.kpi b{display:block;font-size:30px;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-.03em;line-height:1.1}
-.kpi span{display:block;margin-top:6px;font-size:13px}
-.caliber{color:var(--muted);font-size:13px;margin:10px 2px 0}
+.kpi b,.hbar b,.cellbtn,ol.ranks b,.matrix,.days-chart text,.plot text.tick{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.kpi b{display:block;font-size:30px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.kpi span{display:block;margin-top:6px;font-size:13px;line-height:1.45;letter-spacing:.01em;color:var(--muted)}
+.caliber{margin:10px 2px 0;max-width:68ch}
 .cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
 .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 dl{margin:0}
-dt{font-size:12px;color:var(--muted);margin-top:8px}
+dt{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
 dd{margin:0}
-.links{margin-top:10px;font-size:13px}
+.links{margin-top:10px;font-size:13px;line-height:1.55}
 .links a{margin-right:8px}
-.kicker{font-size:12px;letter-spacing:.04em;color:var(--green);margin:10px 0 0}
-.sheet{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.sheet th,.sheet td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
-.sheet tr:last-child td{border-bottom:0}
-.sheet th{font-size:12px;color:var(--muted);font-weight:650;background:#f7f6ef}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--green);margin:10px 0 0}
+.sheet,.plain{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sheet th,.sheet td,.plain th,.plain td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px;line-height:1.55}
+.sheet tr:last-child td,.plain tr:last-child td{border-bottom:0}
+.sheet th,.plain th{font-size:12px;color:var(--muted);font-weight:650;background:#f7f6ef;letter-spacing:.04em}
 .sheet button{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:left;cursor:pointer}
 .sheet button:hover{color:var(--green)}
+.plain td:nth-child(n+2),.plain th:nth-child(n+2){font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 .tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:#f4f1de}
 @media(min-width:800px){
   .tag,.sheet td:nth-child(2),.sheet td:nth-child(3),.sheet th:nth-child(2),.sheet th:nth-child(3){white-space:nowrap}
 }
 .spec-narrow,.map-narrow{display:none}
-.spectrum,.relation{margin:0 0 14px}
-.axis{margin:0 0 18px}
-.axis-top{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.spectrum,.relation{margin:0 0 16px}
+.axis{margin:0 0 22px}
+.axis-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;letter-spacing:.01em}
 .axis-track{position:relative;height:2px;margin:10px 0 8px;background:#d5d8c8}
 .axis-track i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#547D39}
 .slim p{margin:4px 0}
 .map-line{fill:none}
 .map-node.dim{opacity:.38}
-.hot-list{display:none;margin:8px 0 0;padding-left:18px}
+.hot-list{display:none;margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--muted)}
 .days-chart{margin-top:12px}
 .plot{position:relative}
 .plot-narrow{display:none}
-.quad-tip{position:absolute;z-index:3;max-width:280px;padding:10px 12px;background:#263B2B;color:#FCFBF5;border-radius:12px;font-size:13px;line-height:1.5;pointer-events:none;white-space:pre-line}
+.quad-tip{position:absolute;z-index:3;max-width:280px;padding:10px 12px;background:#263B2B;color:#FCFBF5;border-radius:12px;font-size:13px;line-height:1.55;letter-spacing:.01em;pointer-events:none;white-space:pre-line}
 .plot a:focus{outline:none}
 .plot a:focus circle{stroke:#263B2B;stroke-width:2.5}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
@@ -99,42 +106,46 @@ dd{margin:0}
 .track{height:8px;background:#eef0e6;border-radius:99px}
 .track i{display:block;height:100%;background:var(--green);border-radius:99px}
 .track.alt i{background:var(--outline)}
-.hbar b{font-variant-numeric:tabular-nums}
-.matrix{width:100%;border-collapse:collapse;font-size:14px}
+.hbar b{letter-spacing:-.02em}
+.matrix{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
 .matrix th,.matrix td{border-bottom:1px solid var(--line);padding:0;text-align:center}
-.matrix th:first-child,.matrix td:first-child{text-align:left}
-.cellbtn{font:inherit;color:inherit;background:transparent;border:0;width:100%;padding:10px 8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.matrix th{overflow-wrap:anywhere;padding:6px 2px;font-size:12px;line-height:1.35}
+.matrix th:first-child,.matrix td:first-child{text-align:left;font-family:var(--sans);letter-spacing:.01em}
+.cellbtn{font:inherit;color:inherit;background:transparent;border:0;width:100%;padding:10px 8px;cursor:pointer}
 .cellbtn:hover{background:#f7f6ef}
 .days{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
 .days .chip b{font-weight:650}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 ol.ranks{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}
-ol.ranks li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;break-inside:avoid}
-.badge{font-size:11px;background:var(--pulp);border-radius:999px;padding:0 6px}
+ol.ranks li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:14px;line-height:1.5}
+ol.ranks code{font-size:.92em}
+.badge{font-size:11px;background:var(--pulp);border-radius:999px;padding:0 6px;letter-spacing:.04em}
 svg{width:100%;height:auto;display:block}
-svg text{fill:var(--ink);font-family:"Source Han Sans SC","Noto Sans SC","WenQuanYi Micro Hei",sans-serif}
+svg text{fill:var(--ink);font-family:var(--sans);letter-spacing:.01em}
+svg text.tick,svg text.num,svg tspan.num{font-family:var(--num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.02em}
 .cloud{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:280px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;margin:0 0 8px;line-height:1.5}
 .swatch{width:9px;height:9px;display:inline-block;margin-right:5px;border-radius:99px;vertical-align:middle}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
 input,select,button.reset{font:inherit;border:1px solid var(--outline);background:#fff;color:var(--ink);padding:8px 10px;border-radius:10px}
 input{min-width:min(100%,220px);flex:1}
 button.reset{cursor:pointer}
-.evidence{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
-.evidence h3{font-size:18px}
-.evidence h3 a{color:inherit;text-decoration:none}
+.evidence{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.evidence h3{font-size:17px;margin:10px 0 6px;overflow-wrap:anywhere}
+.evidence h3 a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
 .evidence h3 a:hover{text-decoration:underline}
-.body{white-space:pre-wrap}
+.body{white-space:pre-wrap;max-width:68ch}
 details summary{cursor:pointer;color:var(--green)}
-blockquote{margin:8px 0;padding:2px 0 2px 12px;border-left:3px solid var(--green)}
-blockquote p{margin:0}
-.muted{color:var(--muted)}
+blockquote{margin:10px 0;padding:2px 0 2px 12px;border-left:3px solid var(--green)}
+blockquote p{margin:0;max-width:68ch}
+blockquote footer{margin-top:6px}
 .flag{background:#f6e2c2;border-radius:999px;padding:1px 8px;font-size:12px}
-footer{color:var(--muted);font-size:13px;margin-top:20px}
+footer{margin-top:28px}
 [hidden]{display:none !important}
 @media(max-width:980px){
   .mast,.decisions,.cards-3,.cards-2,.pair,.words,.kpis{grid-template-columns:1fr 1fr}
   .mast{grid-template-columns:72px 1fr}
+  h2{font-size:24px}
 }
 @media(max-width:700px){
   main{padding:16px 14px 48px}
@@ -143,7 +154,8 @@ footer{color:var(--muted);font-size:13px;margin-top:20px}
   .plot-narrow,.spec-narrow,.map-narrow,.hot-list{display:block}
   .kpis{grid-template-columns:1fr 1fr}
   .mascot{width:64px;height:64px}
-  h1{font-size:32px}
+  section{margin-top:48px}
+  h1{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -252,6 +264,17 @@ if(plot&&tip){
 }
 apply();
 """
+
+TECH_RE = re.compile(r"(r/[A-Za-z0-9_]+|\b[a-z]+[A-Z][A-Za-z0-9]*\b)")
+
+
+def mark_tech(value):
+    return TECH_RE.sub(r"<code>\1</code>", esc(value))
+
+
+def _ord(index):
+    return str(index).zfill(2)
+
 
 def _json(data):
     return json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
@@ -410,7 +433,7 @@ def _legend(bubbles):
         if bubble["subreddit"] not in names:
             names.append(bubble["subreddit"])
     return "".join(
-        '<span><i class="swatch" style="background:' + community_color(name, index) + '"></i>r/' + esc(name) + "</span>"
+        '<span><i class="swatch" style="background:' + community_color(name, index) + '"></i><code>r/' + esc(name) + "</code></span>"
         for index, name in enumerate(names)
     )
 
@@ -430,16 +453,16 @@ def _evidence_card(row):
     if row.get("truncated"):
         bits.append('<span class="pill">正文入库时被截断</span>')
     title = row["title"] if row["kind"] == "post" else (row.get("author") or "评论")
-    meta = ["r/" + row["subreddit"]]
+    meta = ["<code>r/" + esc(row["subreddit"]) + "</code>"]
     if row.get("created"):
-        meta.append(row["created"] + (" UTC" if row["kind"] == "comment" else ""))
+        meta.append(esc(row["created"] + (" UTC" if row["kind"] == "comment" else "")))
     if row.get("score") is not None:
         meta.append("score " + str(row["score"]))
     if row.get("num_comments") is not None:
         meta.append("归档评论 " + str(row["num_comments"]))
     if row.get("usable_comments") is not None:
         meta.append("可读评论 " + str(row["usable_comments"]))
-    note = '<p>' + esc(row["note"]) + "</p>" if row.get("note") else ""
+    note = "<p>" + mark_tech(row["note"]) + "</p>" if row.get("note") else ""
     commercial = '<p class="muted">披露原文：' + esc(row["commercial"]) + "</p>" if row.get("commercial") else ""
     post_link = ''
     if row.get("post_url") and row["post_url"] != row["url"]:
@@ -450,7 +473,7 @@ def _evidence_card(row):
         + '" data-commercial="' + ("1" if row.get("commercial") else "0") + '" data-problems="' + esc(" ".join(row.get("problem_ids") or [])) + '" data-solutions="' + esc(" ".join(row.get("solution_ids") or [])) + '" data-search="' + esc(search) + '">'
         + '<div class="meta">' + "".join(bits) + "</div>"
         + "<h3><a href=\"" + esc(row["url"]) + '" target="_blank" rel="noopener">' + esc(title) + "</a></h3>"
-        + '<p class="muted">' + esc(" · ".join(meta)) + "</p>" + note + commercial
+        + '<p class="muted">' + " · ".join(meta) + "</p>" + note + commercial
         + "<blockquote><p>" + esc(row["stance_evidence"]) + "</p><footer>编码依据，是原文里的连续片段</footer></blockquote>"
         + "<details><summary>展开已保存原文</summary><p class=\"body\">" + esc(row["text"]) + "</p></details>"
         + '<p class="source"><a href="' + esc(row["url"]) + '" target="_blank" rel="noopener">打开 Reddit 原文</a>' + post_link
@@ -469,10 +492,10 @@ def _finding(item):
             + ' · <a href="' + esc(evidence["url"]) + '" target="_blank" rel="noopener">原文</a>'
             + ' · <a href="#' + esc(evidence["id"]) + '">本页位置</a></footer></blockquote>'
         )
-    counter = '<div class="counter"><b>反例或限制。</b> ' + esc(item["counter"]) + "</div>" if item.get("counter") else ""
+    counter = '<div class="counter"><b>反例或限制。</b> ' + mark_tech(item["counter"]) + "</div>" if item.get("counter") else ""
     return (
         '<article class="finding"><div class="section-kicker"><span class="idx">' + esc(item["id"]) + "</span><h3>" + esc(item["title"]) + "</h3></div>"
-        + '<p class="claim">' + esc(item["claim"]) + "</p>" + counter + '<div class="quotes">' + "".join(quotes) + "</div></article>"
+        + '<p class="claim">' + mark_tech(item["claim"]) + "</p>" + counter + '<div class="quotes">' + "".join(quotes) + "</div></article>"
     )
 
 
@@ -509,7 +532,7 @@ def _coverage(doc):
     if scan.get("communities"):
         head = "<tr><th>扫描社区</th><th>抓取帖子</th><th>起点</th><th>终点</th></tr>"
         body = "".join(
-            "<tr><td>r/" + esc(item.get("name")) + "</td><td>" + esc(item.get("posts")) + "</td><td>" + esc(item.get("from")) + "</td><td>" + esc(item.get("to")) + "</td></tr>"
+            "<tr><td><code>r/" + esc(item.get("name")) + "</code></td><td>" + esc(item.get("posts")) + "</td><td>" + esc(item.get("from")) + "</td><td>" + esc(item.get("to")) + "</td></tr>"
             for item in scan["communities"]
         )
         note = esc(scan.get("note") or "")
@@ -539,7 +562,7 @@ def _ev_links(evidence):
 
 
 def _head(index, title):
-    return '<div class="section-kicker"><span class="en">' + esc(index) + "</span><h2>" + esc(title) + "</h2></div>"
+    return '<div class="section-kicker"><span class="idx">' + esc(_ord(index)) + "</span><h2>" + esc(title) + "</h2></div>"
 
 
 def _priority_svg(problems, median, compact):
@@ -550,12 +573,12 @@ def _priority_svg(problems, median, compact):
     parts = [
         '<line x1="' + str(round(cx, 1)) + '" y1="' + str(y0) + '" x2="' + str(round(cx, 1)) + '" y2="' + str(y1) + '" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/>',
         '<line x1="' + str(x0) + '" y1="' + str(round(my, 1)) + '" x2="' + str(x1) + '" y2="' + str(round(my, 1)) + '" stroke="#80802D" stroke-width="1" stroke-dasharray="3 6"/>',
-        '<text x="' + str(round(cx, 1)) + '" y="16" text-anchor="middle" font-size="12" fill="#3E5340">提及帖数</text>',
-        '<text x="' + str(round((x0 + cx) / 2, 1)) + '" y="' + str(layout["height"] - 16) + '" text-anchor="middle" font-size="13" fill="#3E5340">难解</text>',
-        '<text x="' + str(round((cx + x1) / 2, 1)) + '" y="' + str(layout["height"] - 16) + '" text-anchor="middle" font-size="13" fill="#3E5340">可解</text>',
+        '<text x="' + str(round(cx, 1)) + '" y="16" text-anchor="middle" font-size="12" fill="#526354">提及帖数</text>',
+        '<text x="' + str(round((x0 + cx) / 2, 1)) + '" y="' + str(layout["height"] - 16) + '" text-anchor="middle" font-size="13" fill="#526354">难解</text>',
+        '<text x="' + str(round((cx + x1) / 2, 1)) + '" y="' + str(layout["height"] - 16) + '" text-anchor="middle" font-size="13" fill="#526354">可解</text>',
     ]
     for count, tick_y in layout["ticks"]:
-        parts.append('<text x="' + str(round(cx - 8, 1)) + '" y="' + str(round(tick_y + 4, 1)) + '" text-anchor="end" font-size="11" fill="#80802D">' + str(count) + "</text>")
+        parts.append('<text class="tick" x="' + str(round(cx - 8, 1)) + '" y="' + str(round(tick_y + 4, 1)) + '" text-anchor="end" font-size="11" fill="#80802D">' + str(count) + "</text>")
     for mark in layout["marks"]:
         lines = []
         for index, line in enumerate(mark["lines"]):
@@ -597,15 +620,15 @@ def _spectrum_svg(stages, segments, compact=False):
         names = by_stage.get(stage["id"], [])
         parts.append('<circle cx="' + str(round(x, 1)) + '" cy="' + str(round(y, 1)) + '" r="7" fill="' + ("#EFC103" if names else "#FCFBF5") + '" stroke="#547D39" stroke-width="2"/>')
         if compact:
-            parts.append('<text x="56" y="' + str(round(y - 6, 1)) + '" font-size="15" fill="#263B2B">' + esc(stage["name"]) + "</text>")
-            parts.append('<text x="56" y="' + str(round(y + 14, 1)) + '" font-size="12" fill="#3E5340">' + esc(stage.get("tasks") or "") + "</text>")
+            parts.append('<text x="56" y="' + str(round(y - 6, 1)) + '" font-size="15" font-weight="600" fill="#263B2B">' + esc(stage["name"]) + "</text>")
+            parts.append('<text x="56" y="' + str(round(y + 14, 1)) + '" font-size="12" fill="#526354">' + esc(stage.get("tasks") or "") + "</text>")
             if names:
                 parts.append('<text x="56" y="' + str(round(y + 32, 1)) + '" font-size="12" fill="#547D39">' + esc("、".join(names)) + "</text>")
         else:
             if names:
                 parts.append('<text x="' + str(round(x, 1)) + '" y="28" text-anchor="middle" font-size="13" fill="#547D39">' + esc("、".join(names)) + "</text>")
-            parts.append('<text x="' + str(round(x, 1)) + '" y="62" text-anchor="middle" font-size="16" fill="#263B2B">' + esc(stage["name"]) + "</text>")
-            parts.append('<text x="' + str(round(x, 1)) + '" y="112" text-anchor="middle" font-size="12" fill="#3E5340">' + esc(stage.get("tasks") or "") + "</text>")
+            parts.append('<text x="' + str(round(x, 1)) + '" y="62" text-anchor="middle" font-size="16" font-weight="600" fill="#263B2B">' + esc(stage["name"]) + "</text>")
+            parts.append('<text x="' + str(round(x, 1)) + '" y="112" text-anchor="middle" font-size="12" fill="#526354">' + esc(stage.get("tasks") or "") + "</text>")
     klass = "spec-narrow" if compact else "spec-wide"
     return '<svg class="' + klass + '" viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="任务放手梯度，从完全放手到明确红线">' + "".join(parts) + "</svg>"
 
@@ -633,9 +656,9 @@ def _map_svg(problems, solutions, compact=False):
         parts.append(
             '<a class="map-node" href="#evidence" data-filter-problem="' + esc(item["id"]) + '" data-links="' + esc(" ".join(sol["id"] for sol in solutions if item["id"] in sol["problem_ids"])) + '" data-tip="' + esc(item["impact"]) + '" tabindex="0">'
             + '<rect x="8" y="' + str(round(y + 8, 1)) + '" width="' + str(left_w) + '" height="' + str(round(gap - 16, 1)) + '" fill="#FCFBF5" fill-opacity="0.01"/>'
-            + '<text x="12" y="' + str(round(cy - 6, 1)) + '" font-size="14" fill="#263B2B">' + esc(label) + "</text>"
+            + '<text x="12" y="' + str(round(cy - 6, 1)) + '" font-size="14" font-weight="600" fill="#263B2B">' + esc(label) + "</text>"
             + '<rect x="12" y="' + str(round(cy + 4, 1)) + '" width="' + str(bar) + '" height="5" fill="#547D39"/>'
-            + '<text x="' + str(16 + bar) + '" y="' + str(round(cy + 10, 1)) + '" font-size="11" fill="#3E5340">' + str(item["posts"]) + " 帖 · " + esc(item["mechanism"]) + "</text></a>"
+            + '<text x="' + str(16 + bar) + '" y="' + str(round(cy + 10, 1)) + '" font-size="11" fill="#526354"><tspan class="num">' + str(item["posts"]) + "</tspan> 帖 · " + esc(item["mechanism"]) + "</text></a>"
         )
     for index, item in enumerate(solutions):
         y = top + index * gap
@@ -643,7 +666,7 @@ def _map_svg(problems, solutions, compact=False):
         centers_r.append((item, cy))
         parts.append(
             '<a class="map-node" href="#evidence" data-filter-solution="' + esc(item["id"]) + '" data-links="' + esc(" ".join(item["problem_ids"])) + '" data-tip="' + esc(item["mechanism"]) + '" tabindex="0">'
-            + '<text x="' + str(right_x) + '" y="' + str(round(cy + 4, 1)) + '" font-size="14" fill="#263B2B">' + esc(item.get("short") or item["title"]) + "</text></a>"
+            + '<text x="' + str(right_x) + '" y="' + str(round(cy + 4, 1)) + '" font-size="14" font-weight="600" fill="#263B2B">' + esc(item.get("short") or item["title"]) + "</text></a>"
         )
     lines = []
     lookup = {item["id"]: centers_l[index] for index, item in enumerate(problems)}
@@ -672,21 +695,21 @@ def _day_svg(days):
         y = 96 - bar_h
         color = "#EFC103" if day["posts"] == peak else "#547D39"
         bars.append('<rect x="' + str(round(x, 1)) + '" y="' + str(round(y, 1)) + '" width="' + str(round(gap * 0.62, 1)) + '" height="' + str(round(bar_h, 1)) + '" fill="' + color + '"/>')
-        bars.append('<text x="' + str(round(x + gap * 0.31, 1)) + '" y="112" text-anchor="middle" font-size="11" fill="#3E5340">' + esc(day["date"][5:]) + "</text>")
-        bars.append('<text x="' + str(round(x + gap * 0.31, 1)) + '" y="' + str(round(y - 4, 1)) + '" text-anchor="middle" font-size="11" fill="#263B2B">' + str(day["posts"]) + "</text>")
+        bars.append('<text class="num" x="' + str(round(x + gap * 0.31, 1)) + '" y="112" text-anchor="middle" font-size="11" fill="#526354">' + esc(day["date"][5:]) + "</text>")
+        bars.append('<text class="num" x="' + str(round(x + gap * 0.31, 1)) + '" y="' + str(round(y - 4, 1)) + '" text-anchor="middle" font-size="11" fill="#263B2B">' + str(day["posts"]) + "</text>")
     return '<svg class="days-chart" viewBox="0 0 ' + str(width) + " " + str(height) + '" role="img" aria-label="审核帖按日期的分布，最高的一天用杨桃黄标出">' + "".join(bars) + "</svg>"
 
 
 def _tradeoff(item):
     if not item.get("left") or not item.get("right"):
-        return '<article class="card"><h3>' + esc(item["title"]) + "</h3><p>" + esc(item["observed"]) + "</p><p>" + esc(item["inference"]) + "</p></article>"
+        return '<article class="card"><h3>' + esc(item["title"]) + "</h3><p>" + mark_tech(item["observed"]) + "</p><p>" + mark_tech(item["inference"]) + "</p></article>"
     spot = {"left": "12%", "right": "82%", "both": "47%"}.get(item.get("lean") or "", "")
     mark = '<i style="left:' + spot + '"></i>' if spot else ""
     return (
         '<div class="axis"><div class="axis-top"><b>' + esc(item["left"]) + "</b><b>" + esc(item["right"]) + "</b></div>"
         + '<div class="axis-track">' + mark + "</div>"
-        + '<p><span class="kicker">样本</span> ' + esc(item["observed"]) + "</p>"
-        + '<p><span class="kicker">推导</span> ' + esc(item["inference"]) + "</p></div>"
+        + '<p><span class="kicker">样本</span> ' + mark_tech(item["observed"]) + "</p>"
+        + '<p><span class="kicker">推导</span> ' + mark_tech(item["inference"]) + "</p></div>"
     )
 
 
@@ -720,14 +743,14 @@ def render_html(doc, companions):
         for item in doc["kpis"]
     )
     decisions = "".join(
-        '<article class="card decision"><span class="en">' + str(index) + "</span><h3>" + esc(item["title"]) + "</h3><p>" + esc(item["claim"]) + "</p><p class=\"links\">" + _ev_links(item["evidence"][:2]) + "</p></article>"
+        '<article class="card decision"><span class="idx">' + _ord(index) + "</span><h3>" + esc(item["title"]) + "</h3><p>" + mark_tech(item["claim"]) + "</p><p class=\"links\">" + _ev_links(item["evidence"][:2]) + "</p></article>"
         for index, item in enumerate(doc.get("decisions") or [], 1)
     )
     spectrum = ""
     if doc.get("delegation"):
         spectrum = '<div class="spectrum">' + _spectrum_svg(doc["delegation"], doc.get("segments") or [], False) + _spectrum_svg(doc["delegation"], doc.get("segments") or [], True) + "</div>"
     segments = "".join(
-        '<article class="card slim"><h3>' + esc(item["name"]) + "</h3><p><b>卡点</b> " + esc(item.get("stuck") or item.get("job") or "") + "</p><p><b>现状</b> " + esc(item.get("now") or item.get("alternative") or "") + "</p></article>"
+        '<article class="card slim"><h3>' + esc(item["name"]) + "</h3><p><b>卡点</b> " + mark_tech(item.get("stuck") or item.get("job") or "") + "</p><p><b>现状</b> " + mark_tech(item.get("now") or item.get("alternative") or "") + "</p></article>"
         for item in doc.get("segments") or []
     ) or '<p class="muted">这一节需要人工标出的用户和任务。候选底稿不推断身份。</p>'
     study_problems = doc.get("problems") or []
@@ -748,28 +771,28 @@ def render_html(doc, companions):
     days = _day_svg(charts["days"])
     word_items = [term for term in charts["words"]["terms"] if term["count"] >= 2][:16]
     ranks = "".join(
-        "<li><span>" + esc(term["term"]) + (" <i class=\"badge\">检索词</i>" if term["query_term"] else "") + "</span><b>" + str(term["count"]) + "</b></li>"
+        "<li><span>" + ("<code>" + esc(term["term"]) + "</code>" if term["query_term"] else esc(term["term"])) + (" <i class=\"badge\">检索词</i>" if term["query_term"] else "") + "</span><b>" + str(term["count"]) + "</b></li>"
         for term in word_items
     )
     cards = "".join(_evidence_card(row) for row in doc["rows"])
-    limitations = "".join("<li>" + esc(item) + "</li>" for item in doc["limitations"])
+    limitations = "".join("<li>" + mark_tech(item) + "</li>" for item in doc["limitations"])
     companion_links = " · ".join('<a href="' + esc(name) + '">' + esc(name) + "</a>" for name in companions)
     problem_select = "".join('<option value="' + esc(pid) + '">' + esc(title) + "</option>" for pid, title in problem_options)
     return """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>""" + esc(doc["title"]) + """</title><style>""" + TEMPLATE_STYLE + """</style></head><body>
 <a class="skip" href="#evidence">跳到证据</a><main>
 <header class="mast"><img class="mascot" src="assets/yangtao-cat.png" alt="杨桃猫"><div>
-<p class="en">Field Notes</p><h1>""" + esc(doc["title"]) + """</h1>
-<p class="question">""" + esc(doc["question"]) + """</p></div>
+<p class="eyebrow">Field Notes · User Insights</p><h1>""" + esc(doc["title"]) + """</h1>
+<p class="question">""" + mark_tech(doc["question"]) + """</p></div>
 <div class="mast-side"><div class="meta"><span>""" + esc(doc["mode_label"]) + """</span><span>""" + esc(doc.get("sample_window") or doc["window_label"]) + """</span><span>""" + esc(doc["generated"]) + """</span></div>
 <nav aria-label="报告章节"><ul class="nav"><li><a href="#summary">结论</a></li><li><a href="#segments">对象</a></li><li><a href="#problems">问题</a></li><li><a href="#quadrant">优先级</a></li><li><a href="#commercial">形态</a></li><li><a href="#discourse">分布</a></li><li><a href="#evidence">证据</a></li></ul></nav>
 </div></header>
-<p class="scope">""" + esc(doc.get("scope_line") or doc.get("lead_note") or "") + """</p>
+<p class="scope">""" + mark_tech(doc.get("scope_line") or doc.get("lead_note") or "") + """</p>
 <section id="summary">""" + _head("1", "研究结论") + """
-<p class="judgment">""" + esc(doc["lead"]) + """</p>
+<p class="judgment">""" + mark_tech(doc["lead"]) + """</p>
 <div class="decisions">""" + decisions + """</div>
 <div class="kpis">""" + kpis + """</div>
-<p class="caliber">""" + esc(doc.get("lead_note") or "") + """</p>
+<p class="caliber">""" + mark_tech(doc.get("lead_note") or "") + """</p>
 </section>
 <section id="segments">""" + _head("2", "服务对象与核心任务") + spectrum + """
 <div class="cards-3">""" + segments + """</div></section>
@@ -788,7 +811,7 @@ def render_html(doc, companions):
 <div class="panel"><h3>互动</h3><div class="legend">""" + _legend(charts["bubbles"]) + """</div><p class="muted">横轴归档 score，纵轴归档评论数，面积是可读评论数。</p>""" + _bubble_svg(charts["bubbles"], doc.get("heat_labels") or {}) + """</div></div>
 </section>
 <section id="words">""" + _head("7", "高频表达") + """
-<p class="muted">英文按词切分，不合并单复数。ai、agent、agents 标成检索词。计入 """ + str(charts["words"]["total_tokens"]) + """ 词。</p>
+<p class="muted">英文按词切分，不合并单复数。<code>ai</code>、<code>agent</code>、<code>agents</code> 标成检索词。计入 """ + str(charts["words"]["total_tokens"]) + """ 词。</p>
 <div class="words"><div class="panel"><ol class="ranks">""" + ranks + """</ol></div><div>""" + _cloud_svg(charts["words"]["terms"]) + """</div></div></section>
 <section id="evidence" tabindex="-1">""" + _head("8", "证据") + """
 <div class="controls"><input id="q" type="search" placeholder="搜索标题、原文、作者" aria-label="搜索证据">
@@ -803,10 +826,10 @@ def render_html(doc, companions):
 <p id="shown" aria-live="polite">显示 """ + str(len(doc["rows"])) + """ / """ + str(len(doc["rows"])) + """ 条</p>
 <div id="cards">""" + cards + """</div></section>
 <section id="method">""" + _head("9", "方法与边界") + """
-<p>""" + esc(doc["word_rules"]) + """</p>
-<p>""" + esc(doc["coding_method"]) + """</p>
-<p>""" + esc(doc["author_policy"]) + """</p>
-<p class="muted">中文标题使用本机的香萃刻宋，没有安装时回退宋体。英文短标题和编号使用随页附带的 Mountains of Christmas（SIL OFL，见 assets/fonts/OFL.txt），没有加载成功时回退 Georgia。页面不请求外部脚本。</p>
+<p>""" + mark_tech(doc["word_rules"]) + """</p>
+<p>""" + mark_tech(doc["coding_method"]) + """</p>
+<p>""" + mark_tech(doc["author_policy"]) + """</p>
+<p class="muted">标题使用系统人文衬线：英文优先 Iowan Old Style、Palatino、Georgia，中文回退宋体与 Noto Serif CJK。正文使用系统无衬线。数字使用等宽数字。页面不请求外部脚本，也不附带自定义字体文件。</p>
 <ul>""" + limitations + """</ul></section>
 <footer>同目录文件：""" + companion_links + """</footer>
 </main>
@@ -834,13 +857,6 @@ def _copy_asset(out):
     target.mkdir(parents=True, exist_ok=True)
     if ASSET.exists():
         shutil.copyfile(ASSET, target / "yangtao-cat.png")
-    font_dir = ROOT / "assets" / "fonts"
-    if font_dir.exists():
-        dest = target / "fonts"
-        dest.mkdir(parents=True, exist_ok=True)
-        for item in font_dir.iterdir():
-            if item.is_file():
-                shutil.copyfile(item, dest / item.name)
 
 
 def emit(doc, out, companions):
